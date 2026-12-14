@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{titel}}</title>
+{{kopf}}
+</head>
+<body data-modus="{{modus}}">
+<header class="kopf">
+  <div class="kopf-oben">
+    <div class="breite">
+      <a class="marke" href="https://akkudoktor.net/" title="Zum Akkudoktor-Forum">
+        <img class="logo" src="{{logo-dunkel}}" alt="Der Akkudoktor" width="400" height="90">
+      </a>
+      <a class="bereich" href="{{start}}">EOS</a>
+    </div>
+  </div>
+  <div class="kopf-menue">
+    <div class="breite">
+{{menue}}
+    </div>
+  </div>
+</header>
+<main class="breite">
+{{seiten}}
+</main>
+<footer class="fuss">
+  <div class="breite">
+    <p><a href="{{forum}}">Forum</a> · <a href="{{entwickler-doku}}">Entwickler-Doku</a> ·
+      <a href="https://github.com/Akkudoktor-EOS/EOS">GitHub</a> ·
+      <a href="{{impressum}}">Impressum und Datenschutz</a></p>
+    <p>Stand der Seite: {{stand}}</p>
+  </div>
+</footer>
+{{fuss}}
+</body>
+</html>

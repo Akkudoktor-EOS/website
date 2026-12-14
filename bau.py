@@ -65,7 +65,7 @@ MENUE = [
     ("start", "Start"),
     ("anleitungen", "Anleitungen"),
     ("haeufige-fragen", "Häufige Fragen"),
-    ("https://tools.akkudoktor.net/eos/", "Unterstützen"),
+    ("https://tools.akkudoktor.net/eos/#fund", "Unterstützen"),
     ("https://akkudoktor.net/c/akkudoktor-eos/131", "Forum"),
     ("https://github.com/Akkudoktor-EOS/EOS", "GitHub"),
 ]
@@ -95,6 +95,7 @@ SCHRITTE = [
     ),
 ]
 FORUM = "https://akkudoktor.net/c/akkudoktor-eos/fragen-und-hilfe/85"
+BEARBEITEN = "https://github.com/Akkudoktor-EOS/website/edit/main/inhalt/"
 
 # zurück / weiter am Seitenende
 BLAETTERN = {
@@ -117,7 +118,7 @@ BLAETTERN = {
 AUFRUF = (
     '<p class="achtung aufruf"><strong>Noch nicht geprüft, Hilfe gesucht:</strong> Diese Anleitungen sind neu und noch an keiner\n'
     '  echten Anlage durchgespielt. Wir brauchen dringend deine Rückmeldung: Probier sie aus und schreib im\n'
-    '  <a href="https://akkudoktor.net/t/hier-anfangen-eos-einrichten-fragen-stellen-fehler-melden/43267">Forum</a>,\n'
+    '  <a href="https://akkudoktor.net/c/akkudoktor-eos/fragen-und-hilfe/85">Forum</a>,\n'
     '  was geklappt hat und wo es hakt.</p>'
 )
 
@@ -128,8 +129,7 @@ HILFE_UNTEN = (
     "<p>"
     '<a href="https://akkudoktor.net/c/akkudoktor-eos/fragen-und-hilfe/85">Im Forum fragen</a>'
     '<a href="https://github.com/Akkudoktor-EOS/EOS/issues/new/choose">Fehler in EOS melden</a>'
-    '<a href="https://akkudoktor.net/t/hier-anfangen-eos-einrichten-fragen-stellen-fehler-melden/43267">'
-    "Anleitung verbessern</a>"
+    '<a href="@@BEARBEITEN@@">Diese Seite auf GitHub verbessern</a>'
     "</p>\n</aside>"
 )
 
@@ -393,7 +393,7 @@ class Bau:
             f"{self.orientierung(kurz)}\n"
             f"{'' if kurz == 'start' else AUFRUF}\n"
             f'<article class="text">\n{self.inhalt(kurz)}</article>\n'
-            f"{'' if kurz == 'start' else HILFE_UNTEN}\n"
+            f"{'' if kurz == 'start' else HILFE_UNTEN.replace('@@BEARBEITEN@@', BEARBEITEN + dict(SEITEN)[kurz])}\n"
             f"{self.blaettern(kurz)}\n</section>\n"
         )
 

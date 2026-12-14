@@ -10,6 +10,8 @@ Home Assistant oder Node-RED.
 
 - [EOS einrichten](anleitungen.md)
   In drei Schritten zum ersten Plan
+- [Was brauche ich?](requirements.md)
+  Kurz-Check, ob EOS zu deiner Anlage passt
 - [Häufige Fragen](haeufige-fragen.md)
   Kurze Antworten auf Fragen, die oft kommen
 - [Frage stellen](https://akkudoktor.net/c/akkudoktor-eos/fragen-und-hilfe/85)
@@ -18,7 +20,7 @@ Home Assistant oder Node-RED.
   Auf GitHub sehen die Entwickler deine Meldung
 - [Mitentwickeln](https://akkudoktor.net/c/akkudoktor-eos/weiterentwicklung/132)
   Im Forum besprichst du Ideen, die [Entwickler-Doku](https://akkudoktor-eos.readthedocs.io/en/latest/) zeigt den Aufbau
-- [EOS unterstützen](https://tools.akkudoktor.net/eos/)
+- [EOS unterstützen](https://tools.akkudoktor.net/eos/#fund)
   Crowdfunding, wofür das Geld ausgegeben wird und was seitdem passiert ist
 
 </div>

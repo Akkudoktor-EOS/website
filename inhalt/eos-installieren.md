@@ -108,8 +108,11 @@ dort ab Werk `DISABLED`, dann rechnet EOS keinen Plan.
 
 ### PV system
 
-Stelle `pvforecast.provider` auf `PVForecastAkkudoktor`. Öffne die Karte `pvforecast.planes` und klicke
-für **jede Dachfläche** einmal auf **Add item**. Trage je Fläche ein:
+EOS rechnet die PV-Prognose selbst, aus dem Wetter für deinen Standort.
+
+1. Stelle `pvforecast.provider` auf `PVForecastAkkudoktor`.
+2. Öffne die Karte `pvforecast.planes` und klicke für **jede Dachfläche** einmal auf **Add item**.
+   Trage je Fläche ein:
 
 | Feld | Bedeutung | Süddach | Ost/West |
 | --- | --- | --- | --- |
@@ -120,6 +123,13 @@ für **jede Dachfläche** einmal auf **Add item**. Trage je Fläche ein:
 
 Hängen zwei Flächen an einem Wechselrichter, bekommt jede bei `inverter_paco` dessen volle Leistung.
 Die übrigen Felder lässt du, wie sie sind.
+
+3. Öffne oben das Menü **Config** und tippe ins Suchfeld `backend`.
+4. Stelle bei `pvforecast.akkudoktor.backend` den Wert `local` ein und klick auf **Set**.
+5. Geh zurück ins Menü **Setup** und mach weiter mit *Prices and fees*.
+
+`local` ist wichtig: Mit `remote` fragt EOS den Akkudoktor-Server, und der ist überlastet. Noch
+genauer wird die Prognose später mit Messwerten, siehe [Häufige Fragen](#tutorial-faq-pv-genauer).
 
 ### Prices and fees
 
@@ -209,7 +219,10 @@ mit dem Börsenpreis sind die Kosten zu niedrig, weil Netzentgelte und Abgaben f
   `…:8506` öffnen.
 - **Plan bleibt leer:** `ems.mode` steht auf `DISABLED`, es fehlt der Wechselrichter mit `battery_id`,
   oder es fehlt die Einspeisevergütung. Die ersten beiden zeigt die Seite **Finish** nicht an.
-- **Keine PV-Prognose:** Bei einer Dachfläche fehlt `inverter_paco`.
+- **Kein Plan, im Dashboard steht „Can not retrieve optimization solution … 404“:** Meist fehlt die
+  PV-Prognose, siehe [Häufige Fragen](#tutorial-faq-kein-plan).
+- **Keine PV-Prognose:** `pvforecast.akkudoktor.backend` steht noch auf `remote`, siehe Schritt
+  *PV system*. Oder bei einer Dachfläche fehlt `inverter_paco`.
 - **PV zur falschen Tageszeit:** Richtung falsch. Süden ist `180`, nicht `0`.
 - **Akku wirkt winzig:** kWh statt Wh eingetragen. 10 kWh sind `10000`.
 

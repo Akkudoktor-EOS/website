@@ -59,6 +59,41 @@ erreichbar, deshalb kam Home Assistant nicht heran. Einen Umweg über SSH brauch
 Mit Docker muss in der `docker-compose.yaml` die Zeile `EOS_SERVER__EOSDASH_HOST=0.0.0.0` stehen, wie in
 [Schritt 1](eos-installieren.md).
 
+(tutorial-faq-kein-plan)=
+
+## Es kommt kein Plan, im Dashboard steht „Can not retrieve optimization solution … 404“
+
+Die Meldung heißt nur: Es gibt noch keinen Plan. Meist fehlt die PV-Prognose, weil EOS den
+überlasteten Akkudoktor-Server fragt. So rechnet EOS sie selbst:
+
+1. Öffne im Dashboard oben das Menü **Config**.
+2. Tippe ins Suchfeld `backend`.
+3. Stelle bei `pvforecast.akkudoktor.backend` den Wert `local` ein und klick auf **Set**.
+4. Warte etwa fünf Minuten. Dann steht der Plan im Menü **Plan**.
+
+Kommt immer noch kein Plan, steht der Grund im Protokoll: im Add-on im Reiter *Protokoll*, mit
+Docker über `docker logs akkudoktoreos`.
+
+Noch genauer wird die Prognose mit Messwerten, siehe die nächste Frage.
+
+(tutorial-faq-pv-genauer)=
+
+## Wie wird die PV-Prognose genauer?
+
+Mit der lernenden Prognose `PVForecastAdaptiveAkkudoktor`. Sie vergleicht die Prognose mit dem, was
+deine Anlage wirklich liefert, und lernt daraus, zum Beispiel Schatten. Dafür muss EOS die Leistung
+deiner PV-Anlage in Watt als Messwert bekommen, zum Beispiel über Node-RED, siehe
+[Messwerte](#measurement-page).
+
+1. Öffne im Dashboard das Menü **Setup**, Seite **PV system**.
+2. Stelle `pvforecast.provider` auf `PVForecastAdaptiveAkkudoktor`. Deine Dachflächen bleiben.
+3. Öffne das Menü **Config** und tippe ins Suchfeld `total_measurement_key`.
+4. Trag bei `pvforecast.adaptive.total_measurement_key` den Namen deines PV-Messwerts ein und klick
+   auf **Set**.
+
+Die lernende Prognose rechnet ebenfalls auf deinem Rechner, ohne Akkudoktor-Server. Nach etwa fünf
+Tagen mit Messwerten passt sie sich an deine Anlage an.
+
 (tutorial-faq-x86)=
 
 ## Das Add-on startet nicht, im Protokoll steht „X86_V2“

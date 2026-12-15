@@ -137,8 +137,9 @@ EOS braucht für den Plan einen Strompreis und eine Einspeisevergütung.
 
 1. Strompreis, je nach Tarif:
    - **Dynamischer Tarif**, oder du willst sehen, was er bringen würde: Stelle `elecprice.provider`
-     auf `ElecPriceAkkudoktor`. Das ist der Börsenpreis, er gilt für Tibber, aWATTar und ähnliche
-     Tarife. Ein Konto oder Zugangsschlüssel ist nicht nötig.
+     auf `ElecPriceEnergyCharts`. Das ist der Börsenpreis von Energy-Charts, er gilt für Tibber,
+     aWATTar und ähnliche Tarife. Bei `elecprice.energycharts.bidding_zone` lässt du für Deutschland
+     `DE-LU` stehen, in Österreich wählst du `AT`. Ein Konto oder Zugangsschlüssel ist nicht nötig.
    - **Fester Tarif:** Stelle `elecprice.provider` auf `ElecPriceFixed`. Öffne dann die Karte
      `elecprice.elecpricefixed.elecprice_marketprice_amt_kwh.windows` und lege unter **Add window**
      ein Fenster für den ganzen Tag an: Startzeit `00:00`, Dauer `24 hours`, Wert dein Preis je kWh

@@ -12,7 +12,7 @@ Die wichtigsten Wörter aus den Anleitungen, je in ein bis zwei Sätzen erklärt
 - **Aktion**: Ein Befehl, den Home Assistant an ein Gerät schickt, zum Beispiel „Akku laden“. Automationen rufen
   Aktionen auf.
 - **Anbieter (Provider)**: Im Setup wählst du je Prognose aus, woher EOS die Daten nimmt, zum Beispiel
-  `ElecPriceAkkudoktor` für den Börsenpreis.
+  `ElecPriceEnergyCharts` für den Börsenpreis.
 - **Automation**: Eine Regel in Home Assistant nach dem Muster „wenn X passiert, tu Y“, zum Beispiel „wenn EOS
   Laden sagt, stell den Wechselrichter auf Laden“.
 - **Betriebsart**: Was EOS für den Akku vorgibt: `forced_charge` (aus dem Netz laden), `non_export` (Akku

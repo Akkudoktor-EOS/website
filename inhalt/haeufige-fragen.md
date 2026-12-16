@@ -24,6 +24,8 @@ Einrichten
 - [Dashboard aus den Videos](#tutorial-faq-dashboard)
 - [Reicht mein Rechner?](#tutorial-faq-rechner)
 - [EOS ohne Home Assistant](#tutorial-faq-ohne-ha)
+- [Akku mit eigenem Wechselrichter](#tutorial-faq-akku-wechselrichter)
+- [Netzbezug als Messwert nötig?](#tutorial-faq-netzdaten)
 
 </section>
 </div>
@@ -138,6 +140,26 @@ dem Home Assistant Green, gemessen haben wir das noch nicht. Dauert ein Planungs
 Ja, mit Docker, siehe [Schritt 1](eos-installieren.md). Messwerte und Plan tauschst du dann über die
 [Schnittstelle](#server-api-page) aus, etwa aus Node-RED oder ioBroker. Eine Anleitung gibt es bisher
 nur für [Node-RED](akku-nodered.md).
+
+(tutorial-faq-akku-wechselrichter)=
+
+### Mein Akku hat einen eigenen Wechselrichter, zum Beispiel ein Marstek Venus. Wie trage ich das ein?
+
+Trag beide Wechselrichter ein: den der PV-Anlage ohne Akku und den des Akkus mit Akku. EOS rechnet
+den ganzen PV-Strom durch die eingetragenen Wechselrichter. Fehlt der PV-Wechselrichter, gilt alles
+über der Leistung des Akku-Wechselrichters als abgeregelt.
+
+1. Öffne im Menü **Setup** die Seite **Devices**.
+2. Leg den PV-Wechselrichter an. Stell `profile_adjustment.nominal_power_w` auf seine Leistung, zum
+   Beispiel `10000`, und lass `battery_id` leer.
+
+(tutorial-faq-netzdaten)=
+
+### Braucht EOS Netzbezug und Einspeisung als Messwert?
+
+Nein. Für deinen Verbrauch nimmt EOS den Zählerstand deines Hausverbrauchs in kWh, eingetragen bei
+`measurement.load_emr_keys`. Das Home-Assistant-Add-on trägt ihn selbst ein. Netzbezug und
+Einspeisung kannst du mitschicken, für die Planung nutzt EOS sie zurzeit nicht.
 
 ## Allgemein
 

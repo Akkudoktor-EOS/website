@@ -177,6 +177,9 @@ im schlechtesten Fall lädt der Akku einmal voll aus dem Netz. Mehr unter
 Ja. Nach [Schritt 1](eos-installieren.md) und [Schritt 2](preise-eintragen.md) siehst du nur einen
 Plan. Geschaltet wird erst in Schritt 3.
 
+Das geht auch auf Dauer, zum Beispiel neben einem SMA Sunny Home Manager oder einer anderen
+Steuerung: Lass Schritt 3 einfach weg. EOS zeigt dir dann nur, was es tun würde.
+
 (tutorial-faq-kabel)=
 
 ### Muss ich Kabel legen?

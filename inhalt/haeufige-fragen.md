@@ -58,8 +58,9 @@ Dein Fehler steht nicht dabei? Frag im [Forum](https://akkudoktor.net/c/akkudokt
 
 ### Es kommt kein Plan, im Dashboard steht „Can not retrieve optimization solution … 404“
 
-Es gibt noch keinen Plan. Meist fehlt die PV-Prognose, weil EOS den überlasteten Akkudoktor-Server
-fragt. So rechnet EOS sie selbst:
+Es gibt noch keinen Plan. Meist fehlt die PV-Prognose, weil eine Version vor 0.4.1 den überlasteten
+Akkudoktor-Server fragt. Aktualisiere am besten auf 0.4.1, dann rechnet EOS sie selbst. Oder stell es
+von Hand um:
 
 1. Öffne im Dashboard oben das Menü **Config** und tippe ins Suchfeld `backend`.
 2. Stelle bei `pvforecast.akkudoktor.backend` den Wert `local` ein und klick auf **Set**.

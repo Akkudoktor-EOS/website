@@ -124,12 +124,10 @@ EOS rechnet die PV-Prognose selbst, aus dem Wetter für deinen Standort.
 Hängen zwei Flächen an einem Wechselrichter, bekommt jede bei `inverter_paco` dessen volle Leistung.
 Die übrigen Felder lässt du, wie sie sind.
 
-3. Öffne oben das Menü **Config** und tippe ins Suchfeld `backend`.
-4. Stelle bei `pvforecast.akkudoktor.backend` den Wert `local` ein und klick auf **Set**.
-5. Geh zurück ins Menü **Setup** und mach weiter mit *Prices and fees*.
-
-`local` ist wichtig: Mit `remote` fragt EOS den Akkudoktor-Server, und der ist überlastet. Noch
-genauer wird die Prognose später mit Messwerten, siehe [Häufige Fragen](#tutorial-faq-pv-genauer).
+Hast du eine Version vor 0.4.1, stell zusätzlich im Menü **Config** bei
+`pvforecast.akkudoktor.backend` den Wert `local` ein. Sonst fragt EOS den überlasteten
+Akkudoktor-Server. Noch genauer wird die Prognose später mit Messwerten, siehe
+[Häufige Fragen](#tutorial-faq-pv-genauer).
 
 ### Prices and fees
 
@@ -222,8 +220,8 @@ mit dem Börsenpreis sind die Kosten zu niedrig, weil Netzentgelte und Abgaben f
   oder es fehlt die Einspeisevergütung. Die ersten beiden zeigt die Seite **Finish** nicht an.
 - **Kein Plan, im Dashboard steht „Can not retrieve optimization solution … 404“:** Meist fehlt die
   PV-Prognose, siehe [Häufige Fragen](#tutorial-faq-kein-plan).
-- **Keine PV-Prognose:** `pvforecast.akkudoktor.backend` steht noch auf `remote`, siehe Schritt
-  *PV system*. Oder bei einer Dachfläche fehlt `inverter_paco`.
+- **Keine PV-Prognose:** Bei einer Dachfläche fehlt `inverter_paco`. Vor Version 0.4.1 steht oft auch
+  `pvforecast.akkudoktor.backend` noch auf `remote`, siehe Schritt *PV system*.
 - **PV zur falschen Tageszeit:** Richtung falsch. Süden ist `180`, nicht `0`.
 - **Akku wirkt winzig:** kWh statt Wh eingetragen. 10 kWh sind `10000`.
 

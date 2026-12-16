@@ -3,149 +3,220 @@
 
 # Häufige Fragen
 
-Kurze Antworten auf Fragen, die oft kommen. [Alle Schritte](anleitungen.md)
+<nav class="fragen-ueberblick" aria-label="Alle Fragen">
+<div class="spalte">
+<section class="karte karte-probleme">
 
-## Brauche ich Programmierkenntnisse?
+Probleme und Lösungen
 
-Nein. EOS installierst du als Add-on in Home Assistant und richtest es im Browser ein. Für die
-Akkusteuerung kopierst du einen fertigen Text in Home Assistant und passt zwei, drei Namen an.
+- [Kein Plan, Meldung „404“](#tutorial-faq-kein-plan)
+- [Sensoren fehlen in Home Assistant](#tutorial-faq-sensoren)
+- [„502 Bad Gateway“ im Dashboard](#tutorial-faq-502)
+- [Add-on startet nicht („X86_V2“)](#tutorial-faq-x86)
 
-## Was kostet EOS?
+</section>
+<section class="karte">
 
-Nichts. EOS ist Open Source. Du brauchst einen kleinen Rechner, der rund um die Uhr läuft, zum
-Beispiel einen Raspberry Pi. Siehe [Was brauche ich?](#requirements-page)
+Einrichten
 
-## Welche Wechselrichter gehen?
+- [PV-Prognose genauer machen](#tutorial-faq-pv-genauer)
+- [Wo ist die Konfigurationsdatei?](#tutorial-faq-einstellungen)
+- [Dashboard aus den Videos](#tutorial-faq-dashboard)
+- [Reicht mein Rechner?](#tutorial-faq-rechner)
+- [EOS ohne Home Assistant](#tutorial-faq-ohne-ha)
 
-Eine feste Liste gibt es nicht, denn EOS schaltet nicht selbst. Es geht jeder Wechselrichter, den du
-über Home Assistant oder Node-RED steuern kannst. Welche das sind und was sie können, steht unter
-[Wechselrichter in Home Assistant einbinden](wechselrichter-einbinden.md).
+</section>
+</div>
+<div class="spalte">
+<section class="karte">
 
-## Wie sind die Geräte verbunden? Muss ich Kabel legen?
+Allgemein
 
-Nein. EOS spricht nur mit Home Assistant oder Node-RED, und die erreichen deine Geräte über dein
-Heimnetz. Internet braucht EOS für Wetter, PV-Prognose und Strompreise.
+- [Welche Wechselrichter gehen?](#tutorial-faq-wechselrichter)
+- [Dynamischer Tarif nötig?](#tutorial-faq-tarif)
+- [Balkonkraftwerk mit Speicher](#tutorial-faq-balkon)
+- [Risiko für Akku und Geld](#tutorial-faq-akku-risiko)
+- [Erst ausprobieren, ohne zu schalten](#tutorial-faq-ausprobieren)
+- [Muss ich Kabel legen?](#tutorial-faq-kabel)
+- [Programmierkenntnisse nötig?](#tutorial-faq-programmieren)
+- [Was kostet EOS?](#tutorial-faq-kosten)
+- [Fragen stellen, Fehler melden](#tutorial-faq-fragen)
+- [Mitentwickeln](#tutorial-faq-mitentwickeln)
+- [Diese Seite verbessern](#tutorial-faq-seite-verbessern)
 
-## Kann ich EOS erst ausprobieren, ohne dass es etwas schaltet?
+</section>
+</div>
+</nav>
 
-Ja. Nach [Schritt 1](eos-installieren.md) und [Schritt 2](preise-eintragen.md) siehst du nur einen
-Plan. Geschaltet wird erst in Schritt 3, und auch dort schaust du erst einen Tag zu.
+## Probleme und Lösungen
 
-## Brauche ich einen dynamischen Stromtarif?
+Dein Fehler steht nicht dabei? Frag im [Forum](https://akkudoktor.net/c/akkudoktor-eos/fragen-und-hilfe/85).
 
-Für den Plan nicht. Geld spart die Akkusteuerung aber erst mit einem dynamischen Tarif, weil EOS dann
-in billigen Stunden lädt. E-Auto und Wärmepumpe profitieren auch vom eigenen PV-Strom.
+(tutorial-faq-kein-plan)=
 
-## Lohnt es sich mit einem Balkonkraftwerk und kleinem Speicher?
+### Es kommt kein Plan, im Dashboard steht „Can not retrieve optimization solution … 404“
 
-Oft nur wenig. Es kommt darauf an, ob sich dein Speicher steuern lässt und ob du einen dynamischen
-Tarif hast. Eine Beispielrechnung steht unter
+Es gibt noch keinen Plan. Meist fehlt die PV-Prognose, weil EOS den überlasteten Akkudoktor-Server
+fragt. So rechnet EOS sie selbst:
+
+1. Öffne im Dashboard oben das Menü **Config** und tippe ins Suchfeld `backend`.
+2. Stelle bei `pvforecast.akkudoktor.backend` den Wert `local` ein und klick auf **Set**.
+3. Warte etwa fünf Minuten. Dann steht der Plan im Menü **Plan**.
+
+Sonst steht der Grund im Protokoll: im Add-on im Reiter *Protokoll*, mit Docker über
+`docker logs akkudoktoreos`.
+
+(tutorial-faq-sensoren)=
+
+### Die EOS-Sensoren tauchen in Home Assistant nicht auf
+
+Sensoren wie `sensor.eos_battery1` gibt es erst nach dem ersten Plan, siehe
+[Es kommt kein Plan](#tutorial-faq-kein-plan). Bei `device_measurement_entity_ids` wählst du nichts
+aus, sondern trägst Name und Sensor selbst ein, zum Beispiel `battery1-soc-factor` und
+`sensor.battery1_soc_factor`. Mehr unter [Akku steuern mit Home Assistant](akku-homeassistant.md).
+
+(tutorial-faq-502)=
+
+### Beim Öffnen des Dashboards kommt „502 Bad Gateway“
+
+Aktualisiere das Add-on auf 0.4.0 oder neuer und starte es neu, vorher eine Sicherung unter
+*Einstellungen → System → Backups*. Mit Docker muss in der `docker-compose.yaml` die Zeile
+`EOS_SERVER__EOSDASH_HOST=0.0.0.0` stehen, wie in [Schritt 1](eos-installieren.md).
+
+(tutorial-faq-x86)=
+
+### Das Add-on startet nicht, im Protokoll steht „X86_V2“
+
+Dem Prozessor fehlen Befehle, die EOS braucht (x86-64-v2). In Proxmox stellst du bei der virtuellen
+Maschine den CPU-Typ auf `host` und startest sie neu. Sehr alte Prozessoren gehen nicht.
+
+## Einrichten
+
+(tutorial-faq-pv-genauer)=
+
+### Wie wird die PV-Prognose genauer?
+
+Mit der lernenden Prognose `PVForecastAdaptiveAkkudoktor`. Sie vergleicht die Prognose mit dem, was
+deine Anlage wirklich liefert, und lernt zum Beispiel Schatten. Dafür braucht EOS die Leistung deiner
+PV-Anlage in Watt als [Messwert](#measurement-page).
+
+1. Stelle im Menü **Setup**, Seite **PV system**, `pvforecast.provider` auf
+   `PVForecastAdaptiveAkkudoktor`. Deine Dachflächen bleiben.
+2. Tippe im Menü **Config** ins Suchfeld `total_measurement_key`.
+3. Trag bei `pvforecast.adaptive.total_measurement_key` den Namen deines PV-Messwerts ein und klick
+   auf **Set**.
+
+Sie rechnet auf deinem Rechner und passt sich nach etwa fünf Tagen an deine Anlage an.
+
+(tutorial-faq-einstellungen)=
+
+### Wo liegt die Konfigurationsdatei? Im Add-on finde ich sie nicht.
+
+Du brauchst sie nicht. Alles stellst du im Dashboard ein, die wichtigsten Werte unter **Setup**, alle
+übrigen unter **Config**. EOS speichert sie von selbst.
+
+(tutorial-faq-dashboard)=
+
+### Wo finde ich das Dashboard aus den Videos?
+
+EOS bringt das Dashboard EOSdash mit: im Add-on über **Open Web UI**, mit Docker unter
+`http://<adresse-des-rechners>:8504`. Manche Ansichten aus den Videos hat Andreas für seine eigene
+Anlage gebaut, die gibt es nicht zum Herunterladen.
+
+(tutorial-faq-rechner)=
+
+### Reicht mein Rechner, zum Beispiel ein Home Assistant Green?
+
+Ein Raspberry Pi 4 oder 5 mit 4 GB oder ein Mini-PC reicht. Das Add-on läuft auch auf 64-Bit-ARM wie
+dem Home Assistant Green, gemessen haben wir das noch nicht. Dauert ein Planungslauf zu lange, stell
+`ems.interval` höher, zum Beispiel `900` statt `300` Sekunden.
+
+(tutorial-faq-ohne-ha)=
+
+### Geht EOS auch ohne Home Assistant, zum Beispiel mit ioBroker?
+
+Ja, mit Docker, siehe [Schritt 1](eos-installieren.md). Messwerte und Plan tauschst du dann über die
+[Schnittstelle](#server-api-page) aus, etwa aus Node-RED oder ioBroker. Eine Anleitung gibt es bisher
+nur für [Node-RED](akku-nodered.md).
+
+## Allgemein
+
+(tutorial-faq-wechselrichter)=
+
+### Welche Wechselrichter gehen?
+
+Jeder, den du über Home Assistant oder Node-RED steuern kannst, denn EOS schaltet nicht selbst. Mehr
+unter [Wechselrichter in Home Assistant einbinden](wechselrichter-einbinden.md).
+
+(tutorial-faq-tarif)=
+
+### Brauche ich einen dynamischen Stromtarif?
+
+Für den Plan nicht. Geld spart die Akkusteuerung aber erst damit, weil EOS dann in billigen Stunden
+lädt. E-Auto und Wärmepumpe profitieren auch vom eigenen PV-Strom.
+
+(tutorial-faq-balkon)=
+
+### Lohnt es sich mit einem Balkonkraftwerk und kleinem Speicher?
+
+Oft nur wenig, siehe die Beispielrechnung unter
 [Balkonkraftwerk mit Speicher einbinden](balkonkraftwerk-einbinden.md).
 
-## Kann EOS meinen Akku beschädigen oder Geld kosten?
+(tutorial-faq-akku-risiko)=
+
+### Kann EOS meinen Akku beschädigen oder Geld kosten?
 
 Die Schutzgrenzen des Wechselrichters gelten weiter. Fällt EOS aus, bleibt der letzte Befehl stehen,
 im schlechtesten Fall lädt der Akku einmal voll aus dem Netz. Mehr unter
 [Risiko und Rückweg](#requirements-risk).
 
-(tutorial-faq-502)=
+(tutorial-faq-ausprobieren)=
 
-## Beim Öffnen des Dashboards kommt „502 Bad Gateway“. Was tun?
+### Kann ich EOS erst ausprobieren, ohne dass es etwas schaltet?
 
-Aktualisiere das Add-on auf Version 0.4.0 oder neuer und starte es neu. Mach vorher eine Sicherung:
-*Einstellungen → System → Backups*. Ältere Versionen ließen das Dashboard nur innerhalb des Add-ons
-erreichbar, deshalb kam Home Assistant nicht heran. Einen Umweg über SSH brauchst du nicht mehr.
+Ja. Nach [Schritt 1](eos-installieren.md) und [Schritt 2](preise-eintragen.md) siehst du nur einen
+Plan. Geschaltet wird erst in Schritt 3.
 
-Mit Docker muss in der `docker-compose.yaml` die Zeile `EOS_SERVER__EOSDASH_HOST=0.0.0.0` stehen, wie in
-[Schritt 1](eos-installieren.md).
+(tutorial-faq-kabel)=
 
-(tutorial-faq-kein-plan)=
+### Muss ich Kabel legen?
 
-## Es kommt kein Plan, im Dashboard steht „Can not retrieve optimization solution … 404“
+Nein. EOS spricht nur mit Home Assistant oder Node-RED über dein Heimnetz. Internet braucht es für
+Wetter und Strompreise.
 
-Die Meldung heißt nur: Es gibt noch keinen Plan. Meist fehlt die PV-Prognose, weil EOS den
-überlasteten Akkudoktor-Server fragt. So rechnet EOS sie selbst:
+(tutorial-faq-programmieren)=
 
-1. Öffne im Dashboard oben das Menü **Config**.
-2. Tippe ins Suchfeld `backend`.
-3. Stelle bei `pvforecast.akkudoktor.backend` den Wert `local` ein und klick auf **Set**.
-4. Warte etwa fünf Minuten. Dann steht der Plan im Menü **Plan**.
+### Brauche ich Programmierkenntnisse?
 
-Kommt immer noch kein Plan, steht der Grund im Protokoll: im Add-on im Reiter *Protokoll*, mit
-Docker über `docker logs akkudoktoreos`.
+Nein. Du richtest alles im Browser ein. Für die Akkusteuerung kopierst du einen fertigen Text in Home
+Assistant und passt ein paar Namen an.
 
-Noch genauer wird die Prognose mit Messwerten, siehe die nächste Frage.
+(tutorial-faq-kosten)=
 
-(tutorial-faq-pv-genauer)=
+### Was kostet EOS?
 
-## Wie wird die PV-Prognose genauer?
+Nichts, EOS ist Open Source. Du brauchst nur einen kleinen Rechner, der rund um die Uhr läuft, siehe
+[Was brauche ich?](#requirements-page)
 
-Mit der lernenden Prognose `PVForecastAdaptiveAkkudoktor`. Sie vergleicht die Prognose mit dem, was
-deine Anlage wirklich liefert, und lernt daraus, zum Beispiel Schatten. Dafür muss EOS die Leistung
-deiner PV-Anlage in Watt als Messwert bekommen, zum Beispiel über Node-RED, siehe
-[Messwerte](#measurement-page).
+(tutorial-faq-fragen)=
 
-1. Öffne im Dashboard das Menü **Setup**, Seite **PV system**.
-2. Stelle `pvforecast.provider` auf `PVForecastAdaptiveAkkudoktor`. Deine Dachflächen bleiben.
-3. Öffne das Menü **Config** und tippe ins Suchfeld `total_measurement_key`.
-4. Trag bei `pvforecast.adaptive.total_measurement_key` den Namen deines PV-Messwerts ein und klick
-   auf **Set**.
+### Wo stelle ich Fragen, wo melde ich Fehler?
 
-Die lernende Prognose rechnet ebenfalls auf deinem Rechner, ohne Akkudoktor-Server. Nach etwa fünf
-Tagen mit Messwerten passt sie sich an deine Anlage an.
+Fragen ins [Akkudoktor-Forum](https://akkudoktor.net/c/akkudoktor-eos/fragen-und-hilfe/85), Fehler im
+Programm auf [GitHub](https://github.com/Akkudoktor-EOS/EOS/issues/new/choose).
 
-(tutorial-faq-x86)=
+(tutorial-faq-mitentwickeln)=
 
-## Das Add-on startet nicht, im Protokoll steht „X86_V2“
-
-Dein Rechner oder deine virtuelle Maschine bietet nicht die Prozessorbefehle, die EOS braucht
-(x86-64-v2). Läuft Home Assistant in Proxmox, stell bei der virtuellen Maschine den CPU-Typ auf `host`
-und starte sie neu. Sehr alte Prozessoren ohne diese Befehle können EOS nicht ausführen.
-
-(tutorial-faq-rechner)=
-
-## Reicht mein Rechner, zum Beispiel ein Home Assistant Green?
-
-Für den Anfang reicht ein Raspberry Pi 4 oder 5 mit 4 GB Arbeitsspeicher oder ein Mini-PC. Das Add-on
-gibt es auch für 64-Bit-ARM, also für den Home Assistant Green. Wie gut es dort neben Home Assistant
-läuft, haben wir noch nicht gemessen. Schreib uns im Forum, wenn du es ausprobierst.
-
-Braucht ein Planungslauf auf einem kleinen Rechner länger als der eingestellte Takt, stell `ems.interval`
-höher, zum Beispiel auf `900` Sekunden statt `300`. Mehr unter [Was brauche ich?](#requirements-page)
-
-(tutorial-faq-einstellungen)=
-
-## Wo liegt die Konfigurationsdatei? Im Add-on finde ich sie nicht.
-
-Du brauchst sie nicht. Alles stellst du im Dashboard ein: die wichtigsten Werte unter **Setup**, alle
-übrigen unter **Config**. EOS speichert die Werte von selbst. Die Datei im Container von Hand zu
-bearbeiten ist nicht nötig.
-
-(tutorial-faq-dashboard)=
-
-## Wo finde ich das Dashboard aus den Videos?
-
-EOS bringt ein eigenes Dashboard mit, EOSdash. In Home Assistant öffnest du es im Add-on mit
-**Open Web UI**, mit Docker unter `http://<adresse-des-rechners>:8504`. Dort siehst du Plan, Prognosen und
-Einstellungen. Manche Ansichten in den Videos hat Andreas für seine eigene Anlage gebaut, die gibt es
-nicht zum Herunterladen.
-
-(tutorial-faq-ohne-ha)=
-
-## Geht EOS auch ohne Home Assistant, zum Beispiel mit ioBroker?
-
-Ja. EOS läuft auch mit Docker, siehe [Schritt 1](eos-installieren.md). Messwerte schickst du dann über die
-Schnittstelle von EOS, und dort holst du auch den Plan ab. Das geht aus Node-RED, ioBroker oder einem
-eigenen Programm. Eine Anleitung gibt es bisher nur für [Node-RED](akku-nodered.md), und die ist noch
-nicht fertig. Die Schnittstelle beschreibt die [Entwickler-Dokumentation](#server-api-page).
-
-## Wo stelle ich Fragen, wo melde ich Fehler?
-
-Fragen und Erfahrungen gehören ins [Akkudoktor-Forum](https://akkudoktor.net/c/akkudoktor-eos/fragen-und-hilfe/85).
-Fehler im Programm meldest du auf [GitHub](https://github.com/Akkudoktor-EOS/EOS/issues/new/choose).
-
-## Ich will mitentwickeln. Wo fange ich an?
+### Ich will mitentwickeln. Wo fange ich an?
 
 Der Quelltext liegt auf [GitHub](https://github.com/Akkudoktor-EOS/EOS), die
-[Entwickler-Dokumentation](https://akkudoktor-eos.readthedocs.io/en/latest/) beschreibt Aufbau,
-Schnittstellen und Konfiguration.
+[Entwickler-Dokumentation](https://akkudoktor-eos.readthedocs.io/en/latest/) beschreibt Aufbau und
+Schnittstellen.
+
+(tutorial-faq-seite-verbessern)=
+
+### Wie kann ich diese Seite verbessern?
+
+Unten auf jeder Seite führt **Diese Seite auf GitHub verbessern** direkt zum Text im Repo
+[Akkudoktor-EOS/website](https://github.com/Akkudoktor-EOS/website). Du änderst ihn im Browser und
+schickst ihn als Vorschlag, das Team stellt ihn online.

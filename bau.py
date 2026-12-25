@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import base64
 import datetime
+import hashlib
 import html
 import json
 import re
@@ -761,10 +762,16 @@ def umleitung(ziel: str) -> str:
     )
 
 
+def mit_kennung(name: str, inhalt: str) -> str:
+    """Dateiname mit Kennung aus dem Inhalt, damit der Browser nach einer Änderung nicht die alte Datei nimmt."""
+    return f"{name}?{hashlib.sha256(inhalt.encode('utf-8')).hexdigest()[:8]}"
+
+
 def baue(quelle: Path) -> list[str]:
     vorlage = HIER / "vorlage"
     css = (vorlage / "seite.css").read_text(encoding="utf-8")
     js = (vorlage / "seite.js").read_text(encoding="utf-8")
+    rechner_js = rechnerskript()
     befunde: list[str] = []
 
     # 1. eine Datei je Seite
@@ -776,16 +783,17 @@ def baue(quelle: Path) -> list[str]:
     for kurz, _, beschreibung in SEITEN:
         titel = f"{SEITENNAME}: Strom nutzen, wenn er günstig ist" if kurz == "start" else f"{viele.titel[kurz]} | {SEITENNAME}"
         text = viele.abschnitt(kurz)
-        skripte = '<script src="seite.js" defer></script>'
+        skripte = f'<script src="{mit_kennung("seite.js", js)}" defer></script>'
         if "data-rechner" in text:
-            skripte += '\n<script src="rechner.js" defer></script>'
-        seite = viele.rahmen(titel, beschreibung, text, '<link rel="stylesheet" href="seite.css">', skripte, seite=kurz)
+            skripte += f'\n<script src="{mit_kennung("rechner.js", rechner_js)}" defer></script>'
+        stil = f'<link rel="stylesheet" href="{mit_kennung("seite.css", css)}">'
+        seite = viele.rahmen(titel, beschreibung, text, stil, skripte, seite=kurz)
         (site / datei(kurz)).write_text(seite, encoding="utf-8", newline="\n")
     for name, (kurz, anker) in UMLEITUNGEN.items():
         (site / name).write_text(umleitung(viele.adresse(kurz, anker)), encoding="utf-8", newline="\n")
     (site / "seite.css").write_text(css, encoding="utf-8", newline="\n")
     (site / "seite.js").write_text(js, encoding="utf-8", newline="\n")
-    (site / "rechner.js").write_text(rechnerskript(), encoding="utf-8", newline="\n")
+    (site / "rechner.js").write_text(rechner_js, encoding="utf-8", newline="\n")
     viele.bilder["logo_dark.png"] = viele.inhalt_dir / "bilder" / "logo_dark.png"
     for name, pfad in viele.bilder.items():
         shutil.copyfile(pfad, site / "bilder" / name)
@@ -803,7 +811,7 @@ def baue(quelle: Path) -> list[str]:
     vorschau = HIER / "vorschau"
     vorschau.mkdir(exist_ok=True)
     (vorschau / "index.html").write_text(
-        eine.rahmen(f"{SEITENNAME} (Vorschau)", SEITEN[0][2], seiten, kopf, f"<script>\n{js}</script>\n<script>\n{rechnerskript()}</script>"),
+        eine.rahmen(f"{SEITENNAME} (Vorschau)", SEITEN[0][2], seiten, kopf, f"<script>\n{js}</script>\n<script>\n{rechner_js}</script>"),
         encoding="utf-8",
         newline="\n",
     )
@@ -878,7 +886,7 @@ def pruefe(ordner: Path) -> list[str]:
                 continue
             if re.match(r"^(https?:)?//", src):
                 befunde.append(f"{ort}: lädt von außen: {src}")
-            elif not (ordner / src).is_file():
+            elif not (ordner / src.partition("?")[0]).is_file():
                 befunde.append(f"{ort}: Datei {src} fehlt")
         for href in re.findall(r'<a\b[^>]*?\shref="([^"]+)"', text):
             href = html.unescape(href)

@@ -69,7 +69,8 @@ Netzentgelte feststehen, brauchen seine Zahlen einen Blick:
   `ht` teuer, `niedrig` und `hoch` die Uhrzeiten, `gilt` 0 ganzes Jahr, 1 April bis September, 2 Oktober bis
   März. Das Jahr steht in `netzentgelt_jahr`.
 - **Börsenpreise und Sonne:** ein Jahr in Stundenwerten, Quellen und Lizenzen stehen auf der Seite selbst.
-- **Gebühren und Vergütung:** oben in `vorlage/rechner.js`.
+- **Gebühren und Vergütung:** oben in `vorlage/rechner.js`, dort stehen auch die Stunden des Niedertarifs.
+- **Vorgaben beim Hoch- und Niedertarif:** `REGLER_ZWEI` in `vorlage/bausteine.py`.
 
 Ändert sich etwas, passt du auch die Texte in `inhalt/lohnt-sich.md` an: Annahmen, Jahr und Quellen.
 

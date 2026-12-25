@@ -19,7 +19,7 @@ ist. Die Listen gelten für die EOS Energiezentrale 1.3.0. Steht **ab 1.4.0** da
 | Gerät | Steuern | Gut zu wissen |
 | --- | --- | --- |
 | Fronius GEN24 | <span class="stand gut">erprobt</span> | direkt über das Heimnetz, am Gerät *Modbus TCP* einschalten |
-| Victron GX | <span class="stand gut">erprobt</span> | direkt über das Heimnetz |
+| Victron GX | <span class="stand gut">erprobt</span> | direkt über das Heimnetz, am Gerät *Modbus TCP* einschalten |
 | Huawei SUN2000 mit LUNA2000 | <span class="stand halb">im Praxistest</span> | schreibt beim Laden aus dem Netz sehr oft an den Wechselrichter |
 | Deye Hybrid mit SolarAssistant | <span class="stand gut">erprobt</span> | ab 1.4.0, läuft an einem Deye 12K mit selbst gebautem Akku, siehe [Deye](deye-einbinden.md) |
 | Deye Hybrid mit Modbus-Gateway | <span class="stand offen">nur simuliert</span> | das Gateway hängt per Kabel am Wechselrichter |
@@ -32,6 +32,7 @@ ist. Die Listen gelten für die EOS Energiezentrale 1.3.0. Steht **ab 1.4.0** da
 | --- | --- | --- |
 | NRGkick Gen2 | <span class="stand gut">erprobt</span> | direkt über das Heimnetz, vorher in der NRGkick-App die *lokale JSON-API* einschalten |
 | go-e | <span class="stand gut">erprobt</span> | direkt über das Heimnetz, vorher in der go-e-App die *lokale HTTP-API v2* einschalten |
+| openWB | <span class="stand gut">erprobt</span> | ab Software 2.4, über Home Assistant mit *openwb2mqtt* |
 | Wallbox mit OCPP | <span class="stand offen">nur simuliert</span> | OCPP ist eine gemeinsame Sprache vieler Wallboxen |
 | Andere Wallbox oder schaltbare Steckdose | <span class="stand offen">nur simuliert</span> | über Home Assistant |
 

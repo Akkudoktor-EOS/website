@@ -229,8 +229,24 @@ eine eigene Automation schreibst.
 
 ### Was kostet EOS?
 
-Nichts, EOS ist Open Source. Du brauchst nur einen kleinen Rechner, der rund um die Uhr läuft, siehe
-[Passt EOS zu mir?](#requirements-page)
+Nichts. Alle Funktionen sind für jeden frei, ohne Abo und ohne Registrierung. EOS ist Open Source, die
+Entwicklung finanziert die Community per [Crowdfunding](https://tools.akkudoktor.net/eos/#fund).
+
+Du brauchst nur einen kleinen Rechner, der rund um die Uhr läuft
+([Passt EOS zu mir?](#requirements-page)). Das kostenlose GitHub-Konto verlangt Home Assistant beim
+Installieren der Energiezentrale, nicht EOS.
+
+(tutorial-faq-cloud)=
+
+### Läuft EOS wirklich ohne Cloud?
+
+Ja. EOS und die Energiezentrale laufen auf deinem Rechner zu Hause, deine Messwerte und dein Plan
+bleiben dort. Aus dem Internet holt EOS nur Wetter und Strompreise. Der Wetterdienst bekommt dafür
+die Koordinaten deines Standorts. Andere Dienste, etwa Solcast, fragt EOS nur, wenn du sie selbst
+einträgst.
+
+Manche Geräte hängen selbst an der Cloud ihres Herstellers, zum Beispiel Home Connect oder einige
+Solarbanken. Daran ändert EOS nichts.
 
 (tutorial-faq-fragen)=
 

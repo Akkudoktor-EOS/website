@@ -117,14 +117,17 @@ a.extern::after { content: "\2197"; margin-left: 0.25em; font-size: 0.85em; opac
 
 .held { position: relative; overflow: hidden; background: var(--nacht); color: var(--nacht-text); }
 .held::before { content: ""; position: absolute; inset: 0; background: radial-gradient(52rem 34rem at 84% -12%, rgba(79, 216, 137, 0.24), transparent 68%), radial-gradient(40rem 28rem at -8% 112%, rgba(98, 182, 247, 0.13), transparent 68%); }
-.held-spalten { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 4rem; align-items: center; padding-block: 4.75rem 5.25rem; }
-.held h1 { margin: 0 0 1.25rem; color: #ffffff; font-size: clamp(2.5rem, 5vw, 4.15rem); font-weight: 750; line-height: 1.04; letter-spacing: -0.035em; }
+.held-spalten { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 4rem; align-items: center; padding-block: 3.75rem 4.25rem; }
+.held h1 { margin: 0 0 1.25rem; color: #ffffff; font-size: clamp(2.5rem, 4.1vw, 3.5rem); font-weight: 750; line-height: 1.04; letter-spacing: -0.035em; }
 .held h1 em { color: var(--gruen); font-style: normal; }
 .held-satz { max-width: 34rem; margin-bottom: 1.75rem; font-size: 1.2rem; line-height: 1.6; }
-.held-knoepfe { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.75rem; }
-.held-punkte { display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; margin: 0; padding: 0; list-style: none; font-size: 0.95rem; }
-.held-punkte li { display: flex; align-items: center; gap: 0.4rem; margin: 0; }
-.held-punkte .symbol { color: var(--gruen); }
+.held-knoepfe { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.1rem; }
+.zusagen { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 2rem; padding: 0; list-style: none; color: #f0f6f2; font-size: 0.98rem; font-weight: 600; line-height: 1.3; }
+.zusagen li { margin: 0; }
+.zusagen a { display: flex; align-items: center; gap: 0.5rem; padding: 0.42rem 0.9rem 0.42rem 0.7rem; border: 1px solid #2b4436; border-radius: 1.2rem; background: rgba(79, 216, 137, 0.07); color: inherit; text-decoration: none; text-wrap: balance; transition: border-color 0.18s, background 0.18s; }
+.zusagen a:hover { border-color: var(--gruen); background: rgba(79, 216, 137, 0.15); }
+.zusagen .symbol { color: var(--gruen); }
+.held-klein { margin: 0; font-size: 0.95rem; }
 
 /* Beispieltag: Spuren über 24 Stunden, --a und --b sind Anfang und Ende in Stunden */
 .tag { --namen: 8.2rem; margin: 0; padding: 1.3rem 1.4rem 1.25rem; border: 1px solid var(--nacht-linie); border-radius: 22px; background: linear-gradient(180deg, #14201a, #0d1611); box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.8); }
@@ -451,7 +454,8 @@ a.karte:hover { transform: translateY(-3px); border-color: var(--akzent); }
   .rand { display: none; }
 }
 @media (max-width: 60rem) {
-  .held-spalten { grid-template-columns: minmax(0, 1fr); gap: 3rem; padding-block: 3.25rem 3.75rem; }
+  .held-spalten { grid-template-columns: minmax(0, 1fr); gap: 3rem; padding-block: 3rem 3.75rem; }
+  .held h1 { font-size: clamp(2.5rem, 5.5vw, 3.3rem); }
   .schrittkarten { gap: 0 1rem; }
   .zeigen { gap: 2rem; }
   .block { margin-block: 3.75rem; }

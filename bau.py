@@ -52,7 +52,7 @@ SEITEN = [
         "start",
         "start.html",
         "EOS plant, wann dein Akku lädt, wann dein E-Auto lädt und wann deine Geräte laufen. "
-        "In drei Schritten eingerichtet, kostenlos und quelloffen.",
+        "100 % cloudfrei, kein Abo, keine Registrierung. Open Source, alle Funktionen für jeden kostenlos.",
     ),
     (
         "lohnt-sich",

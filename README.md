@@ -16,19 +16,62 @@ Fehler im Programm ins [EOS-Repo](https://github.com/Akkudoktor-EOS/EOS/issues/n
 3. Nach jedem Speichern auf `main` baut GitHub die Seite neu. Nach etwa einer Minute ist sie online.
    Vorher prüft niemand. Größere Änderungen deshalb lieber als Pull Request.
 
-## Aufbau
+## Aufbau der Seite
+
+| Bereich | Seiten |
+|---|---|
+| Start | was EOS macht, die drei Schritte, was man braucht |
+| Lohnt es sich? | Rechner und die drei Verträge, die Geld bringen, dazu „Passt EOS zu mir?“ |
+| Einrichten | Schritt 1 bis 3, davor bei Bedarf „Rechner vorbereiten“ |
+| Geräte | Geräteliste mit Stand, dazu Wechselrichter, Deye und Balkonkraftwerk einbinden |
+| Hilfe | Häufige Fragen, Begriffe |
+| Von Hand | der Weg ohne Energiezentrale, für Fortgeschrittene |
 
 | Ordner oder Datei | Inhalt |
 |---|---|
-| `inhalt/` | eine Markdown-Datei je Seite |
+| `inhalt/` | eine Markdown-Datei je Seite, nur die Startseite ist HTML (`start.html`) |
 | `inhalt/bilder/` | Bilder |
-| `vorlage/` | HTML-Rahmen, CSS und JavaScript |
-| `bau.py` | baut die Seite nach `site/` und prüft alle Links |
+| `vorlage/` | HTML-Rahmen, CSS, JavaScript, Symbole und Zeichnungen (`bausteine.py`) |
+| `vorlage/rechner.js` | der Rechner auf „Lohnt es sich?“, seine Annahmen stehen oben in der Datei |
+| `vorlage/rechner-daten.json` | seine Zahlen: Börsenpreise, Sonne, Verbrauch und Netzentgelte |
+| `bau.py` | baut die Seite nach `site/` und prüft Links und HTML |
 | `.github/workflows/pages.yml` | baut und veröffentlicht bei jedem Speichern auf `main` |
 
-Marken wie `(tutorial-faq-kein-plan)=` über einer Überschrift werden zu Ankern. Darauf verlinkst du
-mit `[Text](#tutorial-faq-kein-plan)`, auch von anderen Seiten aus. Die Reihenfolge der Seiten steht
-in `bau.py` unter `SEITEN`.
+Die Seite lädt nichts von außen: keine Schriften, keine Skripte, keine fremden Bilder.
+
+## Bausteine in den Texten
+
+- Absätze, die mit **So sieht es richtig aus:**, **Achtung:** oder **Noch nicht am Gerät getestet:**
+  beginnen, werden zu farbigen Kästen. Folgt auf „So sieht es richtig aus“ ein Bild, steht es daneben.
+- `<div class="steckbrief">` um die Liste mit **Am Ende**, **Dauer** und **Du brauchst**
+- `<div class="handlungen">` um nummerierte Schritte, `<div class="handlungen galerie">` mit Bild je Schritt
+- `<details class="mehr">` für alles, was nur wenige brauchen
+- `<span class="stand gut">erprobt</span>` in der Geräteliste, auch `halb`, `offen` und `nein`
+- Marken wie `(tutorial-faq-kein-plan)=` über einer Überschrift werden zu Ankern. Darauf verlinkst du mit
+  `[Text](#tutorial-faq-kein-plan)`, auch von anderen Seiten aus.
+
+## Neue Seite aufnehmen
+
+1. Markdown-Datei in `inhalt/` anlegen, erste Überschrift mit `#`.
+2. In `bau.py` eintragen: `SEITEN` (Name, Datei, Beschreibung), `LEISTEN` (Leiste unter dem Kopf) und
+   `FUSS`. Bei Bedarf auch `WEITER` (Karte am Seitenende).
+3. Lokal bauen, bis die Prüfung ohne Befund endet.
+
+Fällt eine Seite weg oder heißt sie anders, kommt ihre alte Adresse in `UMLEITUNGEN`. Links zeigen auch
+aus dem Forum, der EOS-Doku und der Energiezentrale hierher.
+
+## Rechner aktuell halten
+
+Der Rechner läuft im Browser des Besuchers und schickt nichts weg. Einmal im Jahr, wenn die neuen
+Netzentgelte feststehen, brauchen seine Zahlen einen Blick:
+
+- **Netzentgelte:** in `vorlage/rechner-daten.json` bei `betreiber`, netto in Cent. `nt` billig, `st` normal,
+  `ht` teuer, `niedrig` und `hoch` die Uhrzeiten, `gilt` 0 ganzes Jahr, 1 April bis September, 2 Oktober bis
+  März. Das Jahr steht in `netzentgelt_jahr`.
+- **Börsenpreise und Sonne:** ein Jahr in Stundenwerten, Quellen und Lizenzen stehen auf der Seite selbst.
+- **Gebühren und Vergütung:** oben in `vorlage/rechner.js`.
+
+Ändert sich etwas, passt du auch die Texte in `inhalt/lohnt-sich.md` an: Annahmen, Jahr und Quellen.
 
 ## Lokal ansehen
 
@@ -37,11 +80,19 @@ pip install markdown-it-py==4.3.0 mdit-py-plugins==0.7.0
 python bau.py
 ```
 
-Danach liegt die Seite in `site/`. Die Link-Prüfung am Ende muss „ohne Befund“ melden.
+Oder ohne Installation:
+
+```
+uv run --no-project --with markdown-it-py==4.3.0 --with mdit-py-plugins==0.7.0 python bau.py
+```
+
+Danach liegt die Seite in `site/`, eine Vorschau in einer einzigen Datei in `vorschau/index.html`. Die
+Prüfung am Ende muss „ohne Befund“ melden.
 
 ## Schreibregeln
 
 - Du-Form, kurze Sätze, einfache Wörter. Fachwörter beim ersten Mal erklären.
 - Handgriffe als nummerierte Schritte, je Schritt eine Sache.
 - Keine Kürzel. Titel nennen die Tätigkeit und heißen überall gleich.
-- Werte und Menünamen so schreiben, wie sie im Dashboard stehen.
+- Werte und Menünamen so schreiben, wie sie im Programm stehen.
+- Bilder als PNG oder JPEG und ohne private Daten: keine Adressen, Koordinaten, Namen oder Seriennummern.

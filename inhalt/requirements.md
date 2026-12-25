@@ -1,104 +1,84 @@
 % SPDX-License-Identifier: Apache-2.0
 (requirements-page)=
 
-# Was brauche ich für EOS?
+# Passt EOS zu mir?
 
-EOS rechnet einen Plan: wann der Akku lädt oder entlädt, wann das E-Auto lädt, wann die Wärmepumpe
-läuft. Schalten tut EOS nichts selbst, das übernimmt deine Hausautomation.
+EOS rechnet, wann dein Akku lädt oder entlädt, wann das E-Auto lädt und wann die Spülmaschine läuft.
+Diese drei Fragen klären, ob das bei dir geht.
 
-## Kurz-Check: Passt EOS zu mir?
+## Kurz-Check
 
-- [ ] Ich habe etwas, das sich zeitlich verschieben lässt: einen Akku, ein E-Auto, eine Wärmepumpe
-  oder große Haushaltsgeräte.
-- [ ] Ich nutze Home Assistant oder Node-RED, oder ich will eines davon einrichten.
-- [ ] Bei mir kann ein Rechner rund um die Uhr laufen.
+- [ ] Ich habe etwas, das sich zeitlich verschieben lässt: einen Akku, ein E-Auto oder große
+  Haushaltsgeräte.
+- [ ] Ich nutze Home Assistant, oder ich will es einrichten.
+- [ ] Bei mir kann ein kleiner Rechner rund um die Uhr laufen. Läuft bei dir schon Home Assistant, ist das
+  erfüllt.
 
-Treffen alle drei Punkte zu, passt EOS zu dir. **Geld spart die Akkusteuerung erst mit einem
-dynamischen Stromtarif.** Mit festem Tarif kannst du EOS ausprobieren und sehen, was deine Anlage tut.
-Zum **Ausprobieren** brauchst du nur einen Rechner mit Home Assistant OS oder Docker:
-[Schritt 1: EOS installieren und ersten Plan ansehen](#tutorial-install-page). Alles Weitere auf
-dieser Seite brauchst du erst, wenn EOS steuern soll.
+**Dreimal ja? Dann passt EOS zu dir.** Leg am besten gleich ein kostenloses
+[GitHub-Konto](https://github.com/signup) an, das brauchst du in Schritt 2. Ohne Home Assistant geht es
+nur [von Hand](von-hand.md).
+
+## Lohnt es sich?
+
+**EOS spart Geld, wenn dein Strom mal billig und mal teuer ist.** Das geht mit einem dynamischen
+Stromtarif, mit einem Netzentgelt nach Uhrzeit (§ 14a) und mit Direktvermarktung. Was das bei dir ungefähr
+bringt, zeigt der [Rechner](lohnt-sich.md). Mit festem Tarif kannst du EOS ausprobieren und sehen, was deine
+Anlage tut.
+
+Dein dynamischer Tarif, zum Beispiel Tibber, aWATTar oder Rabot, muss nicht eigens unterstützt werden: Er
+folgt dem Börsenpreis, den EOS abruft. EOS selbst ist kostenlos und braucht kein Konto.
+
+## So arbeitet EOS
 
 ```mermaid
 flowchart LR
     M["Messwerte<br/>Ladestand, Verbrauch"] --> EOS["EOS<br/>rechnet den Plan"]
     P["Prognosen<br/>PV, Preis, Wetter"] --> EOS
-    EOS --> S["Steuerweg<br/>Home Assistant oder Node-RED"]
-    S --> G["Geräte<br/>Wechselrichter, Wallbox, Wärmepumpe"]
-    G -. "neue Messwerte" .-> M
+    EOS --> S["Energiezentrale<br/>zeigt und schaltet"]
+    S --> G["Geräte<br/>Wechselrichter, Wallbox, Steckdosen"]
+    G -. "mit neuen Messwerten" .-> M
 ```
 
-## Zum Nachschlagen
+Am wichtigsten ist der Ladestand des Akkus: Damit beginnt der Plan. Hausverbrauch, Netzbezug und der
+Ladestand des E-Autos machen ihn genauer. Ohne gemessenen Verbrauch rechnet EOS mit einem typischen
+Tagesverlauf aus deinem Jahresverbrauch. Details stehen unter [Messwerte](#measurement-page) (englisch).
 
-### Rechner
+## Welcher Rechner reicht?
 
-Geeignet sind Rechner mit 64 Bit, die immer laufen: ein Home-Assistant-Server, ein Mini-PC, ein NAS mit
-Docker oder ein Raspberry Pi 4/5. Für den Raspberry Pi empfehlen wir vorläufig 4 GB Arbeitsspeicher;
-ob 2 GB reichen, ist noch nicht gemessen. Zum Start reicht eine SD-Karte ab 32 GB, für den Dauerbetrieb
-ist eine SSD besser. Ein Laptop reicht zum Ausprobieren. 32-Bit-Systeme (armv6, armv7) gehen nur mit
-Selbstkompilieren; ob dein Rechner 64 Bit hat, zeigt `uname -m` (`aarch64` oder `x86_64`). Noch nichts
-eingerichtet? Siehe [Rechner vorbereiten](#tutorial-prepare-page). Mehr unter
+**Läuft bei dir schon Home Assistant OS, reicht der Rechner.** Sonst nimm einen, der immer an ist: einen
+Raspberry Pi 4 oder 5 oder einen Mini-PC, siehe [Rechner vorbereiten](#tutorial-prepare-page).
+
+<details class="mehr"><summary>Genauer</summary>
+
+Der Rechner braucht 64 Bit. Es geht auch ein NAS mit Docker. Für den Raspberry Pi empfehlen wir vorläufig
+4 GB Arbeitsspeicher; ob 2 GB reichen, ist noch nicht gemessen. Zum Start reicht eine SD-Karte ab 32 GB,
+für den Dauerbetrieb ist eine SSD besser. 32-Bit-Systeme (armv6, armv7) gehen nur mit Selbstkompilieren;
+ob dein Rechner 64 Bit hat, zeigt `uname -m` (`aarch64` oder `x86_64`). Mehr unter
 [EOS auf kleinen Geräten](#smalldevices-page).
 
-<!-- TODO vor Veröffentlichung: RAM- und CPU-Bedarf auf Raspberry Pi 4 (4 GB), Raspberry Pi 5 und
-einem Home-Assistant-Gerät messen und hier als Mindestwerte eintragen. -->
+Die Energiezentrale braucht **Home Assistant 2026.11 oder neuer** und EOS ab Version 0.4.
 
-### Steuerweg
+</details>
 
-Der Steuerweg liest den Plan von EOS, schaltet deine Geräte und liefert EOS die Messwerte.
+## Welche Geräte gehen?
 
-| Steuerweg | Passt für dich, wenn | Anleitung |
-| --- | --- | --- |
-| Home Assistant | du es schon nutzt oder neu anfängst | [Akku steuern mit Home Assistant](#tutorial-battery-ha-page) |
-| Node-RED | du deine Anlage gern selbst verdrahtest | [Akku steuern mit Node-RED](#tutorial-battery-nodered-page) |
-| Eigene Software | du programmierst | [Server-API](#server-api-page) |
-
-Der Home-Assistant-Adapter geht nur, wenn EOS als Add-on unter **Home Assistant OS** läuft. Wer Home
-Assistant selbst in Docker betreibt, nimmt Node-RED. Ein E-Auto bindest du über Home Assistant oder
-Node-RED an, zum Beispiel mit evcc; einen eigenen evcc-Adapter hat EOS nicht.
-
-### Geräte
-
-- **Akku oder Hybrid-Wechselrichter:** Dein Steuerweg muss die Betriebsart umschalten können, mindestens
-  zwischen „aus dem Netz laden“ und „Eigenverbrauch“. Mit „Akku halten“ folgt der Akku dem Plan
-  genauer. Welche Integration das bei Deye, Fronius, Huawei, Sungrow und anderen kann, steht unter
-  [Wechselrichter in Home Assistant einbinden](#tutorial-inverter-ha-page). Für Deye gibt es eine
-  [eigene Anleitung](#inverter-ha-deye).
-- **Balkonkraftwerk:** Ohne Speicher gibt es nichts zu steuern. Mit Speicher lohnt sich EOS vor allem,
-  wenn er aus dem Netz laden kann, siehe
-  [Balkonkraftwerk mit Speicher einbinden](#inverter-ha-balcony).
-- **E-Auto:** eine Wallbox, die sich starten und stoppen lässt.
-- **Haushaltsgeräte:** eine schaltbare Steckdose oder ein Gerät mit Startzeit, siehe
-  [Haushaltsgeräte](resource.md#home-appliance).
-- **Wärmepumpe oder Klimagerät:** für Fortgeschrittene; fang mit dem Akku an.
-
-### Messwerte
-
-Am wichtigsten ist der Ladestand des Akkus (SoC) als Startpunkt des Plans. Hausverbrauch, Netzbezug,
-Einspeisung und der Ladestand des E-Autos machen den Plan genauer. Ohne gemessenen Verbrauch rechnet
-EOS mit einem Standard-Lastprofil aus deinem Jahresverbrauch. Details unter [Messwerte](#measurement-page).
-
-### Tarif
-
-Dein dynamischer Tarif (zum Beispiel Tibber, aWATTar, Rabot) muss nicht eigens unterstützt werden: Er
-folgt dem Börsenpreis, den EOS abruft. Aufschläge, Netzentgelte und Steuern trägst du als Gebühren ein,
-siehe [Strompreis und Gebühren eintragen](#tutorial-prices-page). Einen festen Tarif trägst du als einen
-Preis ein; sparen kann die Akkusteuerung damit nichts. EOS selbst ist kostenlos und braucht kein Konto.
+Wechselrichter, Wallboxen und Haushaltsgeräte stehen mit ihrem Stand unter
+[Welche Geräte gehen mit EOS?](geraete.md)
 
 (requirements-risk)=
 
 ## Risiko und Rückweg
 
-- **Die Anleitungen zu Schritt 1 und 2 schalten nichts.** Erst die Automation oder der Flow aus
-  Schritt 3, den du selbst einschaltest, setzt Befehle an deinen Wechselrichter.
+- **Schritt 1 und 2 schalten nichts.** Geschaltet wird erst, wenn du selbst die Steuerung einschaltest.
 - **Grenzen bleiben beim Gerät.** Mindestladestand, Ladestrom und Schutzabschaltungen setzen weiterhin
   dein Wechselrichter und das BMS durch.
-- **Zurück zum Normalbetrieb:** Automation oder Flow ausschalten und den Wechselrichter einmal von Hand
-  auf seine normale Betriebsart stellen. Sonst bleibt er in der zuletzt gesetzten Betriebsart. Für den
-  Deye stehen die Schritte unter [Zurück zum Normalbetrieb](#inverter-ha-deye-back).
-- **Wenn etwas ausfällt:** Schlägt ein Planlauf fehl oder fällt der Rechner aus, bleibt der letzte
-  Befehl stehen, zum Beispiel Laden aus dem Netz. Ein fertiger Baustein, der dann auf Eigenverbrauch
-  zurückstellt, ist in Arbeit. Bis dahin: Schau in den ersten Tagen täglich nach, ob der Plan aktuell
-  ist.
+- **Zurück zum Normalbetrieb:** In der Energiezentrale **Steuerung zurückgeben**. Bei eigener
+  Automation oder Flow: ausschalten und den Wechselrichter einmal von Hand auf seine normale
+  Betriebsart stellen. Für den Deye stehen die Schritte unter
+  [Zurück zum Normalbetrieb](#inverter-ha-deye-back).
+- **Wenn etwas ausfällt:** Die Energiezentrale schaltet die Steuerung bei Steuerfehlern und längerem
+  Verbindungsausfall ab. Fällt der ganze Rechner aus, kann das Gerät in der letzten Einstellung
+  bleiben, zum Beispiel beim Laden aus dem Netz. Das gilt auch für eigene Automationen und Flows.
+  Schau in den ersten Tagen täglich nach, ob alles läuft.
 
 <!-- TODO: Rückfall-Regel als fertigen Baustein in examples/akku-homeassistant und examples/akku-nodered. -->

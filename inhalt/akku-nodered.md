@@ -3,12 +3,17 @@
 
 # Akku steuern mit Node-RED
 
-**Einstieg, Schritt 3 von 3** · [alle Schritte](anleitungen.md)
+Für alle, die ihre Anlage gern selbst verdrahten. Home Assistant brauchst du dafür nicht.
 
-**Am Ende** schickt ein Node-RED-Flow den Ladestand deines Akkus an EOS, empfängt nach jedem Lauf,
-was der Akku tun soll, und stellt deinen Wechselrichter danach ein.
+<div class="steckbrief">
 
-**Dauer:** etwa 3 Stunden · **Schwierigkeit:** mittel · Ein Wort unklar? Siehe [Begriffe](#terms-page).
+- **Am Ende** schickt dein Flow den Ladestand an EOS, empfängt nach jedem Lauf, was der Akku tun soll,
+  und stellt den Wechselrichter danach ein.
+- **Dauer** etwa 3 Stunden
+- **Du brauchst** einen dynamischen Tarif, ein laufendes Node-RED und einen Wechselrichter, den Node-RED
+  schalten kann
+
+</div>
 
 **Noch in Arbeit:** Die Schritte stehen, der fertige Beispiel-Flow und Screenshots fehlen noch.
 Bis dahin hilft das [Forum](https://akkudoktor.net/c/akkudoktor-eos/fragen-und-hilfe/85).
@@ -23,17 +28,15 @@ flowchart LR
     NR --> W
 ```
 
-## Du brauchst
+## Prüf das zuerst
 
-- [ ] einen **dynamischen Stromtarif**. Mit festem Tarif spart die Steuerung nichts.
-- [ ] [Schritt 1](eos-installieren.md) und [Schritt 2](preise-eintragen.md) erledigt
-- [ ] eine laufende Node-RED-Instanz, die EOS im Netz erreicht
-- [ ] einen Weg von Node-RED zu deinem Wechselrichter, zum Beispiel per Modbus oder MQTT, der die
-  Betriebsart setzen kann. Beim Deye geht das mit SolarAssistant, siehe
+- [ ] Du hast einen **dynamischen Stromtarif**. Mit festem Tarif spart die Steuerung nichts.
+- [ ] Deine [Werte](eos-selbst-einrichten.md) und [Preise](preise-eintragen.md) sind in EOS eingetragen.
+- [ ] EOS erreicht dein Node-RED im Netz.
+- [ ] Node-RED kennt den Ladestand deines Akkus und kann am Wechselrichter die Betriebsart setzen, zum
+  Beispiel per Modbus oder MQTT. Beim Deye geht das mit SolarAssistant, siehe
   [andere Wege zum Deye](#inverter-ha-deye-other).
-- [ ] den Ladestand deines Akkus als Wert in Node-RED
-
-Lies vorher [Risiko und Rückweg](#requirements-risk).
+- [ ] Du hast [Risiko und Rückweg](#requirements-risk) gelesen.
 
 ## 1. Adapter einschalten
 
@@ -60,8 +63,8 @@ ohne Zugangsdaten), im CI parsen und hier einbinden, dazu ein Bild des Flows. --
 ## 3. Ladestand senden
 
 Der Flow schickt den Ladestand jede Minute an EOS, als Wert von 0 bis 1 (`0.55` statt 55 %).
-`battery1` ist der Name deines Akkus aus [Schritt 1](eos-installieren.md), ohne diesen Akku lehnt
-EOS den Wert ab:
+`battery1` ist der Name, den du deinem Akku beim [Eintragen der Werte](eos-selbst-einrichten.md) gegeben
+hast. Ohne diesen Akku lehnt EOS den Wert ab:
 
 ```text
 PUT http://<adresse-von-eos>:8503/v1/measurement/value
@@ -69,8 +72,7 @@ PUT http://<adresse-von-eos>:8503/v1/measurement/value
 ```
 
 Das ist eine einzige Adresse ohne Zeilenumbruch. Für `<jetzt>` setzt der Flow bei jedem Senden die
-aktuelle Zeit ein, zum Beispiel
-`2026-01-31T12:00:00`. Ist der letzte Wert älter als fünf Minuten, rechnet EOS mit leerem Akku.
+aktuelle Zeit ein, zum Beispiel `2026-01-31T12:00:00`. Ist der letzte Wert älter als fünf Minuten, rechnet EOS mit leerem Akku.
 
 Mehr dazu unter [Messwerte](#measurement-page).
 
@@ -103,8 +105,3 @@ aktuellen Zeitabschnitt:
   Eigenverbrauch, siehe [Risiko und Rückweg](#requirements-risk).
 
 <!-- TODO: weitere Fehler aus Forum und Neulingstest. -->
-
-## Weiter mit
-
-Du hast den Einstieg geschafft. E-Auto, Haushaltsgeräte und Wärmepumpe folgen, siehe
-[alle Schritte](anleitungen.md).

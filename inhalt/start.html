@@ -1,0 +1,122 @@
+<!-- Startseite. Platzhalter: {{seite:kurzname#marke}}, {{bild:datei}}, {{icon:name}}, {{tagesbild}} -->
+<div class="held">
+  <div class="breite held-spalten">
+    <div class="held-text">
+      <h1>Strom nutzen, wenn er <em>günstig</em> ist.</h1>
+      <p class="held-satz">EOS plant jeden Tag, wann dein Akku lädt, wann dein E&#8209;Auto lädt und wann die
+        Spülmaschine läuft. Dafür schaut es auf Sonne, Strompreis und deinen Verbrauch.</p>
+      <p class="held-knoepfe">
+        <a class="knopf" href="{{seite:start#einrichten}}">In 3 Schritten einrichten {{icon:pfeil}}</a>
+        <a class="knopf still" href="{{seite:lohnt-sich}}">Lohnt es sich bei mir?</a>
+      </p>
+      <ul class="held-punkte">
+        <li>{{icon:haken}} kostenlos und quelloffen</li>
+        <li>{{icon:haken}} läuft bei dir zu Hause</li>
+        <li>{{icon:haken}} schaltet nur, was du freigibst</li>
+      </ul>
+    </div>
+    {{tagesbild}}
+  </div>
+</div>
+
+<div class="breite">
+
+<section class="block" id="einrichten" aria-labelledby="einrichten-titel">
+  <div class="block-kopf">
+    <h2 id="einrichten-titel">In drei Schritten eingerichtet</h2>
+    <p>Läuft Home Assistant schon, siehst du nach etwa einer Stunde deinen ersten Plan. In Schritt 1 und 2
+      schaltet EOS nichts.</p>
+  </div>
+  <ol class="schrittkarten">
+    <li>
+      <a class="schrittkarte" href="{{seite:eos-installieren}}">
+        <span class="schrittbild">{{bild-schritt:1}}</span>
+        <span class="schritt-text">
+          <span class="nummer">1</span>
+          <strong>EOS installieren</strong>
+          <span>Das Programm, das deinen Plan rechnet. Du holst es mit ein paar Klicks in Home Assistant.</span>
+          <span class="zeit">{{icon:uhr}} etwa 15 Minuten</span>
+        </span>
+      </a>
+      <p class="vorher">Noch kein Home Assistant? <a href="{{seite:rechner-vorbereiten}}">Rechner vorbereiten</a></p>
+    </li>
+    <li>
+      <a class="schrittkarte" href="{{seite:energiezentrale-einrichten}}">
+        <span class="schrittbild">{{bild-schritt:2}}</span>
+        <span class="schritt-text">
+          <span class="nummer">2</span>
+          <strong>Energiezentrale einrichten</strong>
+          <span>Sie fragt nach Solaranlage, Akku und Stromtarif. Danach siehst du deinen ersten Plan.</span>
+          <span class="zeit">{{icon:uhr}} 30 bis 60 Minuten</span>
+        </span>
+      </a>
+      <p class="vorher">Solaranlage noch nicht in Home Assistant? <a href="{{seite:wechselrichter-einbinden}}">Erst einbinden</a></p>
+    </li>
+    <li>
+      <a class="schrittkarte" href="{{seite:steuerung-einschalten}}">
+        <span class="schrittbild">{{bild-schritt:3}}</span>
+        <span class="schritt-text">
+          <span class="nummer">3</span>
+          <strong>Steuerung einschalten</strong>
+          <span>Schau ein, zwei Tage zu. Dann gibst du ein Gerät nach dem anderen frei.</span>
+          <span class="zeit">{{icon:uhr}} je Gerät etwa 20 Minuten</span>
+        </span>
+      </a>
+      <p class="vorher">Lieber nur zuschauen? Dann hör einfach nach Schritt 2 auf.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="block zeigen" aria-labelledby="zeigen-titel">
+  <div class="zeigen-text">
+    <h2 id="zeigen-titel">Alles auf einen Blick</h2>
+    <p>Die Energiezentrale sitzt in Home Assistant, am Rechner und auf dem Handy.</p>
+    <ul class="zeigen-punkte">
+      <li>{{icon:sonne}}<span><strong>Jetzt</strong> wohin dein Strom gerade fließt</span></li>
+      <li>{{icon:uhr}}<span><strong>Gleich</strong> was EOS als Nächstes vorhat und was der Strom dann kostet</span></li>
+      <li>{{icon:haken}}<span><strong>Jederzeit</strong> mit einem Klick <a href="{{seite:steuerung-einschalten#tutorial-control-off}}">wieder ausschalten</a></span></li>
+    </ul>
+  </div>
+  <figure>
+    <img src="{{bild:ez-energiefluss.jpg}}" alt="Energiefluss in der Energiezentrale: Solaranlage, Netz und Speicher links, Haus, E-Auto und Wärmepumpe rechts" width="590" height="430" loading="lazy">
+    <figcaption>Energiefluss in der Energiezentrale, hier ein Beispielhaushalt</figcaption>
+  </figure>
+</section>
+
+<section class="block zweier" aria-label="Voraussetzungen und Geräte">
+  <div class="tafel">
+    <h2>Das brauchst du</h2>
+    <ul class="brauchen">
+      <li>{{icon:akku}}<span><strong>Etwas zum Verschieben</strong> Akku, E-Auto oder große Haushaltsgeräte</span></li>
+      <li>{{icon:rechner}}<span><strong>Home Assistant</strong> auf einem kleinen Rechner, der immer läuft</span></li>
+      <li>{{icon:konto}}<span><strong>Ein GitHub-Konto</strong> kostenlos, nur für die Installation</span></li>
+      <li>{{icon:preis}}<span><strong>Am besten einen dynamischen Tarif</strong> <a href="{{seite:lohnt-sich}}">was er bei dir bringt</a></span></li>
+    </ul>
+    <p><a class="mehr-link" href="{{seite:was-brauche-ich}}">Genauer nachlesen {{icon:pfeil}}</a></p>
+  </div>
+  <div class="tafel">
+    <h2>Geht das mit deinen Geräten?</h2>
+    <p>Planen geht mit jedem Wechselrichter, dessen Werte Home Assistant kennt. Fürs Steuern zählt, was
+      schon erprobt ist:</p>
+    <dl class="erprobt">
+      <dt><span class="stand gut">erprobt</span></dt><dd>Fronius GEN24, Victron GX, Deye mit SolarAssistant*, go-e, NRGkick, Home Connect*</dd>
+      <dt><span class="stand halb">im Praxistest</span></dt><dd>Huawei SUN2000</dd>
+      <dt><span class="stand offen">nur simuliert</span></dt><dd>Wallboxen mit OCPP, Deye per Kabel</dd>
+      <dt><span class="stand nein">nur planen</span></dt><dd>SMA</dd>
+    </dl>
+    <p class="leise">* ab Version 1.4.0, gerade als <a href="{{seite:geraete#devices-beta}}">Vorabversion</a></p>
+    <p><a class="mehr-link" href="{{seite:geraete}}">Alle Geräte ansehen {{icon:pfeil}}</a></p>
+  </div>
+</section>
+
+<section class="block" aria-label="Hilfe">
+  <ul class="wege">
+    <li><a href="{{seite:haeufige-fragen}}">{{icon:frage}}<span><strong>Häufige Fragen</strong> Kurze Antworten, auch wenn etwas klemmt</span></a></li>
+    <li><a href="https://akkudoktor.net/c/akkudoktor-eos/fragen-und-hilfe/85">{{icon:sprechen}}<span><strong>Im Forum fragen</strong> Andere Nutzer helfen dir weiter</span></a></li>
+    <li><a href="https://tools.akkudoktor.net/eos/#fund">{{icon:herz}}<span><strong>EOS unterstützen</strong> Crowdfunding, und wofür das Geld ausgegeben wird</span></a></li>
+  </ul>
+  <p class="von-hand-hinweis">{{icon:werkzeug}}<span><strong>Kein Home Assistant, sondern zum Beispiel ioBroker? Oder lieber alles selbst in der Hand?</strong>
+    Für Fortgeschrittene geht es auch ohne Energiezentrale: <a href="{{seite:von-hand}}">EOS von Hand einrichten</a></span></p>
+</section>
+
+</div>

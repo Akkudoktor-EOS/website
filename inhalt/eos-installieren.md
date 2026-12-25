@@ -1,56 +1,69 @@
 % SPDX-License-Identifier: Apache-2.0
 (tutorial-install-page)=
 
-# EOS installieren und ersten Plan ansehen
+# EOS installieren
 
-**Einstieg, Schritt 1 von 3** · [alle Schritte](anleitungen.md)
+EOS ist das Programm, das deinen Plan rechnet. Du holst es als App in Home Assistant.
 
-**Am Ende** siehst du im Dashboard einen Plan für deine Anlage: wann der Akku laden oder entladen würde.
-**Geschaltet wird nichts**, du kannst also nichts kaputt machen.
+<div class="steckbrief">
 
-**Dauer:** etwa 30 Minuten, wenn Home Assistant OS oder Docker schon läuft · **Schwierigkeit:** leicht · Ein
-Wort unklar? Siehe [Begriffe](#terms-page).
+- **Am Ende** läuft EOS. Geschaltet wird nichts.
+- **Dauer** etwa 15 Minuten
+- **Du brauchst** Home Assistant OS: In den *Einstellungen* gibt es dort den Punkt **Apps**. Noch
+  keins? [Rechner vorbereiten](rechner-vorbereiten.md)
 
-<!-- TODO: Screenshot des fertigen Plans hier einfügen; Dauer im Neulingstest messen. -->
+</div>
 
-## Du brauchst
+<div class="handlungen galerie">
 
-- [ ] einen Rechner mit **Home Assistant OS** oder **Docker**. Noch keinen? Dann zuerst
-  [Rechner vorbereiten](rechner-vorbereiten.md).
-- [ ] deine Adresse
-- [ ] je Dachfläche: Leistung in kWp, Neigung, Himmelsrichtung
-- [ ] deinen Wechselrichter: Nennleistung in kW (Datenblatt)
-- [ ] deinen Akku: Kapazität laut Datenblatt in kWh, größte Lade- und Entladeleistung in kW (Datenblatt von
-  Akku und Wechselrichter, der kleinere Wert zählt)
-- [ ] deinen Jahresverbrauch in kWh (steht auf der Stromrechnung)
-- [ ] deine Einspeisevergütung in Cent je kWh. Bekommst du keine, zum Beispiel beim Balkonkraftwerk,
-  ist sie `0`.
-- [ ] bei festem Stromtarif: deinen Preis in Cent je kWh
+1. **Öffne die Apps.** *Einstellungen → Apps*.
 
-## 1. EOS starten
+   ![Einstellungen mit dem markierten Punkt Apps](bilder/ha-einstellungen-apps.jpg)
 
-### Mit Home Assistant OS
+2. **Öffne den App-Store.** Unten rechts auf **App installieren**. Du bist richtig, wenn oben
+   **App-Store** steht.
 
-1. Klicke auf diesen Knopf. Er öffnet dein Home Assistant und trägt die Quelle für EOS ein. Beim
-   ersten Mal fragt die Seite nach der Adresse deines Home Assistant, meist
-   `http://homeassistant.local:8123`.
+   ![Der Knopf App installieren unten rechts](bilder/ha-app-installieren.jpg)
 
-   [![EOS-Quelle zu Home Assistant hinzufügen](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FAkkudoktor-EOS%2FEOS)
+3. **Öffne die Quellen.** Im App-Store oben rechts auf **⋮**, dann **Repositorys**.
 
-   Klappt der Knopf nicht: *Einstellungen → Add-ons → Add-on-Store*, oben rechts *⋮ → Repositories*,
-   dort `https://github.com/Akkudoktor-EOS/EOS` eintragen. Je nach Version heißt der Punkt *Add-ons*
-   oder *Apps*.
-2. Im Add-on-Store **Akkudoktor-EOS** installieren und starten, dann **Open Web UI** klicken. Das
-   Installieren dauert auf einem Raspberry Pi einige Minuten.
+   ![Menü mit dem markierten Eintrag Repositorys](bilder/ha-appstore-menue.jpg "schmal")
 
-### Mit Docker
+4. **Sag Home Assistant, wo EOS liegt.** EOS wird auf github.com entwickelt, von dort holt Home
+   Assistant es. Unten rechts auf **Hinzufügen**, diese Adresse einfügen, noch einmal **Hinzufügen**:
 
-Mit Docker kannst du den Akku später nur über Node-RED steuern, und diese Anleitung ist noch nicht
-fertig. Für [Schritt 3](akku-homeassistant.md) mit Home Assistant brauchst du das Add-on.
+   ```text
+   https://github.com/Akkudoktor-EOS/EOS
+   ```
 
-1. Lege einen Ordner `eos` an und darin die Datei `docker-compose.yaml` mit diesem Inhalt. Ersetze
-   `hier-ein-langes-zufaelliges-wort` durch ein langes Wort, das du dir ausdenkst. Damit sichert das
-   Dashboard deine Anmeldung; merken musst du es dir nicht.
+   ![Dialog Repository hinzufügen mit der Adresse](bilder/ha-repository.jpg)
+
+5. **Such EOS.** Zurück mit **←**, oben **Akkudoktor** eintippen und auf die Karte klicken.
+
+   ![Suchergebnis Akkudoktor-EOS](bilder/ha-eos-suchen.jpg)
+
+6. **Installiere EOS.** Klick auf **Installieren**. Das dauert 5 bis 15 Minuten. Der Knopf dreht sich
+   nur, das ist normal. Steht danach wieder **Installieren** da, lade die Seite neu (Taste F5).
+
+   ![Seite der App Akkudoktor-EOS mit dem markierten Knopf Installieren](bilder/ha-eos-installieren.jpg)
+
+7. **Starte EOS.** Klick auf **Starten**.
+
+   ![Seite der App mit dem markierten Knopf Starten](bilder/ha-eos-starten.jpg)
+
+</div>
+
+**So sieht es richtig aus:** Oben steht **Wird ausgeführt**, und **Benutzeroberfläche öffnen** zeigt
+das Dashboard von EOS. Eintragen musst du dort nichts, das macht Schritt 2.
+
+![EOS wird ausgeführt, Knopf Benutzeroberfläche öffnen](bilder/ha-eos-laeuft.jpg)
+
+(install-docker)=
+
+<details class="mehr"><summary>Du hast Docker statt Home Assistant OS?</summary>
+
+1. Leg einen Ordner `eos` an und darin die Datei `docker-compose.yaml`. Ersetze
+   `hier-ein-langes-zufaelliges-wort` durch ein langes Wort deiner Wahl. Du brauchst es nie wieder.
 
    ```yaml
    services:
@@ -67,6 +80,7 @@ fertig. Für [Schritt 3](akku-homeassistant.md) mit Home Assistant brauchst du d
          - EOS_SERVER__EOSDASH_HOST=0.0.0.0
          - EOS_SERVER__EOSDASH_PORT=8504
          - EOS_SERVER__EOSDASH_SESSKEY=hier-ein-langes-zufaelliges-wort
+         - EOS_EMS__MODE=OPTIMIZATION
        ports:
          - "8503:8503"
          - "8504:8504"
@@ -74,159 +88,24 @@ fertig. Für [Schritt 3](akku-homeassistant.md) mit Home Assistant brauchst du d
          - ./data:/data
    ```
 
-   Auf dem Raspberry Pi geht das mit `mkdir eos && cd eos && nano docker-compose.yaml`: Inhalt per
-   Rechtsklick einfügen, *Strg+O*, *Enter*, *Strg+X*.
-2. Im Ordner `eos` den Befehl `docker compose up -d` eingeben. Beim ersten Mal dauert das ein paar Minuten.
-3. Im Browser `http://<adresse-des-rechners>:8504` öffnen, auf dem Laptop selbst `http://localhost:8504`.
-   Die Adresse zeigt auf dem Pi der Befehl `hostname -I`.
+2. Im Ordner `eos` eingeben: `docker compose up -d`.
+3. `http://<adresse-des-rechners>:8504` im Browser öffnet das Dashboard. Für die Energiezentrale ist
+   später die Adresse mit `:8503` richtig.
 
-**So sieht es richtig aus:** Das Dashboard EOSdash öffnet sich, oben steht ein Menü.
+Läuft EOS schon mit Docker? Dann muss `ems.mode` auf `OPTIMIZATION` stehen (Dashboard, Menü
+**Config**). Ohne Home Assistant geht es danach [von Hand](von-hand.md) weiter.
 
-## 2. Setup ausfüllen
+</details>
 
-Wähle im Menü **Setup**. Das Dashboard ist englisch. Oben stehen die Seiten des Setups: Ein Haken
-heißt fertig, ein Warnzeichen heißt, dass noch etwas fehlt. Jede Einstellung ist eine Karte: anklicken,
-den Wert ins Feld **update** tippen und Enter drücken, oder einen Wert auswählen und **Set** klicken.
-Dezimalzahlen mit Punkt: `9.6`, nicht `9,6`. EOS speichert jeden Wert von selbst.
+<details class="mehr"><summary>Klappt nicht?</summary>
 
-EOS rechnet in Watt, Wattstunden und Euro: 5 kW sind `5000`, 10 kWh sind `10000`, 8 ct sind `0.08`.
-Ausnahmen: Die PV-Leistung bleibt in kWp, der Jahresverbrauch in kWh.
+- **Der Knopf dreht sich lange:** Home Assistant baut EOS gerade. Nicht abbrechen.
+- **Dashboard geht nicht auf:** ein, zwei Minuten warten, dann in der App den Reiter *Protokoll*
+  ansehen. `Missing or invalid PV` ist dort normal, bis Schritt 2 fertig ist.
+- **„502 Bad Gateway“:** App auf Version 0.4.0 oder neuer aktualisieren,
+  [mehr dazu](#tutorial-faq-502).
+- **Protokoll meldet „X86_V2“:** In Proxmox den CPU-Typ auf `host` stellen,
+  [mehr dazu](#tutorial-faq-x86).
+- **Docker:** Fehlt bei `docker ps` die Zeile `akkudoktoreos`, noch einmal `docker compose up -d`.
 
-Du füllst sechs Seiten aus. **Weather, Measurements und Home Assistant überspringst du.** Bei Weather
-und Measurements bleibt danach ein Warnzeichen stehen. Das ist normal: Wetter braucht dieser Plan
-nicht, die Messwerte kommen in Schritt 3.
-
-### Location
-
-In Google Maps mit der rechten Maustaste auf dein Haus klicken. Die zwei Zahlen oben, zum Beispiel
-`48.137, 11.575`, trägst du ein: die erste in `general.latitude`, die zweite in `general.longitude`.
-
-### Horizons and energy management
-
-Stelle `ems.mode` auf `OPTIMIZATION`. Als Home-Assistant-Add-on steht das schon so. Mit Docker steht
-dort ab Werk `DISABLED`, dann rechnet EOS keinen Plan.
-
-### PV system
-
-EOS rechnet die PV-Prognose selbst, aus dem Wetter für deinen Standort.
-
-1. Stelle `pvforecast.provider` auf `PVForecastAkkudoktor`.
-2. Öffne die Karte `pvforecast.planes` und klicke für **jede Dachfläche** einmal auf **Add item**.
-   Trage je Fläche ein:
-
-| Feld | Bedeutung | Süddach | Ost/West |
-| --- | --- | --- | --- |
-| `peakpower` | Leistung der Fläche in kWp | `9.6` | `5.0` und `5.0` |
-| `surface_tilt` | Neigung in Grad, flach = 0 | `30` | `15` und `15` |
-| `surface_azimuth` | Richtung: Ost 90, **Süd 180**, West 270 | `180` | `90` und `270` |
-| `inverter_paco` | Leistung des Wechselrichters in **Watt** | `10000` | `10000` und `10000` |
-
-Hängen zwei Flächen an einem Wechselrichter, bekommt jede bei `inverter_paco` dessen volle Leistung.
-Die übrigen Felder lässt du, wie sie sind.
-
-Hast du eine Version vor 0.4.1, stell zusätzlich im Menü **Config** bei
-`pvforecast.akkudoktor.backend` den Wert `local` ein. Sonst fragt EOS den überlasteten
-Akkudoktor-Server. Noch genauer wird die Prognose später mit Messwerten, siehe
-[Häufige Fragen](#tutorial-faq-pv-genauer).
-
-### Prices and fees
-
-EOS braucht für den Plan einen Strompreis und eine Einspeisevergütung.
-
-1. Strompreis, je nach Tarif:
-   - **Dynamischer Tarif**, oder du willst sehen, was er bringen würde: Stelle `elecprice.provider`
-     auf `ElecPriceEnergyCharts`. Das ist der Börsenpreis von Energy-Charts, er gilt für Tibber,
-     aWATTar und ähnliche Tarife. Bei `elecprice.energycharts.bidding_zone` lässt du für Deutschland
-     `DE-LU` stehen, in Österreich wählst du `AT`. Ein Konto oder Zugangsschlüssel ist nicht nötig.
-   - **Fester Tarif:** Stelle `elecprice.provider` auf `ElecPriceFixed`. Öffne dann die Karte
-     `elecprice.elecpricefixed.elecprice_marketprice_amt_kwh.windows` und lege unter **Add window**
-     ein Fenster für den ganzen Tag an: Startzeit `00:00`, Dauer `24 hours`, Wert dein Preis je kWh
-     mit allen Abgaben. 32 ct sind `0.32`.
-2. Einspeisevergütung: Stelle `feedintariff.provider` auf `FeedInTariffFixed`. Öffne die Karte
-   `feedintariff.feedintarifffixed.feed_in_tariff_amt_kwh.windows` und lege genauso ein Fenster für
-   den ganzen Tag an. 8 ct sind `0.08`.
-
-Startzeit und Dauer tippst du genau so ein, wie sie hier stehen.
-
-### Load
-
-Stelle `load.provider` auf `LoadAkkudoktor` und trage deinen Jahresverbrauch in
-`load.loadakkudoktor.loadakkudoktor_year_energy_kwh` ein, zum Beispiel `4000`.
-
-### Devices
-
-EOS braucht **Akku und Wechselrichter**. Ohne Wechselrichter rechnet es keinen Plan. Die Einheiten
-sind **Wattstunden und Watt**.
-
-1. Karte `devices.batteries` öffnen, bei *Entry name / key* den Namen `battery1` eintragen und
-   **Add entry** klicken. Im neuen Eintrag:
-
-   | Feld | Bedeutung | Beispiel |
-   | --- | --- | --- |
-   | `profile_adjustment.nominal_capacity_wh` | Kapazität laut Datenblatt | 10 kWh = `10000` |
-   | `profile_adjustment.max_charge_power_w` | größte Ladeleistung | 5 kW = `5000` |
-   | `profile_adjustment.max_discharge_power_w` | größte Entladeleistung | 5 kW = `5000` |
-   | `min_soc_percentage` | Mindest-Ladestand, falls dein Wechselrichter einen hat | 15 % = `15` |
-
-   Nennt das Datenblatt Ampere statt Watt, rechne Strom mal Akkuspannung: 100 A bei 51,2 V sind rund
-   5 kW. Der Mindest-Ladestand ist der Wert, unter den dein Akku im Alltag nicht entladen soll.
-
-   Balkonkraftwerk mit Speicher? Die passenden Werte stehen unter
-   [Werte aus Schritt 1 prüfen](#inverter-ha-balcony-values).
-
-2. Karte `devices.inverters` öffnen, den Namen `inverter1` eintragen und **Add entry** klicken. Im
-   neuen Eintrag:
-
-   | Feld | Bedeutung | Beispiel |
-   | --- | --- | --- |
-   | `profile_adjustment.nominal_power_w` | Nennleistung des Wechselrichters | 10 kW = `10000` |
-   | `battery_id` | der Name deines Akkus | `battery1` |
-
-Die Seite **Finish** zeigt dir, ob auf einer Seite noch etwas fehlt. Den Wechselrichter prüft sie
-nicht: Fehlt er oder seine `battery_id`, zeigt Finish Haken, aber es kommt kein Plan.
-
-<!-- TODO: Klicks und Feldnamen am laufenden Dashboard nachspielen (geprüft nur am Quelltext:
-wizard.py, mapcard.py, itemscard.py), Screenshots je Seite. -->
-
-## 3. Plan ansehen
-
-- Menü **Prediction**: PV-Prognose und Strompreis für die nächsten Stunden.
-- Menü **Plan**: Etwa 5 Minuten nach deinem letzten Eintrag steht hier der Plan. *Total costs* und *Total revenues*
-  sind Kosten und Einnahmen im Planungszeitraum. Das Diagramm zeigt, wann der Akku lädt, hält oder
-  entlädt.
-
-Geschafft. Mit festem Tarif zeigt der Plan, was deine Anlage ohnehin tut. Mit dem Börsenpreis siehst
-du, wann EOS den Akku aus dem Netz laden würde.
-
-Zwei Dinge fehlen dem Plan noch: EOS kennt deinen Ladestand nicht und rechnet mit leerem Akku. Und
-mit dem Börsenpreis sind die Kosten zu niedrig, weil Netzentgelte und Abgaben fehlen.
-
-<!-- TODO: Screenshots von Prediction und Plan. -->
-
-## Klappt nicht?
-
-- **Add-on öffnet sich nicht (Home Assistant):** Nach dem Start ein, zwei Minuten warten. Im Add-on
-  zeigt der Reiter *Protokoll*, woran es hängt.
-- **„502 Bad Gateway“ beim Öffnen (Home Assistant):** Add-on auf Version 0.4.0 oder neuer
-  aktualisieren, siehe [Häufige Fragen](#tutorial-faq-502).
-- **Add-on startet nicht, im Protokoll steht „X86_V2“:** Bei einer virtuellen Maschine in Proxmox den
-  CPU-Typ auf `host` stellen, siehe [Häufige Fragen](#tutorial-faq-x86).
-- **Konfigurationsdatei nicht zu finden:** Brauchst du nicht, alles geht im Dashboard, siehe
-  [Häufige Fragen](#tutorial-faq-einstellungen).
-- **Dashboard geht nicht auf (Docker):** `docker ps` eingeben. Fehlt die Zeile `akkudoktoreos`, im Ordner `eos`
-  noch einmal `docker compose up -d`. Ist Port 8504 belegt, in der Datei `"8506:8504"` schreiben und
-  `…:8506` öffnen.
-- **Plan bleibt leer:** `ems.mode` steht auf `DISABLED`, es fehlt der Wechselrichter mit `battery_id`,
-  oder es fehlt die Einspeisevergütung. Die ersten beiden zeigt die Seite **Finish** nicht an.
-- **Kein Plan, im Dashboard steht „Can not retrieve optimization solution … 404“:** Meist fehlt die
-  PV-Prognose, siehe [Häufige Fragen](#tutorial-faq-kein-plan).
-- **Keine PV-Prognose:** Bei einer Dachfläche fehlt `inverter_paco`. Vor Version 0.4.1 steht oft auch
-  `pvforecast.akkudoktor.backend` noch auf `remote`, siehe Schritt *PV system*.
-- **PV zur falschen Tageszeit:** Richtung falsch. Süden ist `180`, nicht `0`.
-- **Akku wirkt winzig:** kWh statt Wh eingetragen. 10 kWh sind `10000`.
-
-## Weiter mit
-
-- Mit Börsenpreis: [Schritt 2: Strompreis und Gebühren eintragen](preise-eintragen.md)
-- Mit festem Tarif bist du hier fertig. Die Akkusteuerung in Schritt 3 spart erst mit einem
-  dynamischen Tarif Geld.
+</details>

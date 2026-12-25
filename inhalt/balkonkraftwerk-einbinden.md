@@ -3,14 +3,17 @@
 
 # Balkonkraftwerk mit Speicher einbinden
 
-**Einstieg, Vorbereitung für Schritt 3** · [alle Geräte](wechselrichter-einbinden.md) ·
-[alle Schritte](anleitungen.md)
+Lohnen kann sich EOS hier, wenn dein Speicher aus dem Netz laden kann. Ohne Speicher gibt es nichts
+zu steuern.
 
-**Am Ende** weißt du, ob EOS deinen Speicher steuern kann. Home Assistant zeigt seinen Ladestand, und
-du kannst das Laden aus dem Netz von dort schalten.
+<div class="steckbrief">
 
-**Dauer:** ein Abend, je nach Speicher · **Schwierigkeit:** mittel · Ein Wort unklar? Siehe
-[Begriffe](#terms-page).
+- **Am Ende** weißt du, ob EOS deinen Speicher steuern kann, und Home Assistant zeigt seinen Ladestand.
+- **Dauer** ein Abend, je nach Speicher
+- **Du brauchst** Home Assistant, das Datenblatt deines Speichers und den Speicher im Heimnetz oder sein
+  Konto beim Hersteller
+
+</div>
 
 **Noch nicht mit EOS getestet:** Die Namen der Einstellungen stammen aus den Anleitungen der
 Integrationen, Stand Dezember 2026. Läuft es bei dir? Schreib es ins
@@ -20,30 +23,26 @@ Integrationen, Stand Dezember 2026. Läuft es bei dir? Schreib es ins
 Veröffentlichung: Marstek Venus einmal durchspielen (Zuordnung der drei Zustände, Verhalten bei
 ausgeschaltetem RS485-Steuermodus, Namen der Entitäten, Automation), Menüweg "Marketplace" prüfen. -->
 
-## Du brauchst
-
-- [ ] Home Assistant OS, siehe [Rechner vorbereiten](rechner-vorbereiten.md)
-- [ ] das Datenblatt deines Speichers
-- [ ] den Speicher im Heimnetz oder sein Konto beim Hersteller, je nach Integration
-
 ## 1. Klären, was EOS bei dir steuern kann
 
 - **Ohne Speicher** gibt es nichts zu steuern. Trag das Balkonkraftwerk in
-  [Schritt 1](eos-installieren.md) als Dachfläche ein, dann stimmt die PV-Prognose. Auslesen kannst du
-  Hoymiles-Wechselrichter mit [OpenDTU](https://www.opendtu.solar/). Du bist dann fertig.
+  [Schritt 2](energiezentrale-einrichten.md) als Solaranlage ein, dann stimmt die PV-Prognose. Auslesen
+  kannst du Hoymiles-Wechselrichter mit [OpenDTU](https://www.opendtu.solar/). Diese Seite brauchst du
+  dann nicht weiter.
 - **Speicher, der nicht aus dem Netz laden kann:** EOS kann nur verschieben, wann er entlädt. Der
-  Gewinn ist klein. Geh Schritt 1 und 2 und schau im Plan, ob sich mehr lohnt. Diese Seite brauchst du
-  dann nicht.
-- **Speicher, der aus dem Netz laden kann:** Alles aus Schritt 3 geht. Ob deiner das kann, steht im
-  Datenblatt unter „AC-Laden“ oder „bidirektional“.
+  Gewinn ist klein. Richte Schritt 1 und 2 ein und schau im Plan, ob sich mehr lohnt.
+- **Speicher, der aus dem Netz laden kann:** Dann lohnt sich Steuern am ehesten. Ob deiner das kann,
+  steht im Datenblatt unter „AC-Laden“ oder „bidirektional“. Die Energiezentrale steuert ihn nur, wenn
+  seine Integration eine Betriebsart und Lade- und Entladegrenzen anbietet. Sonst bleibt die eigene
+  Automation unten.
 
 Rechne nach, ob es sich lohnt: Ein Speicher mit 5 kWh verschiebt am Tag höchstens 5 kWh. Bei 10 ct
 Preisunterschied sind das 50 ct am Tag, vor Verlusten.
 
 ## 2. Integration installieren
 
-Such deinen Speicher in der Tabelle und installiere die Integration über ihren Link: ab Home
-Assistant 2026.11 unter *Einstellungen → Marketplace*, davor über [HACS](https://www.hacs.xyz/).
+Such deinen Speicher in der Tabelle und installiere die Integration über ihren Link unter
+*Einstellungen → Marketplace*, falls nötig mit **Über Link hinzufügen**.
 
 <!-- pyml disable line-length -->
 | Speicher | Integration | Läuft über | So schaltest du das Laden |
@@ -58,20 +57,22 @@ Assistant 2026.11 unter *Einstellungen → Marketplace*, davor über [HACS](http
 
 ## 3. Prüfen, was dein Speicher kann
 
-Öffne *Einstellungen → Geräte & Dienste* und dort deinen Speicher. Schritt 3 braucht den Ladestand in
-Prozent und einen Weg, das Laden aus dem Netz ein- und auszuschalten. Schreib dir die Namen und die
-jetzigen Werte auf. Schalte das Laden einmal von Hand ein, schau am Speicher, ob er folgt, und stell
-auf die alten Werte zurück.
+Öffne *Einstellungen → Geräte & Dienste* und dort deinen Speicher. Zum Planen braucht EOS den
+Ladestand in Prozent. Zum Steuern braucht es auch einen Weg, das Laden aus dem Netz ein- und
+auszuschalten. Schreib dir die Namen und die jetzigen Werte auf. Schalte das Laden einmal von Hand
+ein, schau am Speicher, ob er folgt, und stell auf die alten Werte zurück.
 
 **So sieht es richtig aus:** Du siehst den Ladestand, und der Speicher lädt auf deinen Klick aus dem
 Netz.
 
 (inverter-ha-balcony-values)=
 
-## 4. Werte aus Schritt 1 prüfen
+## 4. Werte für EOS prüfen
 
-Für ein Balkonkraftwerk mit Speicher gehören in [Schritt 1](eos-installieren.md) diese Werte, hier
-für zwei Module mit zusammen 880 Wp und einen Speicher mit 5,12 kWh:
+Hier die Werte für zwei Module mit zusammen 880 Wp und einen Speicher mit 5,12 kWh. In der
+Energiezentrale trägst du die Größen in [Schritt 2](energiezentrale-einrichten.md) ein, bei der
+Einspeisung wählst du **Keine Vergütung**, wenn du keine bekommst. Ohne Energiezentrale sind es diese
+Felder in [Werte von Hand eintragen](eos-selbst-einrichten.md):
 
 | Seite im Setup | Feld | Wert |
 | --- | --- | --- |
@@ -87,7 +88,7 @@ EOS rechnet den Speicher wie einen Hybrid-Wechselrichter. Für einen Speicher an
 eine Näherung: Der Strom vom Modul in den Speicher wird zweimal gewandelt, EOS rechnet nur einmal. Der
 Plan ist dadurch etwas zu optimistisch.
 
-## Beispiel: Marstek Venus
+<details class="mehr"><summary>Marstek Venus mit eigener Automation, ohne Energiezentrale (für Fortgeschrittene)</summary>
 
 Für den Marstek Venus gibt es zwei Integrationen. Fang mit der Modbus-Integration an: Die Anleitung
 der anderen warnt selbst vor unreifer Firmware. Du brauchst einen RS485-Adapter fürs Heimnetz, bei
@@ -100,7 +101,7 @@ Du brauchst vier Entitäten. So heißen sie in Home Assistant auf Deutsch:
 
 | Entität | Art | Wofür |
 | --- | --- | --- |
-| „SoC Batterie“ | Sensor | Ladestand in Prozent, für Schritt 3 |
+| „SoC Batterie“ | Sensor | Ladestand in Prozent |
 | „RS485-Steuermodus“ | Schalter | an: Der Speicher wartet auf Befehle. aus: Er regelt selbst. |
 | „Erzwungener Modus“ | Auswahl | „Standby“, „Laden“ oder „Entladen“ |
 | „Ladeleistung einstellen“ | Zahl | Ladeleistung in Watt |
@@ -118,10 +119,12 @@ Plan annimmt.
 
 (inverter-ha-marstek-automation)=
 
-### Automation für Schritt 3
+### Eigene Automation für den Marstek Venus
 
-Diese Automation brauchst du erst in [Schritt 3](akku-homeassistant.md), Abschnitt 5. Dort nimmst du
-sie statt des allgemeinen Beispiels, und dort steht auch, wo du sie einfügst:
+Diese Automation gehört zum Weg
+[Akku mit eigener Automation steuern](akku-homeassistant.md), Abschnitt 5. Dort nimmst du sie statt des
+allgemeinen Beispiels, und dort steht auch, wo du sie einfügst. **Nicht zusammen mit der
+Energiezentrale.**
 
 ```yaml
 alias: "EOS battery1 instruction (Marstek Venus)"
@@ -177,15 +180,17 @@ actions:
 
 Ersetze die drei Namen, die mit `switch.venus_`, `number.venus_` und `select.venus_` beginnen, durch
 die Namen bei deinem Gerät: Klick die Entität an, der Name steht unter dem Zahnrad. Ersetze `2500`
-durch deine Ladeleistung aus Schritt 1; EOS plant das Laden in Stufen von 10 bis 100 % davon. Die
+durch deine Ladeleistung; EOS plant das Laden in Stufen von 10 bis 100 % davon. Die
 Optionen `charge` und `standby` bleiben englisch, auch wenn Home Assistant sie deutsch anzeigt.
 
 **Was kann schiefgehen?** Fällt EOS aus, während der Speicher aus dem Netz lädt, bleibt dieser Befehl
 stehen. Der Speicher lädt dann einmal voll. Bei 5 kWh und 30 ct je kWh kostet das rund 1,50 Euro.
 Schalte zum Zurückstellen die Automation aus und den „RS485-Steuermodus“ ab.
 
-Kommst du gerade aus Schritt 3? Dann geht es dort weiter mit
+Kommst du gerade aus der Anleitung mit eigener Automation? Dann geht es dort weiter mit
 [Abschnitt 6: Prüfen](#tutorial-battery-ha-check).
+
+</details>
 
 ## Weitere Anleitungen
 
@@ -202,7 +207,3 @@ Kommst du gerade aus Schritt 3? Dann geht es dort weiter mit
   den „RS485-Steuermodus“ aus, siehe auch [Risiko und Rückweg](#requirements-risk).
 - **Kein Ladebefehl in der Tabelle:** Dann kann EOS deinen Speicher auf diesem Weg nicht laden. Frag im
   Forum nach deinem Modell.
-
-## Weiter mit
-
-[Schritt 3: Akku steuern mit Home Assistant](akku-homeassistant.md)

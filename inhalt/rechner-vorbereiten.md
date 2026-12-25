@@ -3,44 +3,53 @@
 
 # Rechner vorbereiten
 
-**Einstieg, Vorbereitung, nur falls nötig** · [alle Schritte](anleitungen.md)
+Läuft bei dir schon Home Assistant? Dann brauchst du diese Seite nicht, weiter mit
+[Schritt 1](eos-installieren.md).
 
-**Am Ende** läuft auf deinem Rechner Home Assistant OS oder Docker. Läuft eines davon schon, gehst du
-gleich zu [Schritt 1](eos-installieren.md).
+<div class="steckbrief">
 
-**Dauer:** 20 Minuten bis 1 Stunde · **Schwierigkeit:** leicht · Ein Wort unklar? Siehe
-[Begriffe](#terms-page).
+- **Am Ende** läuft Home Assistant auf einem kleinen Rechner, der immer an ist.
+- **Dauer** etwa 1 Stunde
+- **Du brauchst** einen Raspberry Pi 4 oder 5 (am besten mit 4 GB oder mehr), Netzteil, Netzwerkkabel,
+  Kartenleser und eine SD-Karte ab 32 GB. Für den Dauerbetrieb ist eine SSD besser.
 
-## Du brauchst
+</div>
 
-- [ ] für den Raspberry Pi: Pi 4 oder 5 (am besten mit 4 GB oder mehr), SD-Karte ab 32 GB (für den
-  Dauerbetrieb besser eine SSD), Kartenleser, Netzwerkkabel, Netzteil
-- [ ] einen Laptop oder PC zum Einrichten
+## Home Assistant auf dem Raspberry Pi
 
-## Welcher Weg passt?
+<div class="handlungen">
 
-| Deine Lage | Nimm | Dauer |
-| --- | --- | --- |
-| Ein Raspberry Pi 4/5 oder Mini-PC ist frei | Home Assistant OS (empfohlen) | etwa 1 Stunde |
-| Du willst kein Home Assistant, aber einen Raspberry Pi nutzen | Docker auf dem Raspberry Pi | etwa 1 Stunde |
-| Du willst nur heute Abend am Laptop schauen | Docker Desktop auf dem Laptop | etwa 20 Minuten |
+1. Installiere auf deinem Laptop oder PC den
+   [Raspberry Pi Imager](https://www.raspberrypi.com/software/) und starte ihn.
+2. Wähle dein Pi-Modell, als Betriebssystem *Other specific-purpose OS → Home assistants and home
+   automation → Home Assistant*, dann deine SD-Karte oder SSD. Lass schreiben.
+3. Steck die Karte oder SSD in den Pi, das **Netzwerkkabel** zum Router, dann den Strom an.
+4. Warte etwa 20 Minuten. Öffne dann am Laptop `http://homeassistant.local:8123` und leg ein Konto an.
 
-Mit Home Assistant OS hast du gleich Home Assistant dabei. Das brauchst du in
-[Schritt 3](akku-homeassistant.md), um deinen Akku zu steuern. Mit Docker bleibt für Schritt 3 nur
-Node-RED, und dessen Anleitung ist noch nicht fertig.
+</div>
 
-## Home Assistant OS auf dem Raspberry Pi
+**So sieht es richtig aus:** Home Assistant begrüßt dich mit deinem Namen.
 
-1. Auf deinem Laptop den [Raspberry Pi Imager](https://www.raspberrypi.com/software/) installieren und
-   starten.
-2. Dein Pi-Modell wählen, als Betriebssystem *Other specific-purpose OS → Home assistants and home
-   automation → Home Assistant*, dann deine SD-Karte oder SSD. Schreiben lassen.
-3. Karte oder SSD in den Pi, **Netzwerkkabel** zum Router, Strom an.
-4. Etwa 20 Minuten warten, dann am Laptop `http://homeassistant.local:8123` öffnen und ein Konto anlegen.
+## Andere Wege
 
-Für einen Mini-PC steht der Weg in der [Home-Assistant-Anleitung](https://www.home-assistant.io/installation/).
+<details class="mehr"><summary>Du hast einen Mini-PC statt eines Raspberry Pi</summary>
 
-## Docker auf dem Raspberry Pi
+Den Weg zeigt die [Anleitung von Home Assistant](https://www.home-assistant.io/installation/).
+
+</details>
+
+<details class="mehr"><summary>Du willst nur heute Abend am Laptop schauen</summary>
+
+Installiere und starte [Docker Desktop](https://www.docker.com/products/docker-desktop/), das dauert etwa
+20 Minuten. EOS läuft dann nur, solange der Laptop an ist. In Schritt 1 nimmst du den Weg
+[mit Docker](#install-docker).
+
+</details>
+
+<details class="mehr"><summary>Du willst kein Home Assistant, nur Docker auf dem Raspberry Pi</summary>
+
+Zum Steuern bleibt dann nur Node-RED, und dessen Anleitung ist noch nicht fertig, siehe
+[EOS von Hand einrichten](von-hand.md).
 
 1. Im [Raspberry Pi Imager](https://www.raspberrypi.com/software/) *Raspberry Pi OS Lite (64-bit)* wählen.
    In den Einstellungen des Imagers Benutzername, Passwort und, falls kein Kabel, das WLAN eintragen und
@@ -57,19 +66,12 @@ Für einen Mini-PC steht der Weg in der [Home-Assistant-Anleitung](https://www.h
 
 Auf einem anderen Linux-Rechner oder NAS hilft die [Docker-Anleitung](https://docs.docker.com/engine/install/).
 
-## Docker Desktop auf dem Laptop
+</details>
 
-[Docker Desktop](https://www.docker.com/products/docker-desktop/) installieren und starten. EOS läuft
-dann nur, solange der Laptop an ist. Für den Dauerbetrieb nimmst du später einen der beiden Wege oben.
-
-## Klappt nicht?
+<details class="mehr"><summary>Klappt nicht?</summary>
 
 - **`homeassistant.local` oder `raspberrypi.local` geht nicht:** Die Adresse des Pi steht in deinem
   Router, zum Beispiel FRITZ!Box unter *Heimnetz → Netzwerk*. Nimm diese Zahl statt des Namens.
 - **`permission denied` bei Docker:** Nach `usermod` ab- und wieder anmelden.
 
-<!-- TODO: Imager-Menü und Home-Assistant-Menüs gegen die aktuellen Versionen prüfen, Screenshots. -->
-
-## Weiter mit
-
-[Schritt 1: EOS installieren und ersten Plan ansehen](eos-installieren.md)
+</details>

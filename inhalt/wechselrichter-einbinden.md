@@ -3,45 +3,41 @@
 
 # Wechselrichter in Home Assistant einbinden
 
-**Einstieg, Vorbereitung für Schritt 3** · [alle Schritte](anleitungen.md)
+Siehst du in Home Assistant schon, was deine Solaranlage liefert und wie voll dein Akku ist? Dann
+brauchst du diese Seite nicht, weiter mit [Schritt 2](energiezentrale-einrichten.md).
 
-**Am Ende** zeigt Home Assistant den Ladestand deines Akkus, und du kannst von dort umschalten zwischen
-„aus dem Netz laden“ und „Eigenverbrauch“. Mehr braucht [Schritt 3](akku-homeassistant.md) nicht.
-Kann dein Gerät auch „Akku halten“, folgt es dem Plan genauer.
+<div class="steckbrief">
 
-**Eigene Anleitungen** gibt es für [Deye](deye-einbinden.md) und für das
-[Balkonkraftwerk mit Speicher](balkonkraftwerk-einbinden.md). Für alle anderen Geräte geht es hier
-weiter.
+- **Am Ende** zeigt Home Assistant, wie voll der Akku ist, was die Sonne liefert und was du aus dem
+  Netz holst.
+- **Dauer** ein Abend, je nach Gerät
+- **Du brauchst** Home Assistant und deinen Wechselrichter im Heimnetz (WLAN-Stick, Netzwerkkabel oder
+  RS485-Adapter)
 
-**Dauer:** ein Abend, je nach Gerät · **Schwierigkeit:** mittel · Ein Wort unklar? Siehe
-[Begriffe](#terms-page).
+</div>
+
+Für [Deye](deye-einbinden.md) und das [Balkonkraftwerk mit Speicher](balkonkraftwerk-einbinden.md) gibt
+es eigene Anleitungen.
 
 **Noch nicht mit EOS getestet:** Die Namen der Einstellungen stammen aus den Anleitungen der
 Integrationen, Stand Dezember 2026. Läuft dein Gerät mit EOS? Schreib es ins
 [Forum](https://akkudoktor.net/c/akkudoktor-eos/fragen-und-hilfe/85).
 
-<!-- ENTWURF: Aus den Unterlagen der Integrationen gebaut, an keiner Anlage getestet. Vor
-Veröffentlichung: Menüweg "Marketplace" in Home Assistant 2026.11 prüfen. Weitere Geräte als eigene
-Seiten ergänzen, sobald jemand sie mit EOS betreibt. EOS connect nutzt nur die ältere Schnittstelle
-/optimize von EOS: klären, bevor die alten Optimierer entfallen. -->
-
-## Du brauchst
-
-- [ ] Home Assistant OS, siehe [Rechner vorbereiten](rechner-vorbereiten.md)
-- [ ] einen Akku, der **aus dem Netz laden** kann. Bei Hybrid-Wechselrichtern ist das üblich.
-- [ ] deinen Wechselrichter im Heimnetz: per WLAN-Stick, Netzwerkkabel oder RS485-Adapter
+<!-- ENTWURF: Aus den Unterlagen der Integrationen gebaut, an keiner Anlage getestet. Weitere Geräte als
+eigene Seiten ergänzen, sobald jemand sie mit EOS betreibt. EOS connect nutzt nur die ältere
+Schnittstelle /optimize von EOS: klären, bevor die alten Optimierer entfallen. -->
 
 ## 1. Integration installieren
 
 Such dein Gerät in der Tabelle. „Enthalten“ heißt: Home Assistant bringt die Integration mit, du fügst
 sie unter *Einstellungen → Geräte & Dienste → Integration hinzufügen* hinzu. Alle anderen installierst
-du vorher über ihren Link: ab Home Assistant 2026.11 unter *Einstellungen → Marketplace*, davor über
-[HACS](https://www.hacs.xyz/). Die Links führen zur Anleitung der jeweiligen Integration.
+du vorher über ihren Link unter *Einstellungen → Marketplace*. Die Links führen zur Anleitung der
+jeweiligen Integration.
 
 <!-- pyml disable line-length -->
 | Gerät | Integration | So schaltest du das Netzladen |
 | --- | --- | --- |
-| Deye (Hybrid) | [Solarman](https://github.com/davidrapan/ha-solarman) | eigene Anleitung: [Deye in Home Assistant einbinden](deye-einbinden.md) |
+| Deye (Hybrid) | [SolarAssistant](https://solar-assistant.io/help/home-assistant/setup) oder [Solarman](https://github.com/davidrapan/ha-solarman) | eigene Anleitung: [Deye in Home Assistant einbinden](deye-einbinden.md) |
 | Fronius GEN24 | [Fronius](https://www.home-assistant.io/integrations/fronius/), enthalten | Schalter `Battery grid charging`, Zahl `Battery charge power limit` |
 | Huawei SUN2000 mit LUNA | [Huawei Solar](https://github.com/wlcrs/huawei_solar/wiki) | Aktionen zum erzwungenen Laden |
 | Sungrow SH | [Sungrow SHx Modbus](https://github.com/mkaiser/Sungrow-SHx-Inverter-Modbus-Home-Assistant/wiki) | `EMS mode` auf „Forced mode“, dazu „Forced charge“ |
@@ -57,46 +53,28 @@ Bei drei Geräten musst du das Schreiben erst erlauben: bei Fronius am Wechselri
 „Inverter control via Modbus“ einschalten, bei Huawei beim Einrichten „Elevate permissions“ wählen, bei
 Kostal mit dem Installateur-Zugang anmelden.
 
-Dein Gerät fehlt? Such im Forum nach deinem Modell oder schau bei den
-[fertigen Lösungen](#inverter-ha-ready).
+Fronius GEN24, Victron GX und Huawei SUN2000 kann die Energiezentrale auch **direkt** über das Heimnetz
+verbinden (Modbus), den Deye nur per Kabel. Die Integration ist trotzdem sinnvoll,
+damit Home Assistant die Werte deiner Anlage kennt.
+
+Dein Gerät fehlt? Such im Forum nach deinem Modell, oder schau dir
+[andere Programme mit EOS](#inverter-ha-ready) an.
 
 ## 2. Prüfen, was dein Gerät kann
 
-Öffne *Einstellungen → Geräte & Dienste* und dort deinen Wechselrichter. Schritt 3 braucht davon:
+Öffne *Einstellungen → Geräte & Dienste* und dort deinen Wechselrichter. Du brauchst davon:
 
 | Was | Wofür | Pflicht? |
 | --- | --- | --- |
 | den Ladestand in Prozent | Startpunkt des Plans | ja |
-| Netzladen ein und aus | Zustand `forced_charge` | ja |
-| Entladen sperren | Zustand `non_export` (Akku halten) | nein, macht den Plan genauer |
+| Netzladen ein und aus | EOS lädt, wenn Strom billig ist | nur, wenn EOS den Akku steuern soll |
+| Entladen sperren | EOS hält den Akku für teure Stunden zurück | nein, macht den Plan genauer |
 
-Schreib dir die Namen und die jetzigen Werte auf. Schalte das Netzladen dann einmal von Hand ein und
-schau am Wechselrichter, ob er folgt. Stell danach auf die alten Werte zurück. Schalter und Zahlen
-stellst du direkt beim Gerät. Eine Aktion rufst du unter *Entwicklerwerkzeuge → Aktionen* auf.
+**So sieht es richtig aus:** Du siehst beim Wechselrichter den Ladestand in Prozent. Mehr brauchst du
+für Schritt 2 nicht; geschaltet wird erst in [Schritt 3](steuerung-einschalten.md).
 
-**So sieht es richtig aus:** Du siehst den Ladestand, und der Wechselrichter lädt auf deinen Klick aus
-dem Netz.
-
-Entlädt dein Wechselrichter nur bis zu einem Mindest-Ladestand, zum Beispiel 15 %? Trag denselben Wert
-in EOS ein: Menü **Setup**, Seite **Devices**, bei deinem Akku `min_soc_percentage`. Sonst plant EOS mit
-Energie, die der Wechselrichter nicht hergibt.
-
-(inverter-ha-ready)=
-
-## Fertige Lösungen aus der Community
-
-Du brauchst sie nicht, wenn du Schritt 3 gehst. Sie sind eine Alternative für alle, die lieber ein
-fertiges Paket nehmen, das Messwerte und Steuerung mitbringt. Nimm entweder Schritt 3 oder eine
-dieser Lösungen: Zwei Steuerungen am selben Akku stören sich.
-
-- [EOS connect](https://github.com/ohAnd/EOS_connect): ein eigenes Add-on. Es holt die Daten aus Home
-  Assistant oder openHAB, lässt EOS rechnen und steuert Fronius GEN24 und Victron direkt, andere
-  Wechselrichter über Home Assistant oder evcc.
-- [EOS Energiezentrale](https://github.com/szech77/HA_EOS_Akkodoktor_Energiezentrale): eine Integration
-  für Home Assistant mit Steuerung für Victron und Fronius GEN24. Der Autor nennt den Stand „Alpha“.
-
-[evcc](https://docs.evcc.io/de/features/battery) steuert die Hausbatterie vieler Wechselrichter selbst,
-auch beim Deye. An EOS kommt es über EOS connect.
+Entlädt dein Wechselrichter nur bis zu einem Mindest-Ladestand, zum Beispiel 15 %? Merk dir den Wert.
+Du stellst ihn später in EOS ein, sonst plant EOS mit Energie, die der Wechselrichter nicht hergibt.
 
 ## Klappt nicht?
 
@@ -105,14 +83,3 @@ auch beim Deye. An EOS kommt es über EOS connect.
 - **Umschalten wirkt nicht:** Das Schreiben ist nicht erlaubt, siehe die Hinweise unter der Tabelle.
 - **Der Akku entlädt nicht mehr:** Er steht noch in der Betriebsart aus deinem Test. Stell von Hand
   zurück, siehe [Risiko und Rückweg](#requirements-risk).
-
-## Weiter mit
-
-[Schritt 3: Akku steuern mit Home Assistant](akku-homeassistant.md)
-
-```{toctree}
-:hidden:
-
-deye-einbinden.md
-balkonkraftwerk-einbinden.md
-```

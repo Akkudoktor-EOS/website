@@ -1,15 +1,20 @@
 % SPDX-License-Identifier: Apache-2.0
 (tutorial-battery-ha-page)=
 
-# Akku steuern mit Home Assistant
+# Akku mit eigener Automation steuern
 
-**Einstieg, Schritt 3 von 3** · [alle Schritte](anleitungen.md)
+Für alle, die lieber selbst YAML schreiben. Einfacher geht es mit der
+[Energiezentrale](energiezentrale-einrichten.md). Beides zusammen geht nicht.
 
-**Am Ende** liest EOS den Ladestand deines Akkus aus Home Assistant und schreibt zurück, was der Akku
-gerade tun soll. Eine Automation stellt deinen Wechselrichter danach ein.
+<div class="steckbrief">
 
-**Dauer:** etwa 2 Stunden, dazu ein Tag zum Zuschauen · **Schwierigkeit:** mittel · Ein Wort unklar?
-Siehe [Begriffe](#terms-page).
+- **Am Ende** liest EOS den Ladestand aus Home Assistant und schreibt zurück, was der Akku tun soll.
+  Deine Automation stellt den Wechselrichter danach ein.
+- **Dauer** etwa 2 Stunden, dazu ein Tag zum Zuschauen
+- **Du brauchst** einen dynamischen Tarif, EOS als App in Home Assistant und einen eingebundenen
+  Wechselrichter
+
+</div>
 
 **Noch nicht am Gerät getestet:** Die Beispiele stammen aus dem Setup von EOS. Geprüft sind die
 Menüwege und der Ablauf in Home Assistant 2026.12, mit einem nachgebauten Deye. Die Befehle für deinen
@@ -29,20 +34,16 @@ flowchart LR
     AU --> W["Wechselrichter"]
 ```
 
-## Du brauchst
+## Prüf das zuerst
 
-- [ ] einen **dynamischen Stromtarif**. Mit festem Tarif spart die Steuerung nichts. Rechnet EOS mit
-  dem Börsenpreis, während du einen festen Preis zahlst, lädt es auf deine Kosten aus dem Netz.
-- [ ] [Schritt 1](eos-installieren.md) erledigt, mit EOS als **Home-Assistant-Add-on**. Mit Docker
-  geht dieser Weg nicht, nimm dann [Node-RED](akku-nodered.md).
-- [ ] [Schritt 2](preise-eintragen.md) erledigt
-- [ ] deinen Wechselrichter in Home Assistant eingebunden: Der Ladestand ist als Sensor da, und du
-  kannst das Netzladen von dort schalten. Das gehört nicht zu den 2 Stunden. Wie es geht, steht unter
-  [Wechselrichter in Home Assistant einbinden](wechselrichter-einbinden.md), mit eigenen Anleitungen
-  für [Deye](deye-einbinden.md) und das
-  [Balkonkraftwerk mit Speicher](balkonkraftwerk-einbinden.md).
-
-Lies vorher [Risiko und Rückweg](#requirements-risk).
+- [ ] Du hast einen **dynamischen Stromtarif**. Mit festem Tarif spart die Steuerung nichts. Rechnet EOS
+  mit dem Börsenpreis, während du einen festen Preis zahlst, lädt es auf deine Kosten aus dem Netz.
+- [ ] Deine [Werte](eos-selbst-einrichten.md) und [Preise](preise-eintragen.md) sind in EOS eingetragen,
+  und EOS läuft als **App in Home Assistant**. Mit Docker geht dieser Weg nicht, nimm dann
+  [Node-RED](akku-nodered.md).
+- [ ] Dein Wechselrichter ist [in Home Assistant eingebunden](wechselrichter-einbinden.md): Der Ladestand
+  ist als Sensor da, und du kannst das Netzladen von dort schalten. Das gehört nicht zu den 2 Stunden.
+- [ ] Du hast [Risiko und Rückweg](#requirements-risk) gelesen.
 
 ## 1. Ladestand für EOS umrechnen
 
@@ -84,8 +85,8 @@ Im Menü **Setup**, Seite **Home Assistant**:
 | `adapter.homeassistant.device_measurement_entity_ids` | Name `battery1-soc-factor`, Wert `sensor.battery1_soc_factor` |
 | `adapter.homeassistant.device_instruction_entity_ids` | `sensor.eos_battery1` |
 
-`battery1` ist der Name deines Akkus aus [Schritt 1](eos-installieren.md). Der Name mit Bindestrichen
-gehört EOS, der mit Unterstrichen Home Assistant. `sensor.eos_battery1` tippst du nicht ein: Die Karte
+`battery1` ist der Name, den du deinem Akku beim [Eintragen der Werte](eos-selbst-einrichten.md) gegeben
+hast. Der Name mit Bindestrichen gehört EOS, der mit Unterstrichen Home Assistant. `sensor.eos_battery1` tippst du nicht ein: Die Karte
 bietet ihn zur Auswahl an, sobald EOS einen Plan gerechnet hat. Fehlt er, warte fünf Minuten bis zum
 nächsten Planlauf.
 
@@ -185,7 +186,8 @@ examples/akku-homeassistant/, im CI prüfen. -->
   `battery1-soc-factor`.
 - **`sensor.eos_battery1` fehlt in Home Assistant:** Er ist in `device_instruction_entity_ids` nicht
   ausgewählt, oder seit der Auswahl gab es noch keinen Planlauf.
-- **Warnzeichen bei Home Assistant:** EOS läuft nicht als Add-on. Der Adapter geht dann nicht.
+- **Warnzeichen bei Home Assistant:** EOS läuft nicht als App in Home Assistant. Der Adapter geht dann
+  nicht.
 - **Wechselrichter bleibt beim Laden hängen:** Schlägt ein Planlauf fehl, bleibt der letzte Befehl
   stehen, siehe [Risiko und Rückweg](#requirements-risk).
 
@@ -194,8 +196,3 @@ examples/akku-homeassistant/, im CI prüfen. -->
   die letzte Einstellung.
 
 <!-- TODO: weitere Fehler aus Forum und Neulingstest. -->
-
-## Weiter mit
-
-Du hast den Einstieg geschafft. E-Auto, Haushaltsgeräte und Wärmepumpe folgen, siehe
-[alle Schritte](anleitungen.md).

@@ -3,97 +3,83 @@
 
 # Häufige Fragen
 
-<nav class="fragen-ueberblick" aria-label="Alle Fragen">
-<div class="spalte">
-<section class="karte karte-probleme">
-
-Probleme und Lösungen
-
-- [Kein Plan, Meldung „404“](#tutorial-faq-kein-plan)
-- [Sensoren fehlen in Home Assistant](#tutorial-faq-sensoren)
-- [„502 Bad Gateway“ im Dashboard](#tutorial-faq-502)
-- [Add-on startet nicht („X86_V2“)](#tutorial-faq-x86)
-
-</section>
-<section class="karte">
-
-Einrichten
-
-- [PV-Prognose genauer machen](#tutorial-faq-pv-genauer)
-- [Wo ist die Konfigurationsdatei?](#tutorial-faq-einstellungen)
-- [Dashboard aus den Videos](#tutorial-faq-dashboard)
-- [Reicht mein Rechner?](#tutorial-faq-rechner)
-- [EOS ohne Home Assistant](#tutorial-faq-ohne-ha)
-- [Akku mit eigenem Wechselrichter](#tutorial-faq-akku-wechselrichter)
-- [Netzbezug als Messwert nötig?](#tutorial-faq-netzdaten)
-
-</section>
-</div>
-<div class="spalte">
-<section class="karte">
-
-Allgemein
-
-- [Welche Wechselrichter gehen?](#tutorial-faq-wechselrichter)
-- [Dynamischer Tarif nötig?](#tutorial-faq-tarif)
-- [Balkonkraftwerk mit Speicher](#tutorial-faq-balkon)
-- [Risiko für Akku und Geld](#tutorial-faq-akku-risiko)
-- [Erst ausprobieren, ohne zu schalten](#tutorial-faq-ausprobieren)
-- [Muss ich Kabel legen?](#tutorial-faq-kabel)
-- [Programmierkenntnisse nötig?](#tutorial-faq-programmieren)
-- [Was kostet EOS?](#tutorial-faq-kosten)
-- [Fragen stellen, Fehler melden](#tutorial-faq-fragen)
-- [Mitentwickeln](#tutorial-faq-mitentwickeln)
-- [Diese Seite verbessern](#tutorial-faq-seite-verbessern)
-
-</section>
-</div>
-</nav>
+Klick auf eine Frage, dann klappt die Antwort auf.
 
 ## Probleme und Lösungen
 
-Dein Fehler steht nicht dabei? Frag im [Forum](https://akkudoktor.net/c/akkudoktor-eos/fragen-und-hilfe/85).
+(tutorial-faq-aus)=
+
+### Wie schalte ich alles sofort aus?
+
+In der Energiezentrale oben auf **Steuerung zurückgeben**, dann **Zurückgeben**. Dein Akku regelt wieder
+selbst, das Auto lädt nicht weiter, und EOS startet kein Gerät mehr. Bilder dazu und was du tust, wenn
+der Knopf fehlt, stehen in Schritt 3 unter [Wieder ausschalten](#tutorial-control-off).
+
+Steuerst du mit eigener Automation oder Node-RED, schalt sie aus und stell den Wechselrichter einmal von
+Hand auf seine normale Betriebsart.
 
 (tutorial-faq-kein-plan)=
 
-### Es kommt kein Plan, im Dashboard steht „Can not retrieve optimization solution … 404“
+### Es kommt kein Plan
 
-Es gibt noch keinen Plan. Meist fehlt die PV-Prognose, weil eine Version vor 0.4.1 den überlasteten
-Akkudoktor-Server fragt. Aktualisiere am besten auf 0.4.1, dann rechnet EOS sie selbst. Oder stell es
-von Hand um:
+**Aktualisiere zuerst EOS auf die neueste Version** und warte etwa fünf Minuten. Versionen vor 0.4.1
+holen die Solarprognose von einem Server, der oft überlastet ist, und ohne Prognose gibt es keinen Plan.
 
-1. Öffne im Dashboard oben das Menü **Config** und tippe ins Suchfeld `backend`.
-2. Stelle bei `pvforecast.akkudoktor.backend` den Wert `local` ein und klick auf **Set**.
-3. Warte etwa fünf Minuten. Dann steht der Plan im Menü **Plan**.
+- **Die Einrichtung der Energiezentrale meldet „EOS hat keinen Plan erstellt“:** Klick auf **Noch einmal
+  versuchen**. Mehr unter *Klappt nicht?* in [Schritt 2](energiezentrale-einrichten.md).
+- **EOS läuft mit Docker:** Öffne das Dashboard von EOS, Menü **Config**, und such `ems.mode`. Dort muss
+  `OPTIMIZATION` stehen. Solange der Plan fehlt, zeigt das Dashboard „Can not retrieve optimization
+  solution … 404“.
+- **Du kannst nicht aktualisieren:** Such im Menü **Config** nach `backend`, stell bei
+  `pvforecast.akkudoktor.backend` den Wert `local` ein und klick auf **Set**.
 
-Sonst steht der Grund im Protokoll: im Add-on im Reiter *Protokoll*, mit Docker über
+Sonst steht der Grund im Protokoll: in der App im Reiter *Protokoll*, mit Docker über
 `docker logs akkudoktoreos`.
 
 (tutorial-faq-sensoren)=
 
 ### Die EOS-Sensoren tauchen in Home Assistant nicht auf
 
-Sensoren wie `sensor.eos_battery1` gibt es erst nach dem ersten Plan, siehe
+Das betrifft den Weg mit eigener Automation. Sensoren wie `sensor.eos_battery1` gibt es erst nach dem
+ersten Plan, siehe
 [Es kommt kein Plan](#tutorial-faq-kein-plan). Bei `device_measurement_entity_ids` wählst du nichts
 aus, sondern trägst Name und Sensor selbst ein, zum Beispiel `battery1-soc-factor` und
-`sensor.battery1_soc_factor`. Mehr unter [Akku steuern mit Home Assistant](akku-homeassistant.md).
+`sensor.battery1_soc_factor`. Mehr unter [Akku mit eigener Automation steuern](akku-homeassistant.md).
 
 (tutorial-faq-502)=
 
 ### Beim Öffnen des Dashboards kommt „502 Bad Gateway“
 
-Aktualisiere das Add-on auf 0.4.0 oder neuer und starte es neu, vorher eine Sicherung unter
+Aktualisiere die App auf 0.4.0 oder neuer und starte sie neu, vorher eine Sicherung unter
 *Einstellungen → System → Backups*. Mit Docker muss in der `docker-compose.yaml` die Zeile
 `EOS_SERVER__EOSDASH_HOST=0.0.0.0` stehen, wie in [Schritt 1](eos-installieren.md).
 
 (tutorial-faq-x86)=
 
-### Das Add-on startet nicht, im Protokoll steht „X86_V2“
+### Die App startet nicht, im Protokoll steht „X86_V2“
 
 Dem Prozessor fehlen Befehle, die EOS braucht (x86-64-v2). In Proxmox stellst du bei der virtuellen
 Maschine den CPU-Typ auf `host` und startest sie neu. Sehr alte Prozessoren gehen nicht.
 
 ## Einrichten
+
+(tutorial-faq-marketplace)=
+
+### Wo ist HACS hin? Eine Erweiterung fehlt nach dem Update.
+
+Seit Home Assistant 2026.11 gibt es statt HACS den **Marketplace** unter *Einstellungen →
+Marketplace*. Beim ersten Mal bestätigst du einen Hinweis. Fügst du eine Erweiterung über ihre Adresse
+hinzu (**Über Link hinzufügen**), fragt Home Assistant nach einem kostenlosen GitHub-Konto. Fehlt eine
+Erweiterung, such sie im Marketplace und installiere sie neu.
+
+(tutorial-faq-umstieg)=
+
+### Ich steuere schon mit eigener Automation oder Node-RED. Kann ich zur Energiezentrale wechseln?
+
+Ja. Schalte zuerst deine alte Steuerung aus, denn zwei Steuerungen stören sich. Die Einrichtung
+überschreibt Einstellungen in EOS, etwa die Verbindung zu Node-RED. Sichere vorher deine
+Konfiguration. Dann geh [Schritt 2](energiezentrale-einrichten.md) und
+[Schritt 3](steuerung-einschalten.md) durch.
 
 (tutorial-faq-pv-genauer)=
 
@@ -109,20 +95,22 @@ PV-Anlage in Watt als [Messwert](#measurement-page).
 3. Trag bei `pvforecast.adaptive.total_measurement_key` den Namen deines PV-Messwerts ein und klick
    auf **Set**.
 
-Sie rechnet auf deinem Rechner und passt sich nach etwa fünf Tagen an deine Anlage an.
+Sie rechnet auf deinem Rechner und passt sich nach etwa fünf Tagen an deine Anlage an. Nutzt du die
+Energiezentrale, prüf nach einer erneuten Einrichtung, ob die Einstellung noch steht.
 
 (tutorial-faq-einstellungen)=
 
-### Wo liegt die Konfigurationsdatei? Im Add-on finde ich sie nicht.
+### Wo liegt die Konfigurationsdatei? In der App finde ich sie nicht.
 
-Du brauchst sie nicht. Alles stellst du im Dashboard ein, die wichtigsten Werte unter **Setup**, alle
+Du brauchst sie nicht. Mit der Energiezentrale fragt die Einrichtung das Wichtigste ab. Alles andere
+stellst du im Dashboard ein, die wichtigsten Werte unter **Setup**, alle
 übrigen unter **Config**. EOS speichert sie von selbst.
 
 (tutorial-faq-dashboard)=
 
 ### Wo finde ich das Dashboard aus den Videos?
 
-EOS bringt das Dashboard EOSdash mit: im Add-on über **Open Web UI**, mit Docker unter
+EOS bringt das Dashboard EOSdash mit: in der App über **Benutzeroberfläche öffnen**, mit Docker unter
 `http://<adresse-des-rechners>:8504`. Manche Ansichten aus den Videos hat Andreas für seine eigene
 Anlage gebaut, die gibt es nicht zum Herunterladen.
 
@@ -130,7 +118,7 @@ Anlage gebaut, die gibt es nicht zum Herunterladen.
 
 ### Reicht mein Rechner, zum Beispiel ein Home Assistant Green?
 
-Ein Raspberry Pi 4 oder 5 mit 4 GB oder ein Mini-PC reicht. Das Add-on läuft auch auf 64-Bit-ARM wie
+Ein Raspberry Pi 4 oder 5 mit 4 GB oder ein Mini-PC reicht. Die App läuft auch auf 64-Bit-ARM wie
 dem Home Assistant Green, gemessen haben wir das noch nicht. Dauert ein Planungslauf zu lange, stell
 `ems.interval` höher, zum Beispiel `900` statt `300` Sekunden.
 
@@ -138,7 +126,8 @@ dem Home Assistant Green, gemessen haben wir das noch nicht. Dauert ein Planungs
 
 ### Geht EOS auch ohne Home Assistant, zum Beispiel mit ioBroker?
 
-Ja, mit Docker, siehe [Schritt 1](eos-installieren.md). Messwerte und Plan tauschst du dann über die
+Ja, mit Docker, siehe [Schritt 1](eos-installieren.md) und
+[EOS von Hand einrichten](von-hand.md). Messwerte und Plan tauschst du dann über die
 [Schnittstelle](#server-api-page) aus, etwa aus Node-RED oder ioBroker. Eine Anleitung gibt es bisher
 nur für [Node-RED](akku-nodered.md).
 
@@ -150,6 +139,8 @@ Trag beide Wechselrichter ein: den der PV-Anlage ohne Akku und den des Akkus mit
 den ganzen PV-Strom durch die eingetragenen Wechselrichter. Fehlt der PV-Wechselrichter, gilt alles
 über der Leistung des Akku-Wechselrichters als abgeregelt.
 
+Mit der Energiezentrale fügst du ihn unter **PV-Wechselrichter hinzufügen** hinzu. Ohne sie:
+
 1. Öffne im Menü **Setup** die Seite **Devices**.
 2. Leg den PV-Wechselrichter an. Stell `profile_adjustment.nominal_power_w` auf seine Leistung, zum
    Beispiel `10000`, und lass `battery_id` leer.
@@ -159,7 +150,7 @@ den ganzen PV-Strom durch die eingetragenen Wechselrichter. Fehlt der PV-Wechsel
 ### Braucht EOS Netzbezug und Einspeisung als Messwert?
 
 Nein. Für deinen Verbrauch nimmt EOS den Zählerstand deines Hausverbrauchs in kWh, eingetragen bei
-`measurement.load_emr_keys`. Das Home-Assistant-Add-on trägt ihn selbst ein. Netzbezug und
+`measurement.load_emr_keys`. Die EOS-App in Home Assistant trägt ihn selbst ein. Netzbezug und
 Einspeisung kannst du mitschicken, für die Planung nutzt EOS sie zurzeit nicht.
 
 ## Allgemein
@@ -168,15 +159,30 @@ Einspeisung kannst du mitschicken, für die Planung nutzt EOS sie zurzeit nicht.
 
 ### Welche Wechselrichter gehen?
 
-Jeder, den du über Home Assistant oder Node-RED steuern kannst, denn EOS schaltet nicht selbst. Mehr
-unter [Wechselrichter in Home Assistant einbinden](wechselrichter-einbinden.md).
+Zum Planen jeder, dessen Werte Home Assistant oder Node-RED kennt. Zum Steuern verbindet die
+Energiezentrale Fronius, Victron, Huawei und Deye direkt und andere über Home Assistant. Was davon
+erprobt ist, steht unter [Welche Geräte gehen mit EOS?](geraete.md)
 
 (tutorial-faq-tarif)=
 
 ### Brauche ich einen dynamischen Stromtarif?
 
-Für den Plan nicht. Geld spart die Akkusteuerung aber erst damit, weil EOS dann in billigen Stunden
-lädt. E-Auto und Wärmepumpe profitieren auch vom eigenen PV-Strom.
+Für den Plan nicht. Geld spart die Akkusteuerung aber erst, wenn dein Strom mal billig und mal teuer ist.
+Wie viel das bei dir ungefähr ist, zeigt der [Rechner](lohnt-sich.md).
+
+(tutorial-faq-14a)=
+
+### Rechnet EOS mit § 14a und Modul 3?
+
+Ja. Mit Modul 3 ist das Stromnetz meist nachts billig und abends teuer. Preise und Uhrzeiten trägst du bei
+der Einrichtung ein, siehe [Netzentgelt nach Uhrzeit](#worth-grid-fee).
+
+(tutorial-faq-verkaufen)=
+
+### Kann EOS Strom aus dem Akku verkaufen?
+
+Ja, wenn du einen Vertrag zur Direktvermarktung hast und den Verkauf erlaubst. Das lohnt sich fast nur mit
+großem Akku, siehe [Direktvermarktung](#worth-market).
 
 (tutorial-faq-balkon)=
 
@@ -189,40 +195,42 @@ Oft nur wenig, siehe die Beispielrechnung unter
 
 ### Kann EOS meinen Akku beschädigen oder Geld kosten?
 
-Die Schutzgrenzen des Wechselrichters gelten weiter. Fällt EOS aus, bleibt der letzte Befehl stehen,
-im schlechtesten Fall lädt der Akku einmal voll aus dem Netz. Mehr unter
+Die Schutzgrenzen des Wechselrichters gelten weiter. Fällt alles aus, kann der letzte Befehl stehen
+bleiben, im schlechtesten Fall lädt der Akku einmal voll aus dem Netz. Mehr unter
 [Risiko und Rückweg](#requirements-risk).
 
 (tutorial-faq-ausprobieren)=
 
 ### Kann ich EOS erst ausprobieren, ohne dass es etwas schaltet?
 
-Ja. Nach [Schritt 1](eos-installieren.md) und [Schritt 2](preise-eintragen.md) siehst du nur einen
-Plan. Geschaltet wird erst in Schritt 3.
+Ja. Nach [Schritt 1](eos-installieren.md) und [Schritt 2](energiezentrale-einrichten.md) siehst du nur
+einen Plan. Geschaltet wird erst, wenn du in [Schritt 3](steuerung-einschalten.md) die Steuerung
+einschaltest.
 
 Das geht auch auf Dauer, zum Beispiel neben einem SMA Sunny Home Manager oder einer anderen
-Steuerung: Lass Schritt 3 einfach weg. EOS zeigt dir dann nur, was es tun würde.
+Steuerung: Schalte die Steuerung einfach nicht ein. EOS zeigt dir dann nur, was es tun würde.
 
 (tutorial-faq-kabel)=
 
 ### Muss ich Kabel legen?
 
-Nein. EOS spricht nur mit Home Assistant oder Node-RED über dein Heimnetz. Internet braucht es für
-Wetter und Strompreise.
+Meist nicht. EOS spricht über dein Heimnetz mit Home Assistant oder Node-RED. Nur manche Wechselrichter
+brauchen zum Steuern ein Kabel, etwa der [Deye](deye-einbinden.md). Internet braucht es für Wetter und
+Strompreise.
 
 (tutorial-faq-programmieren)=
 
 ### Brauche ich Programmierkenntnisse?
 
-Nein. Du richtest alles im Browser ein. Für die Akkusteuerung kopierst du einen fertigen Text in Home
-Assistant und passt ein paar Namen an.
+Nein. Mit der Energiezentrale klickst du alles im Browser an. YAML brauchst du nur, wenn du lieber
+eine eigene Automation schreibst.
 
 (tutorial-faq-kosten)=
 
 ### Was kostet EOS?
 
 Nichts, EOS ist Open Source. Du brauchst nur einen kleinen Rechner, der rund um die Uhr läuft, siehe
-[Was brauche ich?](#requirements-page)
+[Passt EOS zu mir?](#requirements-page)
 
 (tutorial-faq-fragen)=
 

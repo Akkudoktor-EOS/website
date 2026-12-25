@@ -4,33 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{titel}}</title>
+<meta name="description" content="{{beschreibung}}">
+<meta name="theme-color" content="#0a100d">
 {{kopf}}
 </head>
 <body data-modus="{{modus}}">
+<a class="sprung" href="{{sprungziel}}">Zum Inhalt</a>
 <header class="kopf">
-  <div class="kopf-oben">
-    <div class="breite">
-      <a class="marke" href="https://akkudoktor.net/" title="Zum Akkudoktor-Forum">
-        <img class="logo" src="{{logo-dunkel}}" alt="Der Akkudoktor" width="400" height="90">
-      </a>
-      <a class="bereich" href="{{start}}">EOS</a>
-    </div>
-  </div>
-  <div class="kopf-menue">
-    <div class="breite">
+  <div class="breite">
+    <a class="marke" href="{{start}}" aria-label="Akkudoktor EOS, zur Startseite">
+      <img class="logo" src="{{logo-dunkel}}" alt="" width="400" height="90"><span class="bereich">EOS</span>
+    </a>
 {{menue}}
-    </div>
+    <a class="spende" href="https://tools.akkudoktor.net/eos/#fund">{{icon:herz}} Unterstützen</a>
   </div>
 </header>
-<main class="breite">
+<main id="inhalt">
 {{seiten}}
 </main>
 <footer class="fuss">
   <div class="breite">
-    <p><a href="{{forum}}">Forum</a> · <a href="{{entwickler-doku}}">Entwickler-Doku</a> ·
-      <a href="https://github.com/Akkudoktor-EOS/EOS">GitHub</a> ·
-      <a href="{{impressum}}">Impressum und Datenschutz</a></p>
-    <p>Stand der Seite: {{stand}}</p>
+{{fussmenue}}
+    <p class="fuss-ende">Stand der Seite: {{stand}} · <a href="{{impressum}}">Impressum und Datenschutz</a></p>
   </div>
 </footer>
 {{fuss}}

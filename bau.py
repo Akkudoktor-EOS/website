@@ -58,7 +58,7 @@ SEITEN = [
     (
         "lohnt-sich",
         "lohnt-sich.md",
-        "Rechner: Was bringt EOS bei dir im Jahr? Mit dynamischem Stromtarif, § 14a Modul 3 und Direktvermarktung.",
+        "Rechner: Was bringt EOS bei dir im Jahr? Mit dynamischem Stromtarif oder Hoch- und Niedertarif, § 14a Modul 3 und Direktvermarktung.",
     ),
     (
         "rechner-vorbereiten",

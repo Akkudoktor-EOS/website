@@ -21,7 +21,8 @@ nur [von Hand](von-hand.md).
 ## Lohnt es sich?
 
 **EOS spart Geld, wenn dein Strom mal billig und mal teuer ist.** Das geht mit einem dynamischen
-Stromtarif, mit einem Netzentgelt nach Uhrzeit (§ 14a) und mit Direktvermarktung. Was das bei dir ungefähr
+Stromtarif, mit einem einfachen Hoch- und Niedertarif, mit einem Netzentgelt nach Uhrzeit (§ 14a) und mit
+Direktvermarktung. Was das bei dir ungefähr
 bringt, zeigt der [Rechner](lohnt-sich.md). Mit festem Tarif kannst du EOS ausprobieren und sehen, was deine
 Anlage tut.
 

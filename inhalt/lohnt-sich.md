@@ -37,6 +37,28 @@ Stunden.
 
 </div>
 
+(worth-two-prices)=
+
+#### Einfacher: Hoch- und Niedertarif
+
+Nachts gilt ein billiger Preis, sonst ein teurer. Beide stehen fest im Vertrag, zum Beispiel bei
+**Octopus Go** mit dem Niedertarif von 0 bis 5 Uhr. EOS lädt den Akku nachts nur so voll, wie du es am Tag
+brauchst, und lässt Platz für die Sonne.
+
+<div class="steckbrief">
+
+- **Lohnt sich** mit Akku. Du kennst deine Preise vorher und musst keine Börse verfolgen. Hast du nur ein
+  E-Auto, reicht oft ein Zeitplan in der Wallbox.
+- **Du brauchst** einen Anbieter mit so einem Tarif und meist einen Smart Meter. Die Preise hängen von
+  deinem Wohnort ab. Schau auch auf die Grundgebühr.
+- **Eintragen** in [Schritt 2](energiezentrale-einrichten.md) auf der Seite *Wie bezahlst du deinen
+  Strom?* mit **Feste Preise je nach Uhrzeit**.
+
+</div>
+
+Stell im Rechner oben **Hoch- und Niedertarif** ein und trag deine Preise ein. Du siehst dann beide Tarife
+im Vergleich.
+
 (worth-grid-fee)=
 
 ### 2. Netzentgelt nach Uhrzeit (§ 14a)
@@ -100,6 +122,12 @@ deinem Browser, es wird nichts verschickt.
 - **Vergleich:** ein fester Preis, der in jedem Monat im Schnitt so viel kostet wie der dynamische. So
   zählt nur das Verschieben.
 - **Strompreis:** Börsenpreis plus 15,5 Cent Aufschlag plus 19 % Mehrwertsteuer, im Schnitt rund 33 Cent.
+- **Hoch- und Niedertarif:** deine Preise mit Steuern, billig von 0 bis 5 Uhr, das ganze Jahr. Voreingestellt
+  ist ein Beispiel für Octopus Go: 16,5 und 26,5 Cent, 15 Euro Grundgebühr. Verglichen wird mit
+  demselben festen Preis von rund 33 Cent. Sind deine Preise im Schnitt niedriger, zählt das mit. Das
+  E-Auto lädt hier auch ohne EOS schon nachts, mit einem Zeitplan.
+- **Grundgebühr:** 12 Euro im Monat, heute und beim dynamischen Tarif. Beim Hoch- und Niedertarif stellst du
+  sie selbst ein, der Unterschied zählt mit.
 - **Solaranlage:** 950 kWh je kWp im Jahr, 8 Cent feste Vergütung. Bei Direktvermarktung der Börsenpreis
   plus Marktprämie.
 - **Akku:** halbe Größe als Leistung (10 kWh laden mit 5 kW), höchstens 10 kW. Beim Laden und Entladen

@@ -168,6 +168,7 @@ erprobt ist, steht unter [Welche Geräte gehen mit EOS?](geraete.md)
 ### Brauche ich einen dynamischen Stromtarif?
 
 Für den Plan nicht. Geld spart die Akkusteuerung aber erst, wenn dein Strom mal billig und mal teuer ist.
+Dafür reicht auch ein einfacher [Hoch- und Niedertarif](#worth-two-prices) mit billigem Nachtstrom.
 Wie viel das bei dir ungefähr ist, zeigt der [Rechner](lohnt-sich.md).
 
 (tutorial-faq-14a)=

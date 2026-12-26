@@ -167,33 +167,47 @@ REGLER = [
      [0, 2000, 3000, 4000, 5000, 6000, 8000], 0),
 ]
 
+# Nur beim Hoch- und Niedertarif sichtbar, Preise brutto
+REGLER_ZWEI = [
+    ("nt", "uhr", "Niedertarif", "von 0 bis 5 Uhr, mit allen Steuern", "ct", "",
+     [x / 2 for x in range(20, 61)], 16.5),
+    ("ht", "preis", "Hochtarif", "die übrige Zeit, mit allen Steuern", "ct", "",
+     [x / 2 for x in range(40, 101)], 26.5),
+    ("grund", "liste", "Grundgebühr", "im Monat", "€", "keine", list(range(0, 31)), 15),
+]
+
 
 def rechner(betreiber: list[str]) -> str:
     """Eingaben und leere Ausgabe. vorlage/rechner.js rechnet und füllt sie."""
 
     def zahl(x: float) -> str:
-        return f"{x:,}".replace(",", ".") if x == int(x) else str(x).replace(".", ",")
+        return f"{int(x):,}".replace(",", ".") if x == int(x) else str(x).replace(".", ",")
 
-    regler = ""
-    for kurz, bild, name, hinweis, einheit, leer, werte, vorgabe in REGLER:
-        liste = " ".join(str(w) for w in werte)
-        regler += (
+    def schieber(kurz: str, bild: str, name: str, hinweis: str, einheit: str, leer: str, werte: list, vorgabe: float) -> str:
+        liste = " ".join(f"{w:g}" for w in werte)
+        return (
             f'<div class="regler"><label for="rechner-{kurz}">{symbol(bild)}<span><strong>{name}</strong> {hinweis}</span></label>'
             f'<output for="rechner-{kurz}" id="rechner-{kurz}-wert">{zahl(vorgabe) + " " + einheit if vorgabe else leer}</output>'
             f'<input type="range" id="rechner-{kurz}" data-ein="{kurz}" data-werte="{liste}" data-einheit="{einheit}" data-leer="{leer}" '
             f'min="0" max="{len(werte) - 1}" step="1" value="{werte.index(vorgabe)}"></div>\n'
         )
+    regler = "".join(schieber(*r) for r in REGLER)
+    zwei = "".join(schieber(*r) for r in REGLER_ZWEI)
     wahl = "".join(f'<option value="{i}">{name}</option>' for i, name in enumerate(betreiber))
     return (
         '<div class="rechner" data-rechner>\n<div class="rechner-ein" role="group" aria-label="Deine Anlage">\n'
         f"{regler}"
+        f'<div class="regler wahl"><label for="rechner-tarif">{symbol("preis")}<span><strong>Neuer Stromtarif</strong> mit dem du rechnen willst</span></label>'
+        '<select id="rechner-tarif" data-tarif><option value="dynamisch">Dynamisch, folgt der Strombörse</option>'
+        '<option value="zwei">Hoch- und Niedertarif, nachts billiger</option></select></div>\n'
+        f'<div class="zwei-preise" data-zwei hidden>\n{zwei}</div>\n'
         f'<div class="regler wahl"><label for="rechner-netz">{symbol("netz")}<span><strong>Netzbetreiber</strong> steht auf der Stromrechnung</span></label>'
-        f'<select id="rechner-netz">{wahl}</select></div>\n'
+        f'<select id="rechner-netz" data-netz>{wahl}</select></div>\n'
         '<p class="rechner-kurz" aria-hidden="true">Mögliche Ersparnis <strong data-aus="kurz"></strong></p>\n</div>\n'
         '<div class="rechner-aus" role="group" aria-label="Ergebnis">\n'
         '<div class="rechner-kopf" aria-live="polite"><p>Mögliche Ersparnis im Jahr</p>'
         '<p class="summe" data-aus="summe">…</p>'
         '<p><strong class="urteil" data-aus="urteil"></strong> <span data-aus="satz"></span></p></div>\n'
-        '<ol class="hebel" data-aus="hebel"></ol>\n<p class="ausserdem" data-aus="ausserdem"></p>\n'
+        '<ol class="hebel" data-aus="hebel"></ol>\n<p class="vergleich" data-aus="vergleich"></p>\n<p class="ausserdem" data-aus="ausserdem"></p>\n'
         "<noscript><p>Der Rechner braucht JavaScript.</p></noscript>\n</div>\n</div>\n"
     )

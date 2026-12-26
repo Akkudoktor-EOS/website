@@ -10,6 +10,7 @@ ist. Die Listen gelten für die EOS Energiezentrale 1.3.0. Steht **ab 1.4.0** da
 <ul class="legende">
 <li><span class="stand gut">erprobt</span> an einer echten Anlage bestätigt</li>
 <li><span class="stand halb">im Praxistest</span> läuft gerade bei den ersten Nutzern</li>
+<li><span class="stand halb">kurz getestet</span> am echten Gerät geprüft, aber noch nicht im Alltag</li>
 <li><span class="stand offen">nur simuliert</span> bisher nur an nachgebauten Geräten getestet</li>
 <li><span class="stand nein">nur planen</span> EOS plant es mit ein, schaltet es aber nicht</li>
 </ul>
@@ -19,12 +20,13 @@ ist. Die Listen gelten für die EOS Energiezentrale 1.3.0. Steht **ab 1.4.0** da
 | Gerät | Steuern | Gut zu wissen |
 | --- | --- | --- |
 | Fronius GEN24 | <span class="stand gut">erprobt</span> | direkt über das Heimnetz, am Gerät *Modbus TCP* einschalten |
-| Victron GX | <span class="stand gut">erprobt</span> | direkt über das Heimnetz, am Gerät *Modbus TCP* einschalten |
+| Victron GX | <span class="stand gut">erprobt</span> | direkt über das Heimnetz, am Gerät *Modbus TCP* einschalten. Multi RS lässt sich noch nicht steuern |
 | Huawei SUN2000 mit LUNA2000 | <span class="stand halb">im Praxistest</span> | schreibt beim Laden aus dem Netz sehr oft an den Wechselrichter |
 | Deye Hybrid mit SolarAssistant | <span class="stand gut">erprobt</span> | ab 1.4.0, läuft an einem Deye 12K mit selbst gebautem Akku, siehe [Deye](deye-einbinden.md) |
+| SolarEdge mit Akku | <span class="stand halb">kurz getestet</span> | kommt mit 1.4.0, in 1.4.0rc3 noch nicht dabei. Geprüft an einem SE10K, über die Integration *SolarEdge Modbus* aus Home Assistant |
 | Deye Hybrid mit Modbus-Gateway | <span class="stand offen">nur simuliert</span> | das Gateway hängt per Kabel am Wechselrichter |
 | Andere Speicher | <span class="stand offen">nur simuliert</span> | über Home Assistant, wenn dort Betriebsart, Lade- und Entladegrenze einstellbar sind |
-| SMA | <span class="stand nein">nur planen</span> | die Integration in Home Assistant liest nur |
+| SMA | <span class="stand nein">nur planen</span> | die Integration in Home Assistant liest nur. Direktes Steuern ist in Arbeit, erste Versuche an einem Sunny Tripower Smart Energy liefen gut |
 
 ## E-Auto und Wallbox
 
@@ -33,6 +35,7 @@ ist. Die Listen gelten für die EOS Energiezentrale 1.3.0. Steht **ab 1.4.0** da
 | NRGkick Gen2 | <span class="stand gut">erprobt</span> | direkt über das Heimnetz, vorher in der NRGkick-App die *lokale JSON-API* einschalten |
 | go-e | <span class="stand gut">erprobt</span> | direkt über das Heimnetz, vorher in der go-e-App die *lokale HTTP-API v2* einschalten |
 | openWB | <span class="stand gut">erprobt</span> | ab Software 2.4, über Home Assistant mit *openwb2mqtt* |
+| Shelly EV Charger | <span class="stand nein">nur planen</span> | Steuern ist in Arbeit, am Gerät hat es schon funktioniert |
 | Wallbox mit OCPP | <span class="stand offen">nur simuliert</span> | OCPP ist eine gemeinsame Sprache vieler Wallboxen |
 | Andere Wallbox oder schaltbare Steckdose | <span class="stand offen">nur simuliert</span> | über Home Assistant |
 

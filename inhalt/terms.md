@@ -40,6 +40,8 @@ Die wichtigsten Wörter aus den Anleitungen, kurz erklärt.
 - **Haken und Warnzeichen**: Im Setup von EOS zeigt ein Haken, dass eine Seite fertig ist, ein Warnzeichen,
   dass dort noch etwas fehlt.
 - **Helfer**: Eine Entität in Home Assistant, die du selbst anlegst, zum Beispiel um einen Wert umzurechnen.
+- **Hoch- und Niedertarif**: Ein Stromtarif mit zwei festen Preisen, zum Beispiel nachts billig und tagsüber
+  teuer, wie bei Octopus Go.
 - **Home Assistant**: Eine kostenlose Hausautomation, die viele Geräte kennt und sie schalten kann.
 - **Horizont**: Wie weit EOS in die Zukunft plant, voreingestellt 24 Stunden.
 - **Integration**: Ein Baustein in Home Assistant, der ein Gerät anbindet, zum Beispiel deinen Wechselrichter.

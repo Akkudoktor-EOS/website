@@ -13,6 +13,9 @@
     verguetung: 8,       // ct je kWh Einspeisung
     mehr_dv: 0.4,        // ct, um die der anzulegende Wert über der Einspeisevergütung liegt
     kosten_dv: 140,      // Euro im Jahr für den Direktvermarkter
+    grund: 12,           // Euro Grundgebühr im Monat, heute und beim dynamischen Tarif
+    nt_von: 0,           // Niedertarif beim Hoch- und Niedertarif, Ortszeit (wie Octopus Go)
+    nt_bis: 5,
     ertrag: 950,         // kWh je kWp im Jahr
     auto_kwh: 0.2,       // kWh je km
     auto_kw: 11,
@@ -141,31 +144,38 @@
       return summe / 100;
     }
 
+    // ein.tarif: 'dynamisch' oder 'zwei' (Hoch- und Niedertarif mit ein.nt, ein.ht in ct brutto und ein.grund in Euro im Monat)
     function rechne(ein, betreiber) {
       var C = ein.akku, P = Math.min(C / 2, 10), t;
       var fix = new Float64Array(T).fill(A.verguetung);
-      var dyn = new Float64Array(T), uhr = new Float64Array(T), markt = new Float64Array(T), rest = new Float64Array(T), g = netzentgelt(betreiber);
+      var dyn = new Float64Array(T), zwei = new Float64Array(T), uhr = new Float64Array(T), markt = new Float64Array(T), rest = new Float64Array(T), g = netzentgelt(betreiber);
       for (t = 0; t < T; t++) {
         dyn[t] = Math.max(0, (boerse[t] + A.aufschlag) * A.mwst);
-        uhr[t] = Math.max(0, dyn[t] + g[t] * A.mwst);
+        zwei[t] = stunde[t] >= A.nt_von && stunde[t] < A.nt_bis ? ein.nt : ein.ht;
+        uhr[t] = Math.max(0, (ein.tarif === 'zwei' ? zwei : dyn)[t] + g[t] * A.mwst);
         markt[t] = boerse[t] < 0 ? 0 : Math.max(0, boerse[t] + A.verguetung + A.mehr_dv - D.marktwert);
         rest[t] = ein.haus * haus[t] + ein.waerme * waerme[t] - ein.sonne * A.ertrag * sonne[t];
       }
       function netto(preis, klug) { var ev = auto(ein.auto, preis, klug); for (var t = 0; t < T; t++) ev[t] += rest[t]; return ev; }
-      function stufe(kauf, verkauf, handel) {
-        var ohne = einfach(netto(kauf, false), kauf, verkauf, C, P), mit = geplant(netto(kauf, true), kauf, verkauf, C, P, handel);
+      // schaltuhr: Bei festen Uhrzeiten lädt das Auto auch ohne EOS schon billig, dafür reicht ein Zeitplan in der Wallbox
+      function stufe(kauf, verkauf, handel, schaltuhr) {
+        var ohne = einfach(netto(kauf, schaltuhr), kauf, verkauf, C, P), mit = geplant(netto(kauf, true), kauf, verkauf, C, P, handel);
         return { ohne: ohne, mit: mit, echt: ohne - A.treffer * (ohne - mit) };
       }
-      var heute = einfach(netto(fest, false), fest, fix, C, P), tarif = stufe(dyn, fix, false);
-      var aus = { heute: heute, tarif_allein: heute - tarif.ohne, tarif: heute - tarif.echt, uhrzeit: null, handel: null, roh: { tarif: tarif } };
-      var jetzt = tarif, kauf = dyn;
+      var heute = einfach(netto(fest, false), fest, fix, C, P), zweite = ein.tarif === 'zwei';
+      var dynamisch = stufe(dyn, fix, false, false), doppel = stufe(zwei, fix, false, true), mehr = (ein.grund - A.grund) * 12;
+      doppel.ohne += mehr; doppel.mit += mehr; doppel.echt += mehr;
+      var tarif = zweite ? doppel : dynamisch;
+      var aus = { heute: heute, tarif_allein: heute - tarif.ohne, tarif: heute - tarif.echt, anderer: heute - (zweite ? dynamisch : doppel).echt, uhrzeit: null, handel: null, roh: { tarif: tarif } };
+      var jetzt = tarif, kauf = zweite ? zwei : dyn;
+      function weiter(kauf, verkauf, handel) { var s = stufe(kauf, verkauf, handel, zweite); if (zweite) { s.ohne += mehr; s.mit += mehr; s.echt += mehr; } return s; }
       // Netzentgelt nach Uhrzeit gibt es nur mit Wallbox, Wärmepumpe oder einem Akku ab 4,2 kW
       aus.steuerbar = ein.auto > 0 || ein.waerme > 0 || P >= 4.2;
       if (aus.steuerbar) {
-        var m3 = stufe(uhr, fix, false); aus.roh.uhrzeit = m3; aus.uhrzeit = jetzt.echt - m3.echt;
+        var m3 = weiter(uhr, fix, false); aus.roh.uhrzeit = m3; aus.uhrzeit = jetzt.echt - m3.echt;
         if (aus.uhrzeit > 0) { jetzt = m3; kauf = uhr; }
       }
-      if (ein.sonne > 0) { var dv = stufe(kauf, markt, C > 0); aus.roh.handel = dv; aus.handel = jetzt.echt - dv.echt - A.kosten_dv; }
+      if (ein.sonne > 0) { var dv = weiter(kauf, markt, C > 0); aus.roh.handel = dv; aus.handel = jetzt.echt - dv.echt - A.kosten_dv; }
       aus.gesamt = Math.max(0, aus.tarif + Math.max(0, aus.uhrzeit || 0) + Math.max(0, aus.handel || 0));
       return aus;
     }
@@ -192,9 +202,12 @@
     return 'billig ' + alle(n.niedrig) + ', teuer ' + alle(n.hoch) + ['', ', nur April bis September', ', nur Oktober bis März'][n.gilt];
   }
   function zeilen(ein, r, n, bekannt) {
+    var zwei = ein.tarif === 'zwei', A = EosRechner.annahmen;
     var tarif = 'Der Tarif allein, ohne EOS, bringt ' + (rund(r.tarif_allein) > 0 ? 'davon ' + euro(r.tarif_allein) + '.' : 'nichts.');
     if (rund(r.tarif_allein) < 0) tarif = 'Ohne EOS zahlst du mit diesem Tarif sogar ' + euro(r.tarif_allein) + ' mehr.';
     if (!ein.akku && !ein.auto) tarif = 'Ohne Akku und E-Auto kann EOS hier nichts verschieben.';
+    else if (zwei && !ein.akku) tarif += ' Fürs Auto reicht hier ein Zeitplan in der Wallbox.';
+    if (zwei) tarif = 'Billig von ' + A.nt_von + ' bis ' + A.nt_bis + ' Uhr. ' + tarif;
     var uhr = '§ 14a, Modul 3: ' + (bekannt ? uhrzeiten(n) : 'meist nachts billig und abends teuer') + '.';
     if (r.uhrzeit === null) uhr = 'Geht nur mit Wallbox, Wärmepumpe oder einem Akku mit mehr als 4,2 kW.';
     else if (rund(r.uhrzeit) <= 0) uhr = 'Bringt hier nichts: ' + uhrzeiten(n) + '.';
@@ -202,10 +215,17 @@
     if (r.handel === null) handel = 'Geht nur mit einer Solaranlage.';
     else if (rund(r.handel) <= 0) handel = 'Lohnt sich hier nicht, die Gebühren kosten mehr. Zählt oben nicht mit.';
     return [
-      ['Dynamischer Tarif mit EOS', r.tarif, tarif, 'der dynamische Tarif'],
+      zwei ? ['Hoch- und Niedertarif mit EOS', r.tarif, tarif, 'der Hoch- und Niedertarif'] : ['Dynamischer Tarif mit EOS', r.tarif, tarif, 'der dynamische Tarif'],
       ['Dazu das Netzentgelt nach Uhrzeit', r.uhrzeit, uhr, 'das Netzentgelt nach Uhrzeit'],
       ['Dazu Direktvermarktung', r.handel, handel, 'die Direktvermarktung']
     ];
+  }
+
+  // Der jeweils andere Tarif zum Vergleich, ohne Netzentgelt nach Uhrzeit und Direktvermarktung
+  function vergleich(ein, r) {
+    var name = ein.tarif === 'zwei' ? 'Mit einem dynamischen Tarif' : 'Mit einem einfachen Hoch- und Niedertarif (' + zahl.format(ein.nt) + ' und ' + zahl.format(ein.ht) + ' ct)';
+    var w = rund(r.anderer);
+    return 'Zum Vergleich: ' + name + (w < 0 ? ' würdest du mit EOS rund ' + euro(w) + ' mehr zahlen als heute.' : ' wären es mit EOS ' + (w ? 'rund ' : '') + euro(w) + ' statt ' + (rund(r.tarif) < 0 ? '−' : '') + euro(r.tarif) + '.');
   }
 
   function urteil(ein, r, liste) {
@@ -217,7 +237,7 @@
 
   function starte(wurzel, daten) {
     var netz = [daten.typisch].concat(daten.betreiber), modell = null, warte = 0;
-    var auswahl = wurzel.querySelector('select'), regler = Array.prototype.slice.call(wurzel.querySelectorAll('[data-ein]'));
+    var auswahl = wurzel.querySelector('[data-netz]'), tarif = wurzel.querySelector('[data-tarif]'), regler = Array.prototype.slice.call(wurzel.querySelectorAll('[data-ein]'));
     function feld(name) { return wurzel.querySelector('[data-aus="' + name + '"]'); }
     function wert(r) { return Number(r.getAttribute('data-werte').split(' ')[r.value]); }
     function beschrifte(r) {
@@ -228,6 +248,7 @@
     function zeige() {
       var ein = {}, n = netz[auswahl.value];
       regler.forEach(function (r) { ein[r.getAttribute('data-ein')] = wert(r); });
+      ein.tarif = tarif.value;
       modell = modell || EosRechner.Modell(daten);
       var r = modell.rechne(ein, n), liste = zeilen(ein, r, n, auswahl.value !== '0'), u = urteil(ein, r, liste);
       var groesster = Math.max.apply(null, liste.map(function (z) { return Math.abs(z[1] || 0); })) || 1;
@@ -244,12 +265,23 @@
         });
         feld('hebel').appendChild(li);
       });
+      feld('vergleich').textContent = vergleich(ein, r);
       feld('ausserdem').textContent = r.steuerbar
         ? 'Dazu kommen ' + zahl.format(Math.round(n.modul1 * 1.19 / 5) * 5) + ' € feste Ermäßigung im Jahr (§ 14a, Modul 1). Die bekommst du auch ohne EOS.' : '';
     }
     function bald() { clearTimeout(warte); warte = setTimeout(zeige, 40); }
-    regler.forEach(function (r) { beschrifte(r); r.addEventListener('input', function () { beschrifte(r); bald(); }); });
+    // Der Niedertarif bleibt immer unter dem Hochtarif: Der andere Regler rückt mit
+    function ordne(r) {
+      var nt = wurzel.querySelector('[data-ein="nt"]'), ht = wurzel.querySelector('[data-ein="ht"]');
+      if (r === nt) while (wert(ht) <= wert(nt)) ht.value++;
+      else if (r === ht) while (wert(nt) >= wert(ht)) nt.value--;
+      else return;
+      beschrifte(nt); beschrifte(ht);
+    }
+    regler.forEach(function (r) { beschrifte(r); r.addEventListener('input', function () { ordne(r); beschrifte(r); bald(); }); });
     auswahl.addEventListener('change', bald);
+    function preise() { wurzel.querySelector('[data-zwei]').hidden = tarif.value !== 'zwei'; }
+    preise(); tarif.addEventListener('change', function () { preise(); bald(); });
     // Am Handy schwebt die Summe unten, solange man an den Reglern ist und das Ergebnis nicht sieht
     var kurz = wurzel.querySelector('.rechner-kurz'), oben = wurzel.querySelector('.rechner-ein'), da = {};
     if (window.IntersectionObserver) {

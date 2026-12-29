@@ -100,6 +100,8 @@ und Bilder passen zu Version 1.4.0rc3. Ein Klick auf ein Bild macht es groß.</p
    Sie gilt nur innerhalb von Home Assistant, im Browser öffnet sie sich nicht. Läuft EOS mit Docker oder
    auf einem anderen Rechner? Dann nimm `http://<adresse-des-rechners>:8503`.
 
+   ![Feld für die Adresse von EOS](bilder/ha-ez-verbinden.jpg)
+
 4. **Messwerte:** kurz prüfen, **Weiter**.
 
    ![Messwerte für Solaranlage, Stromzähler und Verbrauch](bilder/ha-ez-messwerte.jpg)

@@ -1,7 +1,7 @@
 % SPDX-License-Identifier: Apache-2.0
 (tutorial-inverter-ha-page)=
 
-# Wechselrichter in Home Assistant einbinden
+# Wechselrichter und Speicher einbinden
 
 Siehst du in Home Assistant schon, was deine Solaranlage liefert und wie voll dein Akku ist? Dann
 brauchst du diese Seite nicht, weiter mit [Schritt 2](energiezentrale-einrichten.md).
@@ -16,8 +16,8 @@ brauchst du diese Seite nicht, weiter mit [Schritt 2](energiezentrale-einrichten
 
 </div>
 
-Für [Deye](deye-einbinden.md) und das [Balkonkraftwerk mit Speicher](balkonkraftwerk-einbinden.md) gibt
-es eigene Anleitungen.
+Für [Deye](deye-einbinden.md), [SMA](sma-einbinden.md), [SolarEdge](solaredge-einbinden.md) und das
+[Balkonkraftwerk mit Speicher](balkonkraftwerk-einbinden.md) gibt es eigene Anleitungen.
 
 **Noch nicht mit EOS getestet:** Die Namen der Einstellungen stammen aus den Anleitungen der
 Integrationen, Stand Dezember 2026. Läuft dein Gerät mit EOS? Schreib es ins
@@ -37,7 +37,7 @@ jeweiligen Integration.
 <!-- pyml disable line-length -->
 | Gerät | Integration | So schaltest du das Netzladen |
 | --- | --- | --- |
-| Deye (Hybrid) | [SolarAssistant](https://solar-assistant.io/help/home-assistant/setup) oder [Solarman](https://github.com/davidrapan/ha-solarman) | eigene Anleitung: [Deye in Home Assistant einbinden](deye-einbinden.md) |
+| Deye (Hybrid) | [SolarAssistant](https://solar-assistant.io/help/home-assistant/setup) oder [Solarman](https://github.com/davidrapan/ha-solarman) | eigene Anleitung: [Deye einbinden](deye-einbinden.md) |
 | Fronius GEN24 | [Fronius](https://www.home-assistant.io/integrations/fronius/), enthalten | Schalter `Battery grid charging`, Zahl `Battery charge power limit` |
 | Huawei SUN2000 mit LUNA | [Huawei Solar](https://github.com/wlcrs/huawei_solar/wiki) | Aktionen zum erzwungenen Laden |
 | Sungrow SH | [Sungrow SHx Modbus](https://github.com/mkaiser/Sungrow-SHx-Inverter-Modbus-Home-Assistant/wiki) | `EMS mode` auf „Forced mode“, dazu „Forced charge“ |
@@ -45,7 +45,8 @@ jeweiligen Integration.
 | E3/DC | [E3DC RSCP](https://github.com/torbennehmer/hacs-e3dc) | Aktionen `manual_charge` und `set_power_mode` |
 | Kostal Plenticore | [Kostal Plenticore](https://www.home-assistant.io/integrations/kostal_plenticore/), enthalten | Schalter `Battery manual charge` |
 | Victron mit GX-Gerät | [hass-victron](https://github.com/sfstar/hass-victron) | über den Sollwert am Netzanschluss (ESS) |
-| SMA | [SMA Solar](https://www.home-assistant.io/integrations/sma/), enthalten | liest nur, schalten geht damit nicht |
+| SMA | [SMA Solar](https://www.home-assistant.io/integrations/sma/), enthalten | liest nur. Steuern geht ab 1.4.0 direkt mit der Energiezentrale: [SMA einbinden](sma-einbinden.md) |
+| SolarEdge | [SolarEdge Modbus](https://www.home-assistant.io/integrations/solaredge_modbus/), enthalten | eigene Anleitung: [SolarEdge einbinden](solaredge-einbinden.md) |
 | Speicher fürs Balkonkraftwerk | je nach Hersteller | eigene Anleitung: [Balkonkraftwerk mit Speicher einbinden](balkonkraftwerk-einbinden.md) |
 <!-- pyml enable line-length -->
 

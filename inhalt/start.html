@@ -54,7 +54,7 @@
           <span class="zeit">{{icon:uhr}} 30 bis 60 Minuten</span>
         </span>
       </a>
-      <p class="vorher">Solaranlage noch nicht in Home Assistant? <a href="{{seite:wechselrichter-einbinden}}">Erst einbinden</a></p>
+      <p class="vorher">Muss dein Gerät vorher in Home Assistant sein? <a href="{{seite:geraete}}">Hier nachsehen</a></p>
     </li>
     <li>
       <a class="schrittkarte" href="{{seite:steuerung-einschalten}}">
@@ -103,13 +103,12 @@
     <p>Planen geht mit jedem Wechselrichter, dessen Werte Home Assistant kennt. Fürs Steuern zählt, was
       schon erprobt ist:</p>
     <dl class="erprobt">
-      <dt><span class="stand gut">erprobt</span></dt><dd>Fronius GEN24, Victron GX, Deye mit SolarAssistant*, go-e, NRGkick, openWB, Home Connect*</dd>
-      <dt><span class="stand halb">im Praxistest</span></dt><dd>Huawei SUN2000</dd>
-      <dt><span class="stand halb">kurz getestet</span></dt><dd>SolarEdge (kommt mit 1.4.0)</dd>
+      <dt><span class="stand gut">erprobt</span></dt><dd>Fronius GEN24, Victron GX, Deye mit SolarAssistant, go-e, NRGkick, openWB, Home Connect</dd>
+      <dt><span class="stand halb">im Praxistest</span></dt><dd>Huawei SUN2000, SMA STP*</dd>
+      <dt><span class="stand halb">kurz getestet</span></dt><dd>SolarEdge*, Shelly EV Charger*</dd>
       <dt><span class="stand offen">nur simuliert</span></dt><dd>Wallboxen mit OCPP, Deye per Kabel</dd>
-      <dt><span class="stand nein">nur planen</span></dt><dd>SMA</dd>
     </dl>
-    <p class="leise">* ab Version 1.4.0, gerade als <a href="{{seite:geraete#devices-beta}}">Vorabversion</a></p>
+    <p class="leise">Stand: <a href="{{seite:geraete#devices-beta}}">Vorabversion 1.4.0rc3</a>. * ab 1.4.0</p>
     <p><a class="mehr-link" href="{{seite:geraete}}">Alle Geräte ansehen {{icon:pfeil}}</a></p>
   </div>
 </section>

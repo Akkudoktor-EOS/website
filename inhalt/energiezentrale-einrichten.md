@@ -17,11 +17,11 @@ den Plan und kann später deine Geräte schalten.
 </div>
 
 **Kennt Home Assistant deine Solaranlage schon?** Du solltest dort sehen, was sie liefert und wie voll
-der Akku ist. Sonst erst den [Wechselrichter einbinden](wechselrichter-einbinden.md).
+der Akku ist. Sonst such erst dein Gerät in der [Geräteliste](geraete.md), von dort geht es zur Anleitung.
 
 <p class="leise">Entwickelt hat sie Stefan (<a href="https://github.com/szech77">szech77</a>), heute gehört sie zum
-<a href="https://github.com/Akkudoktor-EOS/EOS-Energiezentrale">Akkudoktor-EOS-Projekt</a>. Diese Anleitung
-gilt für Version 1.3.0. Ein Klick auf ein Bild macht es groß.</p>
+<a href="https://github.com/Akkudoktor-EOS/EOS-Energiezentrale">Akkudoktor-EOS-Projekt</a>. Anleitung
+und Bilder passen zu Version 1.4.0rc3. Ein Klick auf ein Bild macht es groß.</p>
 
 ## Erst herunterladen
 
@@ -61,8 +61,14 @@ gilt für Version 1.3.0. Ein Klick auf ein Bild macht es groß.</p>
 
 7. Im Marketplace nach **EOS Energiezentrale** suchen und installieren.
 
-8. **Jetzt neu starten, sonst fehlt die Energiezentrale.** *Einstellungen → System*, oben rechts
-   **⏻**.
+   **So bekommst du die Vorabversion 1.4.0rc3:** Öffne im Marketplace die **EOS Energiezentrale** und wähl **vor
+   dem Installieren** im Menü **⋮** den Punkt **Vorabversionen einschließen**, dann **Einschließen**. Danach
+   installierst du gleich 1.4.0rc3. Hast du schon installiert, kommt sie als Update.
+   Du brauchst sie für Deye mit SolarAssistant und damit EOS Geräte mit Home Connect selbst startet. Eine
+   Vorabversion ist noch im Test. Willst du es ruhiger, überspring das und warte auf die fertige Version.
+
+8. **Öffnet sich die Einrichtung von selbst?** Dann brauchst du keinen Neustart. Mach unten bei *Dann einrichten*
+   mit Schritt 3 weiter. Öffnet sie sich nicht, starte neu: *Einstellungen → System*, oben rechts **⏻**.
 
    ![Seite System mit dem Ausschalt-Knopf](bilder/ha-neustart.jpg)
 
@@ -155,7 +161,8 @@ wird gerade nicht entladen, EOS hebt ihn für später auf. Das ist kein Fehler.
 - **Adresse des Speichers:** Fronius, Victron, Huawei und Deye spricht EOS direkt an. Trag die Adresse
   ein, die dein Router für das Gerät zeigt, etwa `192.168.178.40`. Am Gerät muss *Modbus TCP*
   eingeschaltet sein; das geht in der App des Herstellers oder macht dein Installateur. Beim
-  [Deye](deye-einbinden.md) ist es die Adresse des Modbus-Gateways.
+  [Deye](deye-einbinden.md) ist es die Adresse des Modbus-Gateways. Ab 1.4.0 geht auch
+  [SMA](sma-einbinden.md) direkt, die Adresse sucht die Energiezentrale dort selbst.
 - **E-Auto, Woran lädt das Auto?** Wähl deine Wallbox. Bei go-e und NRGkick trägst du auch ihre Adresse
   ein und schaltest vorher in ihrer App die lokale Schnittstelle frei. Ohne Wallbox zeigt EOS das Auto
   nur an.

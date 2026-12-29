@@ -88,7 +88,7 @@ SEITEN = [
     (
         "wechselrichter-einbinden",
         "wechselrichter-einbinden.md",
-        "Fronius, Huawei, Sungrow, Victron und andere Wechselrichter in Home Assistant einbinden.",
+        "Wechselrichter und Speicher in Home Assistant einbinden: Fronius, Huawei, Sungrow, Victron und andere.",
     ),
     (
         "deye-einbinden",
@@ -96,9 +96,44 @@ SEITEN = [
         "Einen Deye-Hybrid-Wechselrichter mit SolarAssistant oder Solarman in Home Assistant einbinden.",
     ),
     (
+        "sma-einbinden",
+        "sma-einbinden.md",
+        "SMA-Wechselrichter und -Speicher mit EOS: welche Geräte gehen, Modbus einschalten, Akku steuern.",
+    ),
+    (
+        "solaredge-einbinden",
+        "solaredge-einbinden.md",
+        "SolarEdge mit EOS: Modbus TCP einschalten, in Home Assistant einbinden, in der Energiezentrale anlegen.",
+    ),
+    (
+        "wallbox-einbinden",
+        "wallbox-einbinden.md",
+        "Wallbox mit EOS steuern: go-e, NRGkick, openWB, Shelly EV Charger und andere über Home Assistant.",
+    ),
+    (
+        "openwb-einbinden",
+        "openwb-einbinden.md",
+        "openWB über Home Assistant mit EOS steuern: der nötige Schalter Schritt für Schritt.",
+    ),
+    (
+        "shelly-einbinden",
+        "shelly-einbinden.md",
+        "Shelly EV Charger über Home Assistant mit EOS steuern: der nötige Helfer Schritt für Schritt.",
+    ),
+    (
+        "ladeziegel-einbinden",
+        "ladeziegel-einbinden.md",
+        "Ladeziegel an einer schaltbaren Steckdose mit EOS steuern: welcher Schalter taugt und wie du ihn anlegst.",
+    ),
+    (
         "balkonkraftwerk-einbinden",
         "balkonkraftwerk-einbinden.md",
         "Balkonkraftwerk mit Speicher in Home Assistant einbinden: Marstek, Zendure, Anker und andere.",
+    ),
+    (
+        "haushaltsgeraete-einbinden",
+        "haushaltsgeraete-einbinden.md",
+        "Spülmaschine, Waschmaschine und Trockner mit EOS starten: Steckdose, Taste oder Home Connect.",
     ),
     (
         "von-hand",
@@ -121,6 +156,8 @@ SEITEN = [
         "akku-homeassistant.md",
         "Den Akku mit einer eigenen Automation in Home Assistant nach dem Plan von EOS steuern.",
     ),
+    ("akku-deye", "akku-deye.md", "Den Akku am Deye mit einer eigenen Automation in Home Assistant steuern."),
+    ("akku-marstek", "akku-marstek.md", "Den Marstek Venus mit einer eigenen Automation in Home Assistant steuern."),
     (
         "haeufige-fragen",
         "haeufige-fragen.md",
@@ -160,9 +197,10 @@ LEISTEN = {
     ],
     "geraete": [
         ("geraete", "Alle Geräte"),
-        ("wechselrichter-einbinden", "Wechselrichter einbinden"),
-        ("deye-einbinden", "Deye"),
+        ("wechselrichter-einbinden", "Wechselrichter und Speicher"),
+        ("wallbox-einbinden", "Wallbox"),
         ("balkonkraftwerk-einbinden", "Balkonkraftwerk"),
+        ("haushaltsgeraete-einbinden", "Haushaltsgeräte"),
     ],
     "hilfe": [
         ("haeufige-fragen", "Häufige Fragen"),
@@ -177,12 +215,26 @@ LEISTEN = {
     ],
 }
 
+# Seiten zu einem einzelnen Gerät: Seite -> (Seite darüber, kurzer Name). Sie stehen nicht in der Leiste, damit
+# die nicht mit jeder Marke wächst. Dort ist die Seite darüber markiert, und über dem Titel steht der Weg zurück.
+UNTERSEITEN = {
+    "deye-einbinden": ("wechselrichter-einbinden", "Deye"),
+    "sma-einbinden": ("wechselrichter-einbinden", "SMA"),
+    "solaredge-einbinden": ("wechselrichter-einbinden", "SolarEdge"),
+    "openwb-einbinden": ("wallbox-einbinden", "openWB"),
+    "shelly-einbinden": ("wallbox-einbinden", "Shelly EV Charger"),
+    "ladeziegel-einbinden": ("wallbox-einbinden", "Ladeziegel"),
+    "akku-deye": ("akku-homeassistant", "Deye"),
+    "akku-marstek": ("akku-homeassistant", "Marstek Venus"),
+}
+
 # Zeile über dem Titel, wo sie mehr sagt als die Leiste
 OBERZEILE = {
     "rechner-vorbereiten": "Vorbereitung, nur falls nötig",
     "wechselrichter-einbinden": "Vorbereitung für Schritt 2",
-    "deye-einbinden": "Vorbereitung für Schritt 2",
+    "wallbox-einbinden": "Vorbereitung für Schritt 2 und 3",
     "balkonkraftwerk-einbinden": "Vorbereitung für Schritt 2",
+    "haushaltsgeraete-einbinden": "Vorbereitung für Schritt 3",
     "von-hand": "Für Fortgeschrittene",
     "eos-selbst-einrichten": "Von Hand, für Fortgeschrittene",
     "preise-eintragen": "Von Hand, für Fortgeschrittene",
@@ -198,6 +250,13 @@ WEITER = {
     "energiezentrale-einrichten": [("steuerung-einschalten", "Schau vorher ein, zwei Tage zu, ob der Plan passt")],
     "wechselrichter-einbinden": [("energiezentrale-einrichten", "30 bis 60 Minuten, danach siehst du deinen ersten Plan")],
     "deye-einbinden": [("energiezentrale-einrichten", "30 bis 60 Minuten, danach siehst du deinen ersten Plan")],
+    "sma-einbinden": [("energiezentrale-einrichten", "30 bis 60 Minuten, danach siehst du deinen ersten Plan")],
+    "solaredge-einbinden": [("energiezentrale-einrichten", "30 bis 60 Minuten, danach siehst du deinen ersten Plan")],
+    "wallbox-einbinden": [("steuerung-einschalten", "Schau vorher ein, zwei Tage zu, ob der Plan passt")],
+    "openwb-einbinden": [("steuerung-einschalten", "Schau vorher ein, zwei Tage zu, ob der Plan passt")],
+    "shelly-einbinden": [("steuerung-einschalten", "Schau vorher ein, zwei Tage zu, ob der Plan passt")],
+    "ladeziegel-einbinden": [("steuerung-einschalten", "Schau vorher ein, zwei Tage zu, ob der Plan passt")],
+    "haushaltsgeraete-einbinden": [("steuerung-einschalten", "Schau vorher ein, zwei Tage zu, ob der Plan passt")],
     "balkonkraftwerk-einbinden": [
         ("energiezentrale-einrichten", "30 bis 60 Minuten, danach siehst du deinen ersten Plan")
     ],
@@ -227,9 +286,10 @@ FUSS = [
         "Geräte",
         [
             ("geraete", "Alle Geräte"),
-            ("wechselrichter-einbinden", "Wechselrichter einbinden"),
-            ("deye-einbinden", "Deye einbinden"),
-            ("balkonkraftwerk-einbinden", "Balkonkraftwerk einbinden"),
+            ("wechselrichter-einbinden", "Wechselrichter und Speicher"),
+            ("wallbox-einbinden", "Wallbox"),
+            ("balkonkraftwerk-einbinden", "Balkonkraftwerk"),
+            ("haushaltsgeraete-einbinden", "Haushaltsgeräte"),
         ],
     ),
     (
@@ -295,6 +355,7 @@ def bereich(kurz: str) -> str:
     """Bereich, zu dem eine Seite gehört. Er bestimmt die Leiste unter dem Kopf."""
     if kurz == "start":
         return "start"
+    kurz = UNTERSEITEN.get(kurz, (kurz,))[0]
     for name, seiten in LEISTEN.items():
         if kurz in dict(seiten):
             return name
@@ -561,8 +622,9 @@ class Bau:
         """Leiste unter dem Kopf: im Bereich "einrichten" die drei Schritte, sonst die Seiten des Bereichs."""
         name = bereich(kurz)
         if name != "einrichten":
+            oben = UNTERSEITEN.get(kurz, (None,))[0]
             punkte = "".join(
-                f'<li><a href="{self.adresse(k)}"{" aria-current=page" if k == kurz else ""}>{text}</a></li>'
+                f'<li><a href="{self.adresse(k)}"{" aria-current=page" if k == kurz else " aria-current=true" if k == oben else ""}>{text}</a></li>'
                 for k, text in LEISTEN[name]
             )
             return f'<nav class="leiste" aria-label="Seiten in diesem Bereich"><ul class="breite reiter">{punkte}</ul></nav>'
@@ -586,6 +648,9 @@ class Bau:
     def oberzeile(self, kurz: str) -> str:
         if kurz in SCHRITTE:
             return f"Schritt {SCHRITTE.index(kurz) + 1} von {len(SCHRITTE)}"
+        if kurz in UNTERSEITEN:
+            oben, name = UNTERSEITEN[kurz]
+            return f'<a href="{self.adresse(oben)}">{dict(LEISTEN[bereich(kurz)])[oben]}</a> › {name}'
         return OBERZEILE.get(kurz, "")
 
     def weiter(self, kurz: str) -> str:

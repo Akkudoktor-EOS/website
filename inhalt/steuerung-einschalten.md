@@ -15,9 +15,8 @@ einem Klick.
 
 </div>
 
-**Noch nicht Klick für Klick an echten Geräten geprüft:** Die Bilder zeigen nachgebaute Geräte, die
-Schritte fürs E-Auto haben wir noch nicht durchgeklickt. Welche echten Geräte EOS schon steuert, steht
-unter [Welche Geräte gehen?](geraete.md)
+**Noch nicht für Akku und Haushaltsgerät an echten Geräten geprüft:** Die Bilder zeigen nachgebaute Geräte. Welche
+echten Geräte EOS schon steuert, steht unter [Welche Geräte gehen?](geraete.md)
 
 ## Erst zuschauen
 
@@ -28,60 +27,12 @@ Prüf im **Lesemodus** ein, zwei Tage lang:
 - [ ] Der Strompreis passt zu deinem Tarif.
 - [ ] Der Plan ergibt Sinn, etwa: laden, wenn Strom billig ist.
 
-Passt alles? Dann ein Gerät nach dem anderen: erst ein Haushaltsgerät, dann das E-Auto, den Akku
-zuletzt. Eine Automation, die das Gerät schon schaltet, stellst du vorher ab.
+Passt alles? Dann ein Gerät nach dem anderen: Fang mit einem an und schau, ob alles passt, bevor du das
+nächste freigibst. Eine Automation, die das Gerät schon schaltet, stellst du vorher ab.
 
 **Nicht den Knopf ganz oben:** *Steuerung übernehmen* im Balken gibt alles auf einmal frei.
 
-## Haushaltsgerät
-
-So geht es mit einer schaltbaren Steckdose.
-
-**Achtung:** Setzt du den Haken bei **automatisch starten**, schaltet EOS dieses Gerät ab sofort selbst.
-Das gilt auch, solange oben noch **Lesemodus** steht.
-
-<div class="handlungen galerie">
-
-1. In der Energiezentrale **Geräte** öffnen, **Gerät anlegen**. Steht dein Gerät schon da? Dann dort
-   **Bearbeiten**.
-
-   ![Seite Geräte mit dem Knopf Gerät anlegen](bilder/ha-ez-geraet-anlegen.jpg)
-
-2. Verbrauch, Laufzeit, *Fertig bis* und die Steckdose eintragen. Haken bei **automatisch starten**,
-   **Speichern**.
-
-   ![Ausgefülltes Formular für eine Spülmaschine](bilder/ha-ez-geraet-formular.jpg)
-
-3. Beim Gerät auf **Einplanen**.
-
-   ![Spülmaschine mit dem Knopf Einplanen](bilder/ha-ez-einplanen.jpg)
-
-4. Programm am Gerät starten, dann die Steckdose in Home Assistant ausschalten. Das Gerät muss von
-   selbst weiterlaufen, wenn wieder Strom da ist.
-
-</div>
-
-**So sieht es richtig aus:** Beim Gerät steht zuerst *Eingeplant*, nach dem nächsten Plan **Geplant
-von … bis …**. Zur geplanten Zeit geht die Steckdose an.
-
-## E-Auto
-
-Deine Wallbox hast du in Schritt 2 angegeben, unter *Woran lädt das Auto?* Fehlt sie noch? In Home
-Assistant: *Geräte & Dienste → EOS Energiezentrale*, beim Auto auf das **Zahnrad**, dann **Wallbox**.
-
-<div class="handlungen galerie">
-
-1. In der Energiezentrale **Auto** öffnen, **+ Ladeziel hinzufügen**: wann soll es wie voll sein?
-   **Speichern**.
-
-   ![Ladeziel: Montag bis Freitag um 07:15 auf 50 Prozent](bilder/ez-auto-ladeziele.jpg)
-
-2. Dort: *Einstellungen → System → Gerätesteuerung*, bei **E-Auto-Laden** auf **Steuerung
-   übernehmen**, dann **Übernehmen**.
-
-</div>
-
-**So sieht es richtig aus:** Oben steht **Steuerung aktiv**, auf **Auto** siehst du die Ladezeiten.
+(tutorial-control-battery)=
 
 ## Akku
 
@@ -93,7 +44,8 @@ Welche Schritte du brauchst, hängt vom Gerät ab:
 | --- | --- |
 | Fronius, direkt verbunden | gleich mit Schritt 6 beginnen |
 | Huawei, Deye mit Modbus-Gateway | 1 bis 3, dann ab Schritt 6 |
-| Deye mit SolarAssistant | 1 und 2, dann [diese Werte](#inverter-ha-deye-sa), danach ab Schritt 6 |
+| Deye mit SolarAssistant | 1 und 2, dann [diese Werte](#inverter-ha-deye-control), danach ab Schritt 6 |
+| SMA, direkt verbunden (ab 1.4.0) | erst [diese Hinweise](#inverter-sma-control), dann ab Schritt 6 |
 | Victron | 1 bis 3, die Werte für die Rückgabe eintragen, dann ab Schritt 6 |
 | alle anderen, über Home Assistant | alle |
 
@@ -124,13 +76,16 @@ Beim Fronius muss am Gerät die Steuerung über Modbus erlaubt sein, und zum Lad
    ![Zuordnung der Betriebsarten](bilder/ha-ez-was-heisst.jpg)
 
 6. In der Energiezentrale: *Einstellungen → Speicher*. **Mindest-SoC** ist der Ladestand, bis zu dem
-   er sich entladen darf.
+   er sich entladen darf. Hast du etwas geändert, unten **Speichern**.
 
    ![Speichergrenzen in den Einstellungen](bilder/ha-ez-mindeststand.jpg)
 
-7. Dort unter *System → Gerätesteuerung*, bei **Speicher** auf **Steuerung übernehmen**.
+7. Dort unter *System → Gerätesteuerung*, bei **Speicher** auf **Ein**.
 
-   ![Knopf Steuerung übernehmen beim Speicher](bilder/ha-ez-speicher-uebernehmen.jpg)
+   **Erst mal probieren?** Wähl **Probebetrieb**, dann **Probebetrieb starten**. EOS rechnet mit und zeigt die
+   Befehle, die es gesendet hätte, schickt aber nichts an den Speicher.
+
+   ![Schalter Aus, Probebetrieb, Ein beim Speicher](bilder/ha-ez-speicher-uebernehmen.jpg)
 
 8. **Übernehmen**. Danach am Wechselrichter prüfen, ob er folgt.
 
@@ -141,6 +96,78 @@ Beim Fronius muss am Gerät die Steuerung über Modbus erlaubt sein, und zum Lad
 **So sieht es richtig aus:** Oben steht **Steuerung aktiv** und was als Nächstes passiert.
 
 ![Balken „Steuerung aktiv“ mit dem Knopf Steuerung zurückgeben](bilder/ha-ez-steuerung-aktiv.jpg)
+
+(tutorial-control-car)=
+
+## E-Auto
+
+Deine Wallbox hast du in Schritt 2 angegeben, unter *Woran lädt das Auto?* Fehlt sie noch? In Home
+Assistant: *Geräte & Dienste → EOS Energiezentrale*, beim Auto auf das **Zahnrad**, dann **Wallbox**.
+Was deine Wallbox vorher braucht, steht unter [Wallbox einbinden](wallbox-einbinden.md).
+
+<div class="handlungen galerie">
+
+1. In der Energiezentrale **Auto** öffnen, **+ Ladeziel hinzufügen**: wann soll es wie voll sein?
+   **Speichern**.
+
+   ![Ladeziel: Montag bis Freitag um 07:15 auf 50 Prozent](bilder/ez-auto-ladeziele.jpg)
+
+2. Dort: *Einstellungen → System → Gerätesteuerung*, bei **E-Auto-Laden** auf **Ein**, dann
+   **Übernehmen**. Auch hier gibt es den **Probebetrieb**.
+
+</div>
+
+**So sieht es richtig aus:** Oben steht **Steuerung aktiv**, auf **Auto** siehst du die Ladezeiten.
+
+(tutorial-control-appliance)=
+
+## Haushaltsgerät
+
+Welche Geräte gehen und was sie vorher brauchen, steht unter
+[Haushaltsgeräte einbinden](haushaltsgeraete-einbinden.md).
+
+**Achtung:** Setzt du den Haken bei **automatisch starten**, schaltet EOS dieses Gerät ab sofort selbst.
+Das gilt auch, solange oben noch **Lesemodus** steht.
+
+### Mit Home Connect
+
+<div class="handlungen">
+
+1. In der Energiezentrale **Geräte** öffnen, bei deinem Gerät auf **Bearbeiten**. Haken bei **Zur geplanten Zeit
+   automatisch starten**, **Speichern**.
+2. Beim Gerät auf **Einplanen**.
+3. Am Gerät **Fernstart** drücken.
+
+</div>
+
+**So sieht es richtig aus:** Beim Gerät steht nach dem nächsten Plan **Geplant von … bis …**. Zur geplanten Zeit
+startet das Programm.
+
+### Mit einer schaltbaren Steckdose
+
+<div class="handlungen galerie">
+
+1. In der Energiezentrale **Geräte** öffnen, **Gerät anlegen**. Steht dein Gerät schon da? Dann dort
+   **Bearbeiten**.
+
+   ![Seite Geräte mit dem Knopf Gerät anlegen](bilder/ha-ez-geraet-anlegen.jpg)
+
+2. Verbrauch, Laufzeit, *Fertig bis* und die Steckdose eintragen. Haken bei **automatisch starten**,
+   **Speichern**.
+
+   ![Ausgefülltes Formular für eine Spülmaschine](bilder/ha-ez-geraet-formular.jpg)
+
+3. Beim Gerät auf **Einplanen**.
+
+   ![Spülmaschine mit dem Knopf Einplanen](bilder/ha-ez-einplanen.jpg)
+
+4. Programm am Gerät starten, dann die Steckdose in Home Assistant ausschalten. Das Gerät muss von
+   selbst weiterlaufen, wenn wieder Strom da ist.
+
+</div>
+
+**So sieht es richtig aus:** Beim Gerät steht zuerst *Eingeplant*, nach dem nächsten Plan **Geplant
+von … bis …**. Zur geplanten Zeit geht die Steckdose an.
 
 (tutorial-control-off)=
 

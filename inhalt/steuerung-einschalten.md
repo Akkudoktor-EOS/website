@@ -136,7 +136,7 @@ Das gilt auch, solange oben noch **Lesemodus** steht.
 1. In der Energiezentrale **Geräte** öffnen, bei deinem Gerät auf **Bearbeiten**. Haken bei **Zur geplanten Zeit
    automatisch starten**, **Speichern**.
 2. Beim Gerät auf **Einplanen**.
-3. Am Gerät **Fernstart** drücken.
+3. Gerät beladen, **Fernstart** drücken und die Tür schließen.
 
 </div>
 

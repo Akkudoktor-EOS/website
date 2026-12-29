@@ -16,9 +16,9 @@ mit **Home Connect** wählt EOS auch das Programm und startet es selbst.
 
 ## Spülmaschine & Co. mit Home Connect
 
-**Noch nicht Klick für Klick durchgespielt:** Einzelne Schritte können bei dir etwas anders aussehen.
-
 ### 1. In Home Assistant einbinden
+
+**Noch nicht Klick für Klick durchgespielt:** Einzelne Schritte können hier bei dir etwas anders aussehen.
 
 <div class="handlungen">
 
@@ -40,8 +40,14 @@ etwas, schalt das Gerät ein: Manche melden sich nur, wenn sie an sind.
 
 1. Öffne *Geräte & Dienste → EOS Energiezentrale* und klick auf **Haushaltsgerät hinzufügen**.
 2. Wähl auf der Seite *Gefunden: Haushaltsgerät* dein Gerät aus.
-3. Prüf auf der nächsten Seite die *Art* des Geräts. Verbrauch und Dauer stehen unter **Erweitert**.
-4. Wähl auf der Seite *Haushaltsgerät: Programm* das **Programm**, das EOS starten soll. *Fernstart erlaubt*,
+3. Prüf auf der nächsten Seite die *Art* des Geräts.
+4. Trag auf der Seite *Haushaltsgerät: Verbrauch* die **Dauer** deines Programms ein, aufgerundet auf 15 Minuten.
+   Vorgegeben sind beim Geschirrspüler 120 Minuten, Eco läuft oft über 3 Stunden.
+5. Leg auf der Seite *Haushaltsgerät: Zeitfenster* fest, wann das Gerät laufen darf.
+6. Auf der Seite *Haushaltsgerät: Schalten* muss *Aktives Programm* stehen. Setz für den ersten Versuch den Haken bei
+   **Probebetrieb: Start nur protokollieren** und lass *Selbst starten* aus. Dann plant EOS den Start, schaltet aber
+   nichts.
+7. Wähl auf der Seite *Haushaltsgerät: Programm* das **Programm**, das EOS starten soll. *Fernstart erlaubt*,
    *Betriebszustand* und *Gerät einschalten* schlägt die Energiezentrale selbst vor.
 
 </div>
@@ -50,8 +56,14 @@ etwas, schalt das Gerät ein: Manche melden sich nur, wenn sie an sind.
 
 Weiter mit [Schritt 3, Abschnitt Haushaltsgerät](#tutorial-control-appliance).
 
-Am Gerät muss der **Fernstart** an sein, sonst startet EOS nicht. Ob er nach einem Lauf an bleibt, bestimmt
-Home Connect. Schau deshalb vor jedem Lauf nach.
+Am Gerät muss der **Fernstart** an sein, sonst startet EOS nicht. Schau deshalb vor jedem Lauf nach.
+
+**Beim Geschirrspüler:** Erst beladen, dann **Fernstart** drücken und die Tür schließen. Bei einem Gerät von Siemens
+ging der Fernstart im Test aus, sobald die Tür aufging. Öffnest du sie wieder, drück die Taste noch einmal.
+Ausschalten durfte man das Gerät, EOS hat es zum Start selbst eingeschaltet.
+
+**Backofen:** Lass ihn nicht automatisch starten, auch wenn die Energiezentrale ihn anbietet. Sie startet nur das
+Programm und gibt weder Temperatur noch Dauer vor.
 
 ### Klappt nicht?
 

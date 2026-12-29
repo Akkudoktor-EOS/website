@@ -18,21 +18,24 @@ mit **Home Connect** wählt EOS auch das Programm und startet es selbst.
 
 ### 1. In Home Assistant einbinden
 
-**Noch nicht Klick für Klick durchgespielt:** Einzelne Schritte können hier bei dir etwas anders aussehen.
-
 <div class="handlungen">
 
 1. Richte dein Gerät in der App **Home Connect** ein, falls es dort noch fehlt.
-2. Leg dir ein Entwicklerkonto bei [Home Connect](https://developer.home-connect.com) an und melde dort
-   Home Assistant als Anwendung an. Was in welches Feld gehört, steht in der
+2. Leg dir ein Entwicklerkonto bei [Home Connect](https://developer.home-connect.com) an. Trag dabei unter
+   *Default Home Connect User Account for Testing* die E-Mail-Adresse aus deiner Home-Connect-App ein, komplett
+   **kleingeschrieben**.
+3. Melde dort Home Assistant als Anwendung an. Was in welches Feld gehört, steht in der
    [Anleitung von Home Assistant](https://www.home-assistant.io/integrations/home_connect/) (englisch).
-3. Öffne in Home Assistant *Einstellungen → Geräte & Dienste → Integration hinzufügen* und wähl **Home Connect**.
-   Trag *Client ID* und *Client Secret* aus dem Entwicklerkonto ein.
+   Notier dir *Client ID* und *Client Secret* und **melde dich danach im Entwicklerportal ab**.
+4. Öffne in Home Assistant *Einstellungen → Geräte & Dienste → Integration hinzufügen* und wähl **Home Connect**.
+   Trag *Client ID* und *Client Secret* ein.
+5. Melde dich mit dem Konto aus der Home-Connect-App an und erlaube den Zugriff.
 
 </div>
 
-**So sieht es richtig aus:** Bei deinem Gerät stehen *Aktives Programm*, *Fernstart* und *Betriebszustand*. Fehlt
-etwas, schalt das Gerät ein: Manche melden sich nur, wenn sie an sind.
+**So sieht es richtig aus:** Bei deinem Gerät stehen *Aktives Programm* (*Active program*), *Fernstart*
+(*Remote start*) und *Betriebszustand* (*Operation state*). Fehlt etwas, schalt das Gerät ein: Manche melden sich
+nur, wenn sie an sind.
 
 ### 2. In der Energiezentrale anlegen
 
@@ -67,6 +70,8 @@ Programm und gibt weder Temperatur noch Dauer vor.
 
 ### Klappt nicht?
 
+- **Die Anmeldung scheitert mit „unauthorized_client“:** Melde dich im Entwicklerportal ab und versuch es noch
+  einmal. Änderungen dort wirken erst nach bis zu 15 Minuten.
 - **„Fernstart an der Maschine freigeben“:** Der Fernstart ist am Gerät nicht an. Drück die Taste, EOS startet dann,
   solange das Zeitfenster noch läuft.
 - **„Das Gerät ist nicht bereit“:** EOS wartet und startet, sobald es bereit ist.

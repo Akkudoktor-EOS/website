@@ -28,12 +28,10 @@ EOS kann nur **an oder aus**. Den Strom stellst du vorher fest ein, am Ladeziege
 
 ## 1. Der richtige Schalter
 
-**Achtung:** Brandgefahr! Beim Laden fließt viele Stunden lang hoher Strom. Dafür sind viele Steckdosen und
-Schalter nicht gemacht. Lass die Steckdose und ihre Leitung vorher von einer Elektrofachkraft prüfen.
-
-Auch für den ADAC ist die normale Steckdose nur eine Notlösung. Lies vorher, was er dazu schreibt:
-[Kann man zu Hause an der Steckdose laden?](https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/faq-elektroauto-laden/) und
-[Ladekabel und Stecker](https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/elektroauto-ladekabel-steckertypen/).
+**Wichtig:** Eine Schuko-Steckdose verträgt 16 A nur für begrenzte Zeit. Stell zum Laden **höchstens 10 A
+Dauerlast** ein, sonst kann sie zu heiß werden und im schlimmsten Fall brennen. Ist sie alt oder bist du unsicher,
+lass sie vorher von einer Elektrofachkraft prüfen. Mehr dazu beim ADAC:
+[Kann man zu Hause an der Steckdose laden?](https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/faq-elektroauto-laden/)
 
 | Schalter | Geeignet? |
 | --- | --- |

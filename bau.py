@@ -816,6 +816,12 @@ def diagramm(quelle: str) -> str:
 
 # ---------- Bauen ----------
 
+# Symbol im Browser-Tab und auf dem Startbildschirm, dasselbe wie auf akkudoktor.net
+SYMBOLE = (
+    '<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">\n'
+    '<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">\n'
+)
+
 
 def umleitung(ziel: str) -> str:
     return (
@@ -851,7 +857,7 @@ def baue(quelle: Path) -> list[str]:
         skripte = f'<script src="{mit_kennung("seite.js", js)}" defer></script>'
         if "data-rechner" in text:
             skripte += f'\n<script src="{mit_kennung("rechner.js", rechner_js)}" defer></script>'
-        stil = f'<link rel="stylesheet" href="{mit_kennung("seite.css", css)}">'
+        stil = f'{SYMBOLE}<link rel="stylesheet" href="{mit_kennung("seite.css", css)}">'
         seite = viele.rahmen(titel, beschreibung, text, stil, skripte, seite=kurz)
         (site / datei(kurz)).write_text(seite, encoding="utf-8", newline="\n")
     for name, (kurz, anker) in UMLEITUNGEN.items():
@@ -859,6 +865,8 @@ def baue(quelle: Path) -> list[str]:
     (site / "seite.css").write_text(css, encoding="utf-8", newline="\n")
     (site / "seite.js").write_text(js, encoding="utf-8", newline="\n")
     (site / "rechner.js").write_text(rechner_js, encoding="utf-8", newline="\n")
+    for name in ("favicon.png", "apple-touch-icon.png"):
+        shutil.copyfile(vorlage / name, site / name)
     viele.bilder["logo_dark.png"] = viele.inhalt_dir / "bilder" / "logo_dark.png"
     for name, pfad in viele.bilder.items():
         shutil.copyfile(pfad, site / "bilder" / name)

@@ -10,7 +10,8 @@ den Plan und kann später deine Geräte schalten.
 
 - **Am Ende** siehst du in Home Assistant deinen ersten Plan. EOS schaltet dabei nichts.
 - **Dauer** 30 bis 60 Minuten
-- **Vorher anlegen** ein kostenloses [GitHub-Konto](https://github.com/signup), ohne geht es nicht
+- **Vorher anlegen** ein kostenloses [GitHub-Konto](https://github.com/signup), Home Assistant verlangt es
+  für diesen Weg ([Warum?](#tutorial-faq-github))
 - **Du brauchst** [Schritt 1](eos-installieren.md), Home Assistant ab 2026.11, deine Stromrechnung,
   die Größe von Solaranlage (kWp) und Akku (kWh)
 
@@ -48,8 +49,8 @@ und Bilder passen zu Version 1.4.0rc3. Ein Klick auf ein Bild macht es groß.</p
    ![Fenster mit dem eingefügten GitHub-Link](bilder/ha-github-link.jpg)
 
 5. Die Energiezentrale steht noch nicht im Katalog des Marketplace, Home Assistant holt sie direkt
-   von GitHub. Dafür braucht es dein GitHub-Konto. Klick auf **Fortfahren**, dann erscheint gleich
-   ein Code.
+   von GitHub. Dafür braucht es dein GitHub-Konto ([Warum?](#tutorial-faq-github)). Klick auf
+   **Fortfahren**, dann erscheint gleich ein Code.
 
    ![Fenster GitHub verbinden](bilder/ha-github-verbinden.jpg)
 

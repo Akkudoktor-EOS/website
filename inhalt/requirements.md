@@ -15,8 +15,8 @@ Diese drei Fragen klären, ob das bei dir geht.
   erfüllt.
 
 **Dreimal ja? Dann passt EOS zu dir.** Leg am besten gleich ein kostenloses
-[GitHub-Konto](https://github.com/signup) an, das brauchst du in Schritt 2. Ohne Home Assistant geht es
-nur [von Hand](von-hand.md).
+[GitHub-Konto](https://github.com/signup) an, das brauchst du in Schritt 2
+([Warum?](#tutorial-faq-github)). Ohne Home Assistant geht es nur [von Hand](von-hand.md).
 
 ## Lohnt es sich?
 

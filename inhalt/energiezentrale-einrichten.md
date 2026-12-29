@@ -91,13 +91,14 @@ und Bilder passen zu Version 1.4.0rc3. Ein Klick auf ein Bild macht es groß.</p
 
    ![Suche nach EOS Energiezentrale](bilder/ha-integration-suchen.jpg)
 
-3. Steht im Feld noch keine Adresse? Dann diese eintragen. **Weiter**.
+3. Trag diese Adresse ein, auch wenn im Feld schon eine andere steht. **Weiter**.
 
    ```text
-   http://homeassistant.local:8503
+   http://ec9bffb2-eos:8503
    ```
 
-   ![Feld für die Adresse von EOS](bilder/ha-ez-verbinden.jpg)
+   Sie gilt nur innerhalb von Home Assistant, im Browser öffnet sie sich nicht. Läuft EOS mit Docker oder
+   auf einem anderen Rechner? Dann nimm `http://<adresse-des-rechners>:8503`.
 
 4. **Messwerte:** kurz prüfen, **Weiter**.
 
@@ -186,8 +187,9 @@ Später ändern: *Geräte & Dienste → EOS Energiezentrale*, beim obersten Eint
 - **Kein „Über Link hinzufügen“:** Home Assistant ist älter als 2026.11.
 - **Energiezentrale fehlt bei „Integration hinzufügen“:** Home Assistant neu starten.
 - **„EOS antwortet nicht“:** Läuft EOS ([Schritt 1](eos-installieren.md))? Endet die Adresse auf
-  `:8503`? Unter `:8504` liegt nur das Dashboard. Läuft EOS auf einem anderen Rechner, nimm statt
-  `homeassistant.local` dessen IP-Adresse.
+  `:8503`? Unter `:8504` liegt nur das Dashboard. `ec9bffb2-eos` passt nur, wenn EOS als App läuft und
+  aus der Quelle in [Schritt 1](eos-installieren.md) kommt, genau so geschrieben. Sonst steht der richtige
+  Name auf der Seite der App bei **Hostname**.
 - **„EOS gefunden: .“ ohne Adresse:** Adresse von Hand eintragen.
 - **„EOS hat keinen Plan erstellt“:** Bei Docker im EOS-Dashboard unter **Config** `ems.mode` auf
   `OPTIMIZATION` stellen, dann **Noch einmal versuchen**.

@@ -32,6 +32,8 @@ Schalter: Ein ist *Sofortladen*, aus ist *Stop*.
 
 1. Öffne *Einstellungen → Marketplace*, klick auf **Über Link hinzufügen**, trag
    `https://github.com/a529987659852/openwb2mqtt` ein und klick auf **Hinzufügen**.
+   Home Assistant fragt dabei nach einem kostenlosen GitHub-Konto, falls du noch keins verbunden hast
+   ([Warum?](#tutorial-faq-github)).
 2. Such im Marketplace nach „openWB“, öffne **openWB2 over MQTT or API** und klick auf **Installieren**. Die Einrichtung
    öffnet sich danach von selbst, ein Neustart ist nicht nötig.
 3. Lass als Schnittstelle **HTTP API** stehen, **OK**.

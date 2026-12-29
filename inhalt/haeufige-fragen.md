@@ -72,6 +72,28 @@ Marketplace*. Beim ersten Mal bestätigst du einen Hinweis. Fügst du eine Erwei
 hinzu (**Über Link hinzufügen**), fragt Home Assistant nach einem kostenlosen GitHub-Konto. Fehlt eine
 Erweiterung, such sie im Marketplace und installiere sie neu.
 
+(tutorial-faq-github)=
+
+### Warum brauche ich ein GitHub-Konto?
+
+GitHub ist die Internetseite, auf der die Energiezentrale entwickelt wird und zum Herunterladen liegt. Das
+Konto verlangt Home Assistant, nicht EOS. Es kostet nichts.
+
+- **Wofür?** Erweiterungen aus dem Katalog des Marketplace installierst du ohne Konto. Die Energiezentrale steht
+  dort noch nicht, deshalb fügst du sie über ihre Adresse hinzu. Das erlaubt Home Assistant nur mit einem
+  verbundenen GitHub-Konto.
+- **Warum ist das so?** Bei Erweiterungen außerhalb des Katalogs fragt Home Assistant direkt bei GitHub nach, auch
+  nach neuen Versionen. Ohne Konto beantwortet GitHub nur wenige Anfragen pro Stunde, mit Konto deutlich mehr.
+- **Was darf Home Assistant damit?** Nur lesen, was auf GitHub ohnehin öffentlich ist. Dein Passwort gibst du nur
+  bei GitHub ein, nie in Home Assistant.
+- **Kann ich die Verbindung wieder trennen?** Ja, jederzeit in den Einstellungen von GitHub. Dann meldet dir Home
+  Assistant aber keine neuen Versionen der Energiezentrale mehr. Lass sie deshalb besser bestehen.
+- **Wofür brauche ich es nicht?** Für EOS selbst (Schritt 1) und für den täglichen Betrieb.
+
+**Ganz ohne Konto** geht es nur für Geübte: Du kopierst die Dateien der Energiezentrale selbst nach Home Assistant,
+auch bei jeder neuen Version. Wie das geht, steht in der
+[Dokumentation](https://github.com/Akkudoktor-EOS/EOS-Energiezentrale#readme).
+
 (tutorial-faq-umstieg)=
 
 ### Ich steuere schon mit eigener Automation oder Node-RED. Kann ich zur Energiezentrale wechseln?
@@ -235,7 +257,7 @@ Entwicklung finanziert die Community per [Crowdfunding](https://tools.akkudoktor
 
 Du brauchst nur einen kleinen Rechner, der rund um die Uhr läuft
 ([Passt EOS zu mir?](#requirements-page)). Das kostenlose GitHub-Konto verlangt Home Assistant beim
-Installieren der Energiezentrale, nicht EOS.
+Installieren der Energiezentrale, nicht EOS ([Warum?](#tutorial-faq-github)).
 
 (tutorial-faq-cloud)=
 

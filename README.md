@@ -23,7 +23,7 @@ Fehler im Programm ins [EOS-Repo](https://github.com/Akkudoktor-EOS/EOS/issues/n
 | Start | was EOS macht, die drei Schritte, was man braucht |
 | Lohnt es sich? | Rechner und die drei Verträge, die Geld bringen, dazu „Passt EOS zu mir?“ |
 | Einrichten | Schritt 1 bis 3, davor bei Bedarf „Rechner vorbereiten“ |
-| Geräte | Geräteliste mit Stand, dazu Wechselrichter, Deye und Balkonkraftwerk einbinden |
+| Geräte | Geräteliste mit Stand, dazu je eine Seite für Wechselrichter und Speicher, Wallbox, Balkonkraftwerk und Haushaltsgeräte |
 | Hilfe | Häufige Fragen, Begriffe |
 | Von Hand | der Weg ohne Energiezentrale, für Fortgeschrittene |
 
@@ -34,6 +34,7 @@ Fehler im Programm ins [EOS-Repo](https://github.com/Akkudoktor-EOS/EOS/issues/n
 | `vorlage/` | HTML-Rahmen, CSS, JavaScript, Symbole und Zeichnungen (`bausteine.py`) |
 | `vorlage/rechner.js` | der Rechner auf „Lohnt es sich?“, seine Annahmen stehen oben in der Datei |
 | `vorlage/rechner-daten.json` | seine Zahlen: Börsenpreise, Sonne, Verbrauch und Netzentgelte |
+| `AGENTS.md` | Regeln für Claude und andere KI-Assistenten, mit Ablauf für neue Versionen |
 | `bau.py` | baut die Seite nach `site/` und prüft Links und HTML |
 | `.github/workflows/pages.yml` | baut und veröffentlicht bei jedem Speichern auf `main` |
 
@@ -59,6 +60,25 @@ Die Seite lädt nichts von außen: keine Schriften, keine Skripte, keine fremden
 
 Fällt eine Seite weg oder heißt sie anders, kommt ihre alte Adresse in `UMLEITUNGEN`. Links zeigen auch
 aus dem Forum, der EOS-Doku und der Energiezentrale hierher.
+
+## Neues Gerät aufnehmen
+
+1. Zeile in der Geräteliste (`inhalt/geraete.md`). Sie ist der Einstieg: Der Name führt zur Anleitung.
+2. Reicht ein Satz wie „Modbus TCP einschalten“? Dann bleibt es bei der Zeile. Eine eigene Seite bekommt ein
+   Gerät erst, wenn mehrere Schritte nötig sind.
+3. Eine eigene Seite kommt in `bau.py` in `UNTERSEITEN`, nicht in `LEISTEN`: In der Leiste stehen nur Gerätearten.
+4. Der Aufbau ist immer gleich: *Geht es mit deinem Gerät?*, *1. Am Gerät vorbereiten*, *2. In der
+   Energiezentrale anlegen*, *3. Wenn EOS steuern soll*, *Klappt nicht?*
+5. Eigene Automationen ohne Energiezentrale gehören zu „Von Hand“.
+
+## Versionen
+
+Es gibt nur zwei Stände:
+
+- **Gegenwart:** die aktuelle Version, Vorabversionen eingeschlossen. Dafür steht nichts dabei.
+- **Zukunft:** was darin noch fehlt. In Listen ein `*`, im Text „ab 1.4.0“.
+
+Kommt eine neue Version, passt du sie an diesen Stellen an: `geraete.md`, `start.html`, `energiezentrale-einrichten.md` und alles, was „ab …“ sagt. Den Ablauf Schritt für Schritt beschreibt [AGENTS.md](AGENTS.md).
 
 ## Rechner aktuell halten
 

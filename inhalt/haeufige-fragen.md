@@ -160,7 +160,7 @@ Einspeisung kannst du mitschicken, für die Planung nutzt EOS sie zurzeit nicht.
 ### Welche Wechselrichter gehen?
 
 Zum Planen jeder, dessen Werte Home Assistant oder Node-RED kennt. Zum Steuern verbindet die
-Energiezentrale Fronius, Victron, Huawei und Deye direkt und andere über Home Assistant. Was davon
+Energiezentrale Fronius, Victron, Huawei und Deye direkt, ab 1.4.0 auch SMA, und andere über Home Assistant. Was davon
 erprobt ist, steht unter [Welche Geräte gehen mit EOS?](geraete.md)
 
 (tutorial-faq-tarif)=

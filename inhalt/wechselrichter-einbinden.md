@@ -50,9 +50,18 @@ jeweiligen Integration.
 | Speicher fürs Balkonkraftwerk | je nach Hersteller | eigene Anleitung: [Balkonkraftwerk mit Speicher einbinden](balkonkraftwerk-einbinden.md) |
 <!-- pyml enable line-length -->
 
-Bei drei Geräten musst du das Schreiben erst erlauben: bei Fronius am Wechselrichter Modbus TCP und
+(inverter-ha-write)=
+
+Bei vier Geräten musst du das Schreiben erst erlauben: bei Fronius am Wechselrichter Modbus TCP und
 „Inverter control via Modbus“ einschalten, bei Huawei beim Einrichten „Elevate permissions“ wählen, bei
-Kostal mit dem Installateur-Zugang anmelden.
+Kostal mit dem Installateur-Zugang anmelden, bei Victron ab Venus OS v3.86 am GX-Gerät das Schreiben über Modbus TCP
+freigeben.
+
+Beim Victron hängt der Weg von der Oberfläche des GX-Geräts ab:
+
+- **Neue Oberfläche:** *Einstellungen → Integrationen → Modbus TCP-Server*, dort *Zugriffsberechtigungen* auf
+  **Schreiben erlaubt**.
+- **Klassische Oberfläche:** *Einstellungen → Dienste → Modbus/TCP*, dort *Access permissions* auf **Write allowed**.
 
 Fronius GEN24, Victron GX und Huawei SUN2000 kann die Energiezentrale auch **direkt** über das Heimnetz
 verbinden (Modbus), den Deye nur per Kabel. Die Integration ist trotzdem sinnvoll,

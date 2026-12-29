@@ -52,6 +52,9 @@ Welche Schritte du brauchst, hängt vom Gerät ab:
 Beim Fronius muss am Gerät die Steuerung über Modbus erlaubt sein, und zum Laden aus dem Netz auch
 *Batterieladung aus dem öffentlichen Netz*.
 
+Beim Victron muss ab Venus OS v3.86 am GX-Gerät [das Schreiben über Modbus TCP erlaubt](#inverter-ha-write) sein.
+Prüf das auch, wenn du *Modbus TCP* aus- und wieder eingeschaltet hast.
+
 <div class="handlungen galerie">
 
 1. In Home Assistant: *Geräte & Dienste → EOS Energiezentrale*, beim Speicher auf das **Zahnrad**.

@@ -22,7 +22,7 @@ Die Listen gelten für die aktuelle Version der EOS Energiezentrale, das ist die
 | Gerät | Steuern | Gut zu wissen |
 | --- | --- | --- |
 | [Fronius GEN24](wechselrichter-einbinden.md) | <span class="stand gut">erprobt</span> | direkt über das Heimnetz, am Gerät *Modbus TCP* einschalten |
-| [Victron GX](wechselrichter-einbinden.md) | <span class="stand gut">erprobt</span> | direkt über das Heimnetz, am Gerät *Modbus TCP* einschalten. Multi RS lässt sich noch nicht steuern |
+| [Victron GX](wechselrichter-einbinden.md) | <span class="stand gut">erprobt</span> | direkt über das Heimnetz, am Gerät *Modbus TCP* einschalten und zum Steuern [das Schreiben erlauben](#inverter-ha-write). Multi RS lässt sich noch nicht steuern |
 | [Deye Hybrid mit SolarAssistant](#inverter-ha-deye-sa) | <span class="stand gut">erprobt</span> | läuft an einem Deye 12K mit selbst gebautem Akku |
 | [Huawei SUN2000 mit LUNA2000](wechselrichter-einbinden.md) | <span class="stand halb">im Praxistest</span> | schreibt beim Laden aus dem Netz sehr oft an den Wechselrichter |
 | [SMA STP SE](sma-einbinden.md) \* | <span class="stand halb">im Praxistest</span> | direkt über das Heimnetz, am Gerät *Modbus TCP* einschalten |

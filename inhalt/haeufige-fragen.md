@@ -183,7 +183,7 @@ Einspeisung kannst du mitschicken, für die Planung nutzt EOS sie zurzeit nicht.
 Schickst du selbst Messwerte an EOS? Die Energiezentrale liefert dafür keine Zählerstände.
 
 - **Hausverbrauch:** Zähle auch selbst genutzten Solarstrom mit.
-- **Wallbox:** Zieh die Ladeenergie nur ab, wenn der Hauszähler ihn mitzählt und EOS das Auto extra plant.
+- **Wallbox:** Zieh die Ladeenergie nur ab, wenn der Hauszähler sie mitzählt und EOS das Auto extra plant.
   Eine Wärmepumpe ohne eigenen Plan bleibt drin.
 - **Messzeit:** Melde den fortlaufenden Zählerstand in kWh mit der Messzeit,
   etwa 10:55 Uhr. Runde die Uhrzeit nicht ab.

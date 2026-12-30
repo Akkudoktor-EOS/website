@@ -81,6 +81,9 @@ und Bilder passen zu Version 1.4.0rc3. Ein Klick auf ein Bild macht es groß.</p
 
 ## Dann einrichten
 
+**EOS läuft schon bei dir?** Notiere die Werte für Wechselrichter, Speicher und jede Dachfläche (kWp).
+Prüfe sie nach der Einrichtung und nach jeder Fehlermeldung. Eingaben können verloren gehen.
+
 <div class="handlungen galerie">
 
 1. *Einstellungen → Geräte & Dienste*, unten rechts **Integration hinzufügen**.
@@ -103,7 +106,8 @@ und Bilder passen zu Version 1.4.0rc3. Ein Klick auf ein Bild macht es groß.</p
 
    ![Feld für die Adresse von EOS](bilder/ha-ez-verbinden.jpg)
 
-4. **Messwerte:** kurz prüfen, **Weiter**.
+4. **Messwerte:** kurz prüfen, **Weiter**. Lieferst du selbst Zählerstände an EOS?
+   [So zählst du die Wallbox nur einmal.](#tutorial-faq-lastzaehler)
 
    ![Messwerte für Solaranlage, Stromzähler und Verbrauch](bilder/ha-ez-messwerte.jpg)
 
@@ -198,7 +202,8 @@ Später ändern: *Geräte & Dienste → EOS Energiezentrale*, beim obersten Eint
   `OPTIMIZATION` stellen, dann **Noch einmal versuchen**.
 - **„Die Konfiguration läuft bereits“:** Home Assistant neu starten und neu beginnen.
 - **„Keine gültigen Messwerte für …“:** Der genannte Sensor hat eine Weile nichts Neues gemeldet.
-  Prüf in Home Assistant, ob er einen aktuellen Wert zeigt.
+  Prüf in Home Assistant, ob er einen aktuellen Wert zeigt. Warnt EOS vor einem fehlenden
+  Ladestand? Prüfe die Messzeit in EOS und vergleiche den Plan mit dem aktuellen Ladestand am Gerät.
 - **„Token nicht mehr gültig“:** unter den Reparaturen **Marketplace neu anmelden**.
 - **Sonst:** im [Forum](https://akkudoktor.net/c/akkudoktor-eos/fragen-und-hilfe/85) fragen.
 

@@ -60,7 +60,11 @@ Die Listen gelten für die aktuelle Version der EOS Energiezentrale, das ist die
 
 ## Wärmepumpe und Klimagerät
 
-Dafür gibt es noch keine Anleitung. Große Wärmepumpen sind mit EOS noch nicht geprüft.
+EOS steuert bereits eine Panasonic-Wärmepumpe. Wie schnell ein Haus auskühlt,
+testet das Team noch an wenigen Anlagen. Eine Anleitung gibt es noch nicht.
+
+Du möchtest mittesten? Nenne im [Forum](https://akkudoktor.net/c/akkudoktor-eos/fragen-und-hilfe/85)
+dein Modell, die verfügbaren Messwerte und ob ein Heizstab oder eine zweite Heizung mitläuft.
 
 (devices-beta)=
 

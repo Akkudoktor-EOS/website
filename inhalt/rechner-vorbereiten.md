@@ -23,8 +23,9 @@ Läuft bei dir schon Home Assistant? Dann brauchst du diese Seite nicht, weiter 
    [Raspberry Pi Imager](https://www.raspberrypi.com/software/) und starte ihn.
 2. Wähle dein Pi-Modell, als Betriebssystem *Other specific-purpose OS → Home assistants and home
    automation → Home Assistant*, dann deine SD-Karte oder SSD. Lass schreiben.
+   Windows fragt nach dem Formatieren? **Brich die Abfrage ab.**
 3. Steck die Karte oder SSD in den Pi, das **Netzwerkkabel** zum Router, dann den Strom an.
-4. Warte etwa 20 Minuten. Öffne dann am Laptop `http://homeassistant.local:8123` und leg ein Konto an.
+4. Verbinde den Laptop mit demselben Heimnetz wie den Pi. Warte etwa 20 Minuten. Öffne dann am Laptop `http://homeassistant.local:8123` und leg ein Konto an.
 
 </div>
 

@@ -172,8 +172,24 @@ Mit der Energiezentrale fügst du ihn unter **PV-Wechselrichter hinzufügen** hi
 ### Braucht EOS Netzbezug und Einspeisung als Messwert?
 
 Nein. Für deinen Verbrauch nimmt EOS den Zählerstand deines Hausverbrauchs in kWh, eingetragen bei
-`measurement.load_emr_keys`. Die EOS-App in Home Assistant trägt ihn selbst ein. Netzbezug und
+`measurement.load_emr_keys`. Hast du im Home-Assistant-Adapter von EOS einen Verbrauchszähler
+eingetragen, übernimmt EOS dessen Namen automatisch. Netzbezug und
 Einspeisung kannst du mitschicken, für die Planung nutzt EOS sie zurzeit nicht.
+
+(tutorial-faq-lastzaehler)=
+
+### Welcher Zähler passt zur Lastprognose?
+
+Schickst du selbst Messwerte an EOS? Die Energiezentrale liefert dafür keine Zählerstände.
+
+- **Hausverbrauch:** Zähle auch selbst genutzten Solarstrom mit.
+- **Wallbox:** Zieh die Ladeenergie nur ab, wenn der Hauszähler sie mitzählt und EOS das Auto extra plant.
+  Eine Wärmepumpe ohne eigenen Plan bleibt drin.
+- **Messzeit:** Melde den fortlaufenden Zählerstand in kWh mit der Messzeit,
+  etwa 10:55 Uhr. Runde die Uhrzeit nicht ab.
+
+**Beispiel:** 4 kWh im Haus, davon 3 kWh fürs Auto. Der Zähler ohne Auto steigt um 1 kWh.
+Stand er bei 120 kWh, meldest du **121 kWh**.
 
 ## Allgemein
 
@@ -277,6 +293,11 @@ Solarbanken. Daran ändert EOS nichts.
 
 Fragen ins [Akkudoktor-Forum](https://akkudoktor.net/c/akkudoktor-eos/fragen-und-hilfe/85), Fehler im
 Programm auf [GitHub](https://github.com/Akkudoktor-EOS/EOS/issues/new/choose).
+Entferne Passwörter, Zugangsschlüssel und private Daten aus Bildern und Protokollen.
+
+### Wo melde ich eine Sicherheitslücke in EOS?
+
+Melde sie vertraulich über [GitHub](https://github.com/Akkudoktor-EOS/EOS/security) → **Report a vulnerability**.
 
 (tutorial-faq-mitentwickeln)=
 

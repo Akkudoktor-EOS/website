@@ -54,7 +54,7 @@ EOS ist das Programm, das deinen Plan rechnet. Du holst es als App in Home Assis
 </div>
 
 **So sieht es richtig aus:** Oben steht **Wird ausgeführt**, und **Benutzeroberfläche öffnen** zeigt
-das Dashboard von EOS. Eintragen musst du dort nichts, das macht Schritt 2.
+das Dashboard von EOS. Die App nutzt Ingress. Port 8504 kann geschlossen bleiben. Eintragen musst du dort nichts, das macht Schritt 2.
 
 ![EOS wird ausgeführt, Knopf Benutzeroberfläche öffnen](bilder/ha-eos-laeuft.jpg)
 

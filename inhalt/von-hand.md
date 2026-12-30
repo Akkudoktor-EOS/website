@@ -21,6 +21,17 @@ Nimm nur einen: Zwei Steuerungen am selben Akku stören sich.
 </ul></li>
 </ol>
 
+<details class="mehr">
+<summary>Was haben andere selbst angebunden?</summary>
+
+Diese Beispiele nutzen eigene Lösungen. Den Stand der Energiezentrale findest du in der [Geräteliste](geraete.md).
+
+- E3/DC mit [eos-ha-bridge](https://github.com/blockwatcher/eos-ha-bridge)
+- SigenStor mit Wattpilot und Tesla Model S, noch ohne Langzeittest
+- Zwei Marstek Venus E 3.0 und eine per MQTT gesteuerte openWB 1.9
+
+</details>
+
 (inverter-ha-ready)=
 
 ## Andere Programme mit EOS

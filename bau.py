@@ -108,12 +108,17 @@ SEITEN = [
     (
         "wallbox-einbinden",
         "wallbox-einbinden.md",
-        "Wallbox mit EOS steuern: go-e, NRGkick, openWB, Shelly EV Charger und andere über Home Assistant.",
+        "Wallbox mit EOS steuern: go-e, NRGkick, openWB, WARP Charger, Shelly EV Charger und andere über Home Assistant.",
     ),
     (
         "openwb-einbinden",
         "openwb-einbinden.md",
         "openWB über Home Assistant mit EOS steuern: der nötige Schalter Schritt für Schritt.",
+    ),
+    (
+        "warp-einbinden",
+        "warp-einbinden.md",
+        "WARP Charger von Tinkerforge über Home Assistant und MQTT mit EOS steuern, Schritt für Schritt.",
     ),
     (
         "shelly-einbinden",
@@ -222,6 +227,7 @@ UNTERSEITEN = {
     "sma-einbinden": ("wechselrichter-einbinden", "SMA"),
     "solaredge-einbinden": ("wechselrichter-einbinden", "SolarEdge"),
     "openwb-einbinden": ("wallbox-einbinden", "openWB"),
+    "warp-einbinden": ("wallbox-einbinden", "WARP Charger"),
     "shelly-einbinden": ("wallbox-einbinden", "Shelly EV Charger"),
     "ladeziegel-einbinden": ("wallbox-einbinden", "Ladeziegel"),
     "akku-deye": ("akku-homeassistant", "Deye"),
@@ -254,6 +260,7 @@ WEITER = {
     "solaredge-einbinden": [("energiezentrale-einrichten", "30 bis 60 Minuten, danach siehst du deinen ersten Plan")],
     "wallbox-einbinden": [("steuerung-einschalten", "Schau vorher ein, zwei Tage zu, ob der Plan passt")],
     "openwb-einbinden": [("steuerung-einschalten", "Schau vorher ein, zwei Tage zu, ob der Plan passt")],
+    "warp-einbinden": [("steuerung-einschalten", "Schau vorher ein, zwei Tage zu, ob der Plan passt")],
     "shelly-einbinden": [("steuerung-einschalten", "Schau vorher ein, zwei Tage zu, ob der Plan passt")],
     "ladeziegel-einbinden": [("steuerung-einschalten", "Schau vorher ein, zwei Tage zu, ob der Plan passt")],
     "haushaltsgeraete-einbinden": [("steuerung-einschalten", "Schau vorher ein, zwei Tage zu, ob der Plan passt")],

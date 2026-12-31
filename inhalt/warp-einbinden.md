@@ -19,7 +19,7 @@ Nachrichtendienst im Heimnetz. Ein paar Einträge fehlen Home Assistant, die erg
 
 | Am echten Gerät geprüft | Noch nicht geprüft |
 | --- | --- |
-| WARP3 Charger, Firmware 2.15.0: nach Plan laden und stoppen, dreiphasig mit 16 A. Von Hand auf eine Phase umschalten und so laden | WARP4 Charger, Laden mit Solarüberschuss, Umschalten der Phasen durch EOS, Ladestrom unter 16 A |
+| WARP3 Charger Pro, Firmware 2.15.0: nach Plan laden und stoppen, dreiphasig mit 16 A. Von Hand auf eine Phase umschalten und so laden | WARP4 Charger, Laden mit Solarüberschuss, Umschalten der Phasen durch EOS, Ladestrom unter 16 A |
 
 Für den WARP4 Charger beschreibt der Hersteller dieselbe Schnittstelle. Die Anleitung sollte deshalb auch dort passen.
 

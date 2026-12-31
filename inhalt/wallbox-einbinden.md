@@ -11,6 +11,7 @@ Such deine Wallbox in der Tabelle. Meist ist vorher nur eine Einstellung nötig.
 | NRGkick Gen2 | in der NRGkick-App die *lokale JSON-API* einschalten | <span class="stand gut">erprobt</span> |
 | openWB | eigene Anleitung: [openWB einbinden](openwb-einbinden.md) | <span class="stand gut">erprobt</span> |
 | Ladeziegel, ohne Wallbox | eigene Anleitung: [Ladeziegel einbinden](ladeziegel-einbinden.md) | <span class="stand gut">erprobt</span> |
+| WARP Charger von Tinkerforge | eigene Anleitung: [WARP Charger einbinden](warp-einbinden.md) | <span class="stand halb">kurz getestet</span> |
 | Shelly EV Charger, ab 1.4.0 | eigene Anleitung: [Shelly EV Charger einbinden](shelly-einbinden.md) | <span class="stand halb">kurz getestet</span> |
 | Wallbox mit OCPP | noch keine Anleitung | <span class="stand offen">nur simuliert</span> |
 | Andere Wallbox | in Home Assistant einbinden, siehe [unten](#wallbox-ha-other) | <span class="stand offen">nur simuliert</span> |

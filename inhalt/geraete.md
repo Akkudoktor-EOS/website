@@ -40,6 +40,7 @@ Die Listen gelten für die aktuelle Version der EOS Energiezentrale, das ist die
 | [NRGkick Gen2](wallbox-einbinden.md) | <span class="stand gut">erprobt</span> | direkt über das Heimnetz, vorher in der NRGkick-App die *lokale JSON-API* einschalten |
 | [openWB](openwb-einbinden.md) | <span class="stand gut">erprobt</span> | ab openWB-Software 2.4, über Home Assistant mit *openwb2mqtt* und einem selbst angelegten Schalter |
 | [Ladeziegel an einer schaltbaren Steckdose](ladeziegel-einbinden.md) | <span class="stand gut">erprobt</span> | nur an oder aus, braucht einen Schalter für hohen Dauerstrom |
+| [WARP Charger](warp-einbinden.md) | <span class="stand halb">kurz getestet</span> | geprüft an einem WARP3 Charger, über Home Assistant mit *MQTT* und ein paar selbst angelegten Einträgen |
 | [Shelly EV Charger](shelly-einbinden.md) \* | <span class="stand halb">kurz getestet</span> | über Home Assistant, braucht einen Helfer für die Phasen |
 | [Wallbox mit OCPP](wallbox-einbinden.md) | <span class="stand offen">nur simuliert</span> | OCPP ist eine gemeinsame Sprache vieler Wallboxen |
 | [Andere Wallbox](wallbox-einbinden.md) | <span class="stand offen">nur simuliert</span> | über Home Assistant |

@@ -128,6 +128,37 @@ Du brauchst sie nicht. Mit der Energiezentrale fragt die Einrichtung das Wichtig
 stellst du im Dashboard ein, die wichtigsten Werte unter **Setup**, alle
 übrigen unter **Config**. EOS speichert sie von selbst.
 
+(tutorial-faq-token)=
+
+### Mein Tibber-Token soll nicht im Backup der EOS-App stehen. Geht das?
+
+Ja, mit einer EOS-Version nach 0.4.2 und der EOS-App in Home Assistant. Gibst du den Token bei der Einrichtung
+ein, speichert EOS ihn lesbar in seiner Konfigurationsdatei. So bleibt er draußen:
+
+1. Schreib den Token in die Datei `secrets.yaml` von Home Assistant:
+
+   ```yaml
+   tibber_token: "dein-token"
+   ```
+
+2. Öffne die EOS-App, Reiter *Konfiguration*, und trag bei der Option `env` das hier ein:
+
+   ```yaml
+   env:
+     - name: EOS_ELECPRICE__TIBBER__ACCESS_TOKEN
+       value: "!secret tibber_token"
+   ```
+
+3. Speichere und starte die App neu.
+4. Lass in der Einrichtung der Energiezentrale das Feld **Tibber-Token** leer.
+
+Hatte EOS den Token schon gespeichert, lösch ihn dort: im Dashboard, Menü **Config**, bei
+`elecprice.tibber.access_token` zwei Anführungszeichen `""` eintragen, auf **Set** klicken, eine Minute warten und
+die App neu starten.
+
+Die `secrets.yaml` steht in einem Backup von Home Assistant selbst. Gib so ein Backup nicht weiter. In alten
+Backups der App steht der Token weiter: Erstell bei Tibber einen neuen, wenn du sie schon weitergegeben hast.
+
 (tutorial-faq-dashboard)=
 
 ### Wo finde ich das Dashboard aus den Videos?

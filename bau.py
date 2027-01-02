@@ -106,6 +106,11 @@ SEITEN = [
         "SolarEdge mit EOS: Modbus TCP einschalten, in Home Assistant einbinden, in der Energiezentrale anlegen.",
     ),
     (
+        "sungrow-einbinden",
+        "sungrow-einbinden.md",
+        "Sungrow-Hybridwechselrichter mit EOS: welche Geräte gehen, Modbus TCP, Akku steuern.",
+    ),
+    (
         "wallbox-einbinden",
         "wallbox-einbinden.md",
         "Wallbox mit EOS steuern: go-e, NRGkick, openWB, WARP Charger, Shelly EV Charger und andere über Home Assistant.",
@@ -226,6 +231,7 @@ UNTERSEITEN = {
     "deye-einbinden": ("wechselrichter-einbinden", "Deye"),
     "sma-einbinden": ("wechselrichter-einbinden", "SMA"),
     "solaredge-einbinden": ("wechselrichter-einbinden", "SolarEdge"),
+    "sungrow-einbinden": ("wechselrichter-einbinden", "Sungrow"),
     "openwb-einbinden": ("wallbox-einbinden", "openWB"),
     "warp-einbinden": ("wallbox-einbinden", "WARP Charger"),
     "shelly-einbinden": ("wallbox-einbinden", "Shelly EV Charger"),
@@ -248,6 +254,9 @@ OBERZEILE = {
     "akku-homeassistant": "Von Hand, für Fortgeschrittene",
 }
 
+# Seiten zum Gegenlesen: Sie sind online, aber nirgends verlinkt, und Suchmaschinen sollen sie nicht aufnehmen.
+ENTWUERFE = {"sungrow-einbinden"}
+
 # Karte "Weiter" am Seitenende: Seite -> Ziele mit einem Satz dazu. Mehr als eine Karte heißt: wählen.
 WEITER = {
     "lohnt-sich": [("was-brauche-ich", "Drei Fragen, dann weißt du, ob es bei dir geht")],
@@ -258,6 +267,7 @@ WEITER = {
     "deye-einbinden": [("energiezentrale-einrichten", "30 bis 60 Minuten, danach siehst du deinen ersten Plan")],
     "sma-einbinden": [("energiezentrale-einrichten", "30 bis 60 Minuten, danach siehst du deinen ersten Plan")],
     "solaredge-einbinden": [("energiezentrale-einrichten", "30 bis 60 Minuten, danach siehst du deinen ersten Plan")],
+    "sungrow-einbinden": [("energiezentrale-einrichten", "30 bis 60 Minuten, danach siehst du deinen ersten Plan")],
     "wallbox-einbinden": [("steuerung-einschalten", "Schau vorher ein, zwei Tage zu, ob der Plan passt")],
     "openwb-einbinden": [("steuerung-einschalten", "Schau vorher ein, zwei Tage zu, ob der Plan passt")],
     "warp-einbinden": [("steuerung-einschalten", "Schau vorher ein, zwei Tage zu, ob der Plan passt")],
@@ -865,6 +875,8 @@ def baue(quelle: Path) -> list[str]:
         if "data-rechner" in text:
             skripte += f'\n<script src="{mit_kennung("rechner.js", rechner_js)}" defer></script>'
         stil = f'{SYMBOLE}<link rel="stylesheet" href="{mit_kennung("seite.css", css)}">'
+        if kurz in ENTWUERFE:
+            stil = '<meta name="robots" content="noindex">\n' + stil
         seite = viele.rahmen(titel, beschreibung, text, stil, skripte, seite=kurz)
         (site / datei(kurz)).write_text(seite, encoding="utf-8", newline="\n")
     for name, (kurz, anker) in UMLEITUNGEN.items():
